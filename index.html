@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263329">
+<meta name="description" content="Dein digitaler Haushaltsschrank">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>myhome. – Dein Zuhause organisiert</title>
+<style>
+:root{--ink:#263329;--muted:#778174;--cream:#f5f0e7;--paper:#fffaf2;--green:#526b50;--line:#ded5c7;--wood:#6b4d38}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e8e1d5,#f8f4ed 55%,#e7e0d4);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);padding-bottom:88px}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1100px;margin:auto;padding:18px 16px 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:44px;height:44px;border-radius:15px;background:var(--ink);color:#f6efe2;display:grid;place-items:center;font-size:25px}
+h1{font-size:26px;letter-spacing:-1.2px;margin:0;line-height:1}.tagline{font-size:11px;color:var(--muted);margin-top:5px}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:#fff9ef;color:var(--ink);box-shadow:0 3px 12px #473b2917;font-size:20px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+h2{font-size:19px;margin:0;letter-spacing:-.4px}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+select,.field{border:1px solid var(--line);background:#fffaf4;border-radius:13px;padding:11px 12px;color:var(--ink);min-width:0}
+.room-select{max-width:170px;font-weight:650}
+.stats{display:flex;gap:8px}.stat{background:#ffffffa8;border:1px solid #fff;border-radius:14px;padding:8px 11px;font-size:12px;color:#596455}.stat b{font-size:16px;color:var(--ink);margin-right:4px}
+.cabinet-wrap{position:relative;max-width:800px;margin:14px auto 20px;padding:18px 10px 12px;filter:drop-shadow(0 16px 15px #33261930)}
+.cabinet-top{height:19px;margin:0 5%;background:linear-gradient(#3d3b38,#191a19);transform:skewY(-2deg);border-radius:4px 5px 0 0;box-shadow:0 4px 0 #100f0f}
+.cabinet{position:relative;background:linear-gradient(90deg,#171817,#343331 5%,#211f1d 11%,#1b1b1a 89%,#45413c 96%,#151615);padding:12px 13px 18px;border:5px solid #292927;border-top:0;border-radius:0 0 5px 5px;display:grid;grid-template-columns: minmax(0,1fr)  minmax(0,1.65fr) minmax(0,1fr);gap:10px;min-height:430px}
+.side-col,.main-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.shelf{position:relative;min-height:105px;flex:1;background:linear-gradient(115deg,#3b2d24,#76543a 12%,#563e2d 75%,#2c241e);border:1px solid #9b7854;border-bottom:9px solid #b08a60;border-radius:3px 3px 1px 1px;box-shadow:inset 0 9px 13px #120d0a70,0 5px 4px #08080880;overflow:visible}
+.shelf:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(#c5a27a,#74553a);opacity:.8}
+.shelf-label{position:absolute;top:7px;left:8px;color:#e9d7be99;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;pointer-events:none}
+.shelf-items{position:absolute;inset:17px 4px 3px;display:flex;align-items:flex-end;gap:3px;overflow:visible}
+.main-col .shelf{min-height:118px}
+.product{position:absolute;bottom:1px;transform:translateX(-50%);width:clamp(38px,10%,65px);height:76%;display:flex;align-items:center;justify-content:center;flex-direction:column;touch-action:none;user-select:none;cursor:grab;z-index:2;filter:drop-shadow(2px 4px 2px #140d0960);transition:filter .15s}
+.product:active{cursor:grabbing}.product.dragging{z-index:30;filter:drop-shadow(5px 9px 5px #0008);opacity:.92}
+.product .emoji{font-size:clamp(28px,5vw,43px);line-height:1.05;pointer-events:none;text-shadow:0 2px 2px #0003}
+.product .pname{font-size:8px;color:#fff2df;text-shadow:0 1px 3px #000;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.product.missing{opacity:.34;filter:grayscale(1) drop-shadow(1px 2px 1px #0005)}
+.product.missing:after{content:"FEHLT";position:absolute;top:-9px;background:#d9a08d;color:#3d2019;font-size:7px;font-weight:800;padding:2px 4px;border-radius:5px}
+.product.selected{outline:2px dashed #d9e7b9;outline-offset:2px;border-radius:9px}
+.door-edge{position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(90deg,#151515,#6b655c,#171717);z-index:4}
+.door-edge.left{left:-8px}.door-edge.right{right:-8px}
+.cabinet-base{height:17px;margin:0 9%;background:linear-gradient(#3b3935,#171817);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.shelf.over{outline:3px dashed #d6e9b5;outline-offset:-5px;background-color:#7d7650}
+.emptyhint{position:absolute;inset:30px 4px 8px;display:grid;place-items:center;color:#f5e5ce88;font-size:10px;pointer-events:none}
+.catalog{background:#fffaf2dc;border:1px solid #fff;border-radius:22px;padding:14px;margin-top:10px;box-shadow:0 8px 25px #4033220c}
+.catalog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.btn{border-radius:13px;padding:10px 14px;background:var(--green);color:white;font-weight:650;font-size:13px}
+.btn.light{background:#e7ecdf;color:#3e563d}.btn.ghost{background:#f2ece1;color:#4b5549}
+.catalog-list{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 8px}
+.catalog-item{flex:0 0 82px;border:1px solid #e9e0d3;background:#f7f1e8;border-radius:15px;padding:8px 5px;text-align:center;position:relative}
+.catalog-item .emoji{font-size:30px}.catalog-item small{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.catalog-item .state{font-size:9px;color:#73806d}.catalog-item.active{outline:2px solid var(--green)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.search{flex:1;min-width:140px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fffaf2ee;backdrop-filter:blur(16px);border-top:1px solid #e4dbce;display:flex;justify-content:center;gap:clamp(15px,7vw,75px);padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:50}
+.navbtn{background:transparent;color:#798073;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}.navbtn span:first-child{font-size:20px}.navbtn.active{color:var(--green);font-weight:800}
+.modal{position:fixed;inset:0;background:#171b18a8;display:none;align-items:flex-end;justify-content:center;z-index:100;padding:12px}.modal.open{display:flex}.panel{width:min(100%,480px);background:#fffaf2;border-radius:24px 24px 18px 18px;padding:20px;box-shadow:0 20px 80px #0005;max-height:88vh;overflow:auto}.panel h3{margin:0 0 14px;font-size:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{font-size:11px;color:#6f786b;display:flex;flex-direction:column;gap:5px}.formgrid .wide{grid-column:1/-1}.formgrid input,.formgrid select{width:100%}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions>*{flex:1}.preview{font-size:42px;text-align:center;background:#f1eadf;border-radius:14px;padding:10px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#27352b;color:white;padding:10px 16px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:150}.toast.show{opacity:1}
+@media(min-width:700px){.app{padding:26px 28px}.cabinet{min-height:550px;gap:14px;padding:16px 18px 22px}.shelf{min-height:135px}.main-col .shelf{min-height:155px}.product .emoji{font-size:48px}.product .pname{font-size:10px}}
+@media(max-width:420px){.cabinet{grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr) minmax(0,.82fr);gap:6px;padding:9px 8px 14px}.shelf{min-height:90px}.main-col .shelf{min-height:106px}.product{width:31%;height:73%}.product .emoji{font-size:28px}.product .pname{font-size:7px}.cabinet-wrap{padding-left:2px;padding-right:2px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="brandmark">⌂</div><div><h1>myhome.</h1><div class="tagline">Dein Zuhause. Gut organisiert.</div></div></div>
+  <button class="iconbtn" id="settingsBtn" aria-label="Einstellungen">⚙</button>
+</header>
+<div class="toprow">
+  <div><h2 id="roomTitle">Mein Küchenschrank</h2><div class="sub">Ziehe deine Produkte direkt ins passende Fach.</div></div>
+  <select class="room-select" id="roomSelect" aria-label="Raum wählen"><option>Küche</option><option>Bad</option><option>Putzschrank</option><option>Vorrat</option><option>Abstellraum</option></select>
+</div>
+<div class="toprow" style="margin-top:0">
+  <div class="stats"><div class="stat"><b id="haveCount">0</b> vorhanden</div><div class="stat"><b id="missingCount">0</b> fehlen</div></div>
+  <button class="btn ghost" id="showMissing">Fehlende anzeigen</button>
+</div>
+<div class="cabinet-wrap">
+  <div class="cabinet-top"></div>
+  <div class="cabinet" id="cabinet">
+    <div class="door-edge left"></div><div class="door-edge right"></div>
+    <div class="side-col">
+      <div class="shelf" data-shelf="left-top"><span class="shelf-label">Seitenfach</span><div class="shelf-items"></div></div>
+      <div class="shelf" data-shelf="left-mid"><span class="shelf-label">Seitenfach</span><div class="shelf-items"></div></div>
+      <div class="shelf" data-shelf="left-bottom"><span class="shelf-label">Seitenfach</span><div class="shelf-items"></div></div>
+    </div>
+    <div class="main-col">
+      <div class="shelf" data-shelf="top"><span class="shelf-label">Oberes Regal</span><div class="shelf-items"></div></div>
+      <div class="shelf" data-shelf="middle"><span class="shelf-label">Mittleres Regal</span><div class="shelf-items"></div></div>
+      <div class="shelf" data-shelf="lower"><span class="shelf-label">Unteres Regal</span><div class="shelf-items"></div></div>
+      <div class="shelf" data-shelf="base"><span class="shelf-label">Schrankboden</span><div class="shelf-items"></div></div>
+    </div>
+    <div class="side-col">
+      <div class="shelf" data-shelf="right-top"><span class="shelf-label">Seitenfach</span><div class="shelf-items"></div></div>
+      <div class="shelf" data-shelf="right-mid"><span class="shelf-label">Seitenfach</span><div class="shelf-items"></div></div>
+      <div class="shelf" data-shelf="right-bottom"><span class="shelf-label">Seitenfach</span><div class="shelf-items"></div></div>
+    </div>
+  </div>
+  <div class="cabinet-base"></div>
+</div>
+<section class="catalog">
+ <div class="catalog-head"><div><h2>Deine Produkte</h2><div class="sub" id="catalogCount">Produktablage · zum Einsortieren</div></div><button class="btn" id="addBtn">＋ Hinzufügen</button></div>
+ <div class="catalog-list" id="catalogList"></div>
+ <div class="tools">
+  <input class="field search" id="search" placeholder="Produkt suchen …">
+  <select id="filter" aria-label="Kategorie filtern"><option value="">Alle Kategorien</option><option>Küche</option><option>Reinigung</option><option>Aufbewahrung</option><option>Bad</option><option>Wohnen</option><option>Waschen</option><option>Vorrat</option></select>
+ </div>
+</section>
+</div>
+<nav class="bottomnav">
+ <button class="navbtn active" data-tab="home"><span>⌂</span>Home</button>
+ <button class="navbtn" data-tab="products"><span>▦</span>Produkte</button>
+ <button class="navbtn" data-tab="missing"><span>☑</span>Fehlt noch</button>
+ <button class="navbtn" data-tab="rooms"><span>▤</span>Räume</button>
+</nav>
+<div class="modal" id="modal"><div class="panel">
+ <h3 id="modalTitle">Produkt hinzufügen</h3>
+ <form id="productForm">
+  <div class="formgrid">
+   <label class="wide">Produktname<input class="field" id="pName" required maxlength="40" placeholder="z. B. Vorratsglas"></label>
+   <label>Kategorie<select id="pCategory" class="field"><option>Küche</option><option>Reinigung</option><option>Aufbewahrung</option><option>Bad</option><option>Wohnen</option><option>Waschen</option><option>Vorrat</option></select></label>
+   <label>Icon / Emoji<input class="field" id="pEmoji" maxlength="4" value="🫙"></label>
+   <label class="wide">Foto (optional)<input class="field" id="pPhoto" type="file" accept="image/*"></label>
+   <label class="wide">Status<select id="pHave" class="field"><option value="true">Vorhanden</option><option value="false">Fehlt noch</option></select></label>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn ghost" id="cancelBtn">Abbrechen</button><button class="btn" type="submit">Speichern</button></div>
+ </form>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='myhome-v1';
+const seed=[
+{id:'a1',name:'Kochtopf',emoji:'🍲',category:'Küche',room:'Küche',have:true,shelf:'top',x:25},
+{id:'a2',name:'Teller',emoji:'🍽️',category:'Küche',room:'Küche',have:true,shelf:'middle',x:26},
+{id:'a3',name:'Gläser',emoji:'🥛',category:'Küche',room:'Küche',have:true,shelf:'middle',x:58},
+{id:'a4',name:'Vorratsglas',emoji:'🫙',category:'Vorrat',room:'Küche',have:true,shelf:'lower',x:18},
+{id:'a5',name:'Tasse',emoji:'☕',category:'Küche',room:'Küche',have:true,shelf:'lower',x:65},
+{id:'a6',name:'Wasserkocher',emoji:'🫖',category:'Küche',room:'Küche',have:false,shelf:'base',x:30},
+{id:'a7',name:'Ölflasche',emoji:'🫒',category:'Vorrat',room:'Küche',have:true,shelf:'right-mid',x:55},
+{id:'a8',name:'Gewürze',emoji:'🧂',category:'Vorrat',room:'Küche',have:true,shelf:'right-bottom',x:35},
+{id:'a9',name:'Schwamm',emoji:'🧽',category:'Reinigung',room:'Putzschrank',have:true,shelf:'left-top',x:40},
+{id:'a10',name:'Sprühflasche',emoji:'🧴',category:'Reinigung',room:'Putzschrank',have:false,shelf:'left-mid',x:50},
+{id:'a11',name:'Seife',emoji:'🧼',category:'Bad',room:'Bad',have:true,shelf:'top',x:50}
+];
+let data=load(),room='Küche',editId=null,onlyMissing=false,selectedId=null,drag=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed}catch(e){return seed}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+const $=id=>document.getElementById(id);
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function current(){return data.filter(p=>p.room===room)}
+function render(){
+ $('roomTitle').textContent='Mein '+(room==='Küche'?'Küchenschrank':room==='Bad'?'Badezimmerschrank':room==='Putzschrank'?'Putzschrank':room+'sschrank');
+ const ps=current();$('haveCount').textContent=ps.filter(p=>p.have).length;$('missingCount').textContent=ps.filter(p=>!p.have).length;
+ document.querySelectorAll('.shelf').forEach(s=>{s.querySelector('.shelf-items').innerHTML='';});
+ ps.filter(p=>p.shelf).forEach(p=>{
+  const shelf=document.querySelector(`[data-shelf="${p.shelf}"]`);if(!shelf)return;
+  const el=document.createElement('div');el.className='product'+(!p.have?' missing':'')+(selectedId===p.id?' selected':'');el.dataset.id=p.id;el.style.left=(p.x||50)+'%';
+  el.innerHTML=`<div class="emoji">${p.photo?`<img src="${p.photo}" alt="" style="width:42px;height:45px;object-fit:contain">`:p.emoji}</div><div class="pname">${escapeHtml(p.name)}</div>`;
+  el.addEventListener('pointerdown',startDrag);el.addEventListener('click',()=>{if(!drag){selectedId=p.id;render();}});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();openEdit(p.id)});
+  shelf.querySelector('.shelf-items').appendChild(el);
+ });
+ let list=current().filter(p=>!p.shelf).filter(p=>!onlyMissing||!p.have);
+ const q=$('search').value.toLowerCase(),cat=$('filter').value;
+ list=list.filter(p=>(p.name.toLowerCase().includes(q))&&(!cat||p.category===cat));
+ $('catalogCount').textContent=`${list.length} Artikel in der Ablage · antippen und ins Regal ziehen`;
+ $('catalogList').innerHTML='';
+ list.forEach(p=>{const el=document.createElement('button');el.className='catalog-item';el.innerHTML=`<div class="emoji">${p.photo?`<img src="${p.photo}" style="width:35px;height:35px;object-fit:contain">`:p.emoji}</div><small>${escapeHtml(p.name)}</small><span class="state">${p.have?'Vorhanden':'Fehlt noch'}</span>`;el.addEventListener('pointerdown',startDrag);el.addEventListener('click',()=>{selectedId=p.id;toast('Ziehe das Produkt in ein Schrankfach.');});el.addEventListener('contextmenu',e=>{e.preventDefault();openEdit(p.id)});$('catalogList').appendChild(el)});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function startDrag(e){
+ if(e.button!==undefined&&e.button!==0)return;
+ const id=e.currentTarget.dataset.id;const p=data.find(x=>x.id===id);if(!p)return;
+ e.preventDefault();selectedId=id;
+ const ghost=document.createElement('div');ghost.textContent=p.emoji;ghost.style.cssText='position:fixed;z-index:2000;left:0;top:0;font-size:46px;pointer-events:none;filter:drop-shadow(0 8px 6px #0006);transform:translate(-50%,-65%)';document.body.appendChild(ghost);
+ drag={id,ghost,pointer:e.pointerId,moved:false};moveGhost(e);
+ const move=ev=>{if(!drag||ev.pointerId!==drag.pointer)return;drag.moved=true;moveGhost(ev);document.querySelectorAll('.shelf').forEach(s=>s.classList.toggle('over',s.getBoundingClientRect().top<ev.clientY&&s.getBoundingClientRect().bottom>ev.clientY&&s.getBoundingClientRect().left<ev.clientX&&s.getBoundingClientRect().right>ev.clientX));};
+ const end=ev=>{if(!drag||ev.pointerId!==drag.pointer)return;const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.shelf');if(target){const r=target.getBoundingClientRect();p.shelf=target.dataset.shelf;p.room=room;p.x=Math.max(10,Math.min(90,((ev.clientX-r.left)/r.width)*100));save();toast(p.name+' einsortiert');}else if(drag.moved){p.shelf=null;save();}cleanup();render();};
+ const cleanup=()=>{if(!drag)return;drag.ghost.remove();drag=null;document.querySelectorAll('.shelf').forEach(s=>s.classList.remove('over'));window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end)};
+ window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+}
+function moveGhost(e){if(drag) {drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px'}}
+function openModal(){editId=null;$('modalTitle').textContent='Produkt hinzufügen';$('productForm').reset();$('pEmoji').value='🫙';$('pHave').value='true';$('modal').classList.add('open')}
+function openEdit(id){const p=data.find(x=>x.id===id);if(!p)return;editId=id;$('modalTitle').textContent='Produkt bearbeiten';$('pName').value=p.name;$('pCategory').value=p.category;$('pEmoji').value=p.emoji;$('pHave').value=String(p.have);$('pPhoto').value='';$('modal').classList.add('open')}
+$('addBtn').onclick=openModal;$('cancelBtn').onclick=()=>$('modal').classList.remove('open');
+$('productForm').onsubmit=async e=>{e.preventDefault();let photo='';const file=$('pPhoto').files[0];if(file){photo=await compress(file)}const p={id:editId||crypto.randomUUID(),name:$('pName').value.trim(),category:$('pCategory').value,emoji:$('pEmoji').value||'📦',room,have:$('pHave').value==='true',shelf:null,x:50};if(editId){const old=data.find(x=>x.id===editId);Object.assign(p,{shelf:old.shelf,x:old.x,room:old.room,photo:photo||old.photo});data=data.map(x=>x.id===editId?p:x)}else{p.photo=photo;data.push(p)}save();$('modal').classList.remove('open');render();toast('Produkt gespeichert')};
+function compress(file){return new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.72))};im.src=reader.result};reader.readAsDataURL(file)})}
+$('roomSelect').onchange=e=>{room=e.target.value;render()};
+$('search').oninput=render;$('filter').onchange=render;
+$('showMissing').onclick=()=>{onlyMissing=!onlyMissing;$('showMissing').textContent=onlyMissing?'Alle Produkte':'Fehlende anzeigen';document.querySelector('.catalog').scrollIntoView({behavior:'smooth'});render()};
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.tab==='missing'){onlyMissing=true;$('showMissing').textContent='Alle Produkte';}else if(b.dataset.tab==='products'){onlyMissing=false;}else if(b.dataset.tab==='rooms'){toast('Räume oben auswählen.')}else{onlyMissing=false}render();if(b.dataset.tab!=='home')document.querySelector('.catalog').scrollIntoView({behavior:'smooth'})});
+$('settingsBtn').onclick=()=>{const name=prompt('Neuen Raum hinzufügen (z. B. Keller):');if(name&&name.trim()){const n=name.trim();if(![...$('roomSelect').options].some(o=>o.value===n))$('roomSelect').add(new Option(n,n));$('roomSelect').value=n;room=n;render();toast('Raum geöffnet')}};
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
