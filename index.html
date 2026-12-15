@@ -69,35 +69,22 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .stage{position:relative;flex:1 0 auto;display:flex;flex-direction:column}
 .cabwrap{flex:1;min-height:calc(var(--n,4)*70px + 56px);position:relative;padding:14px 14px 10px}
 .cab{position:relative;height:100%;display:flex;border-radius:10px;filter:drop-shadow(0 10px 14px rgba(60,40,15,.28))}
-.door{flex:0 0 27%;min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(90deg,var(--d1,#958e85),var(--d2,#777068));display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;padding:12px 5px;border-radius:6px 0 0 6px;position:relative;border-left:7px solid var(--de,#aaa298);box-shadow:inset -14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:right center;transform:perspective(620px) rotateY(24deg);transform-style:preserve-3d}
-.door::before{content:"";position:absolute;inset:7px 5px;border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),inset 2px 2px 6px rgba(0,0,0,.16);pointer-events:none}
-.door::after{content:"";position:absolute;top:9%;bottom:9%;right:-3px;width:5px;border-radius:2px;background:linear-gradient(#d2cbbe 0 16px,transparent 16px calc(100% - 16px),#d2cbbe calc(100% - 16px));z-index:2;pointer-events:none}
-.door.r::after{right:auto;left:-3px}
-.door.r{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(270deg,var(--d1,#958e85),var(--d2,#777068));border-radius:0 6px 6px 0;border-left:0;border-right:7px solid var(--de,#aaa298);box-shadow:inset 14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:left center;transform:perspective(620px) rotateY(-24deg);transform-style:preserve-3d}
+.door{flex:0 0 27%;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;padding:12px 5px;position:relative}
+/* Türfläche (Tiefe, Verlauf, leichte Schrägstellung) liegt hinten; Böden und Produkte darauf sind komplett flach und frontal */
+.door .dbg{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(90deg,var(--d1,#958e85),var(--d2,#777068));border-radius:6px 0 0 6px;border-left:7px solid var(--de,#aaa298);box-shadow:inset -14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:right center;transform:perspective(620px) rotateY(24deg)}
+.door .dbg::before{content:"";position:absolute;inset:7px 5px;border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),inset 2px 2px 6px rgba(0,0,0,.16)}
+.door .dbg::after{content:"";position:absolute;top:9%;bottom:9%;right:-3px;width:5px;border-radius:2px;background:linear-gradient(#d2cbbe 0 16px,transparent 16px calc(100% - 16px),#d2cbbe calc(100% - 16px))}
+.door.r .dbg{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(270deg,var(--d1,#958e85),var(--d2,#777068));border-radius:0 6px 6px 0;border-left:0;border-right:7px solid var(--de,#aaa298);box-shadow:inset 14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:left center;transform:perspective(620px) rotateY(-24deg)}
+.door.r .dbg::after{right:auto;left:-3px}
 .door.target{outline:2.5px dashed rgba(255,255,255,.95);outline-offset:-5px}
-/* Produkte stehen vor der Tür (3D) und werden von der Metallleiste gehalten */
-.door .it{flex:0 0 50%;max-height:none;transform:translateZ(9px) translateY(4px) scale(1.18);transform-origin:50% 100%;transform-style:preserve-3d}
-.door .it svg{position:absolute;left:-50%;bottom:0;width:200%;height:200%;transform:translateZ(0) scale(.5);transform-origin:50% 100%;filter:drop-shadow(0 6px 4px rgba(0,0,0,.38))}
-/* Reihe an der Tür. Aufbau von hinten nach vorn:
-   ::before = weicher Schatten auf der Tür, i.pl = Boden (Oberseite + dicke Vorderkante), Produkte, ::after = Chromrahmen.
-   Neigung: Die Böden sind zur Schrankmitte hin geneigt, die äußere Ecke der Vorderkante sitzt weiter innen (wie bei einem Fach, das in den Raum ragt).
-   Glatte Kanten: Boden, Rahmen und Produkte werden doppelt so groß gezeichnet und dann auf die Hälfte verkleinert (Supersampling),
-   sonst sind die schrägen Kanten der gedrehten Türen gestuft. */
-.rack{flex:1 1 0;min-height:0;max-height:92px;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:0 2px 22px;transform-style:preserve-3d}
-.rack::before{content:"";position:absolute;left:-6px;right:-6px;bottom:-8px;height:26px;background:radial-gradient(60% 50% at 54% 50%,rgba(0,0,0,.42),rgba(0,0,0,0) 100%);pointer-events:none}
-.rack i.pl{position:absolute;left:calc(-50% - 16px);right:calc(-50% - 16px);bottom:-4px;height:72px;display:block;width:auto;border:0;border-radius:0;box-shadow:none;pointer-events:none;transform-origin:50% 100%;transform:translateZ(2px) scale(.5);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 102 36' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f3efe4'/%3E%3Cstop offset='1' stop-color='%23d6d0c1'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23c9c2b3'/%3E%3Cstop offset='1' stop-color='%238d8678'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='8,8 94,8 94,21 17,21' fill='url(%23t)'/%3E%3Cpolygon points='17,21 94,21 94,30 17,30' fill='url(%23f)'/%3E%3Cpath d='M8 8H94M17 21H94' stroke='%23ffffff' stroke-opacity='.85' stroke-width='.9' fill='none'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.rack::after{content:"";position:absolute;left:calc(-50% - 19px);right:calc(-50% - 9px);bottom:-13px;height:68px;pointer-events:none;z-index:3;transform-origin:50% 50%;transform:translateZ(16px) scale(.5);
-  background:
-   linear-gradient(180deg,#fdfcf8,#a39d90 58%,#dcd7cc) 16px 12px/calc(100% - 32px) 9px no-repeat,
-   linear-gradient(90deg,#f0ede5,#8b857a) 16px 12px/7px 44px no-repeat,
-   linear-gradient(90deg,#8b857a,#f0ede5) right 16px top 12px/7px 44px no-repeat;
-  filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
-.door.r .rack::before{transform:scaleX(-1)}
-.door.r .rack i.pl{transform:scaleX(-1) translateZ(2px) scale(.5)}
-.door.r .rack::after{left:calc(-50% - 9px);right:calc(-50% - 19px)}
-.door{will-change:transform}
-.door,.rack,.rack .it{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* Böden: komplett flach, 0 Grad, ohne Fluchtpunkt. Die Produkte stehen bündig auf der Oberkante. */
+.door:not(.r) .rack{margin-left:9px}
+.door.r .rack{margin-right:9px}
+.rack{flex:1 1 0;min-height:0;max-height:92px;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:0 2px 10px}
+.rack::before{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;border-radius:2px;background:linear-gradient(180deg,#fbf9f3 0,#fbf9f3 2px,#e2dccd 2px,#d3ccbb 6px,#aaa393 6px,#8d8678 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.rack::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;pointer-events:none;z-index:3;background:linear-gradient(180deg,#fdfcf8,#a39d90 58%,#dcd7cc) 0 0/100% 4px no-repeat,linear-gradient(90deg,#f0ede5,#8b857a) 0 0/3px 100% no-repeat,linear-gradient(90deg,#8b857a,#f0ede5) 100% 0/3px 100% no-repeat;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.4))}
+.rack i.pl{display:none}
+.door .it{flex:0 0 50%;max-height:none;transform:scale(1.1);transform-origin:50% 100%}
 .inner{flex:1;min-width:0;display:flex;flex-direction:column;background:
   radial-gradient(70% 30% at 50% 0%,var(--glow,rgba(255,220,160,.55)),rgba(255,220,160,0) 70%),
   repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 46px),
@@ -432,8 +419,8 @@ var ui={tab:'home',panel:null,menu:false,pop:null,undo:null};
 
 function itB(p,s){return '<button class="it'+(ui.pop===p.id?' pop':'')+'" data-pid="'+p.id+'" aria-label="'+esc(p.n)+', '+where(s)+'">'+psvg(p)+'</button>'}
 function door(s){
- var l=onShelf(room(),s),h='';
- for(var k=0;k<4;k++)h+='<div class="rack"><i class="pl"></i>'+l.slice(k*2,k*2+2).map(function(p){return itB(p,s)}).join('')+'</div>';
+ var l=onShelf(room(),s),h='<i class="dbg"></i>';
+ for(var k=0;k<4;k++)h+='<div class="rack">'+l.slice(k*2,k*2+2).map(function(p){return itB(p,s)}).join('')+'</div>';
  return h;
 }
 function tgt(s){return ui.panel&&ui.panel.sel===s?' target':''}
