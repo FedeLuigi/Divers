@@ -69,22 +69,22 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .stage{position:relative;flex:1 0 auto;display:flex;flex-direction:column}
 .cabwrap{flex:1;min-height:calc(var(--n,4)*70px + 56px);position:relative;padding:14px 14px 10px}
 .cab{position:relative;height:100%;display:flex;border-radius:10px;filter:drop-shadow(0 10px 14px rgba(60,40,15,.28))}
-.door{flex:0 0 27%;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;padding:12px 5px;position:relative}
-/* Türfläche (Tiefe, Verlauf, leichte Schrägstellung) liegt hinten; Böden und Produkte darauf sind komplett flach und frontal */
-.door .dbg{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(90deg,var(--d1,#958e85),var(--d2,#777068));border-radius:6px 0 0 6px;border-left:7px solid var(--de,#aaa298);box-shadow:inset -14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:right center;transform:perspective(620px) rotateY(24deg)}
-.door .dbg::before{content:"";position:absolute;inset:7px 5px;border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),inset 2px 2px 6px rgba(0,0,0,.16)}
-.door .dbg::after{content:"";position:absolute;top:9%;bottom:9%;right:-3px;width:5px;border-radius:2px;background:linear-gradient(#d2cbbe 0 16px,transparent 16px calc(100% - 16px),#d2cbbe calc(100% - 16px))}
-.door.r .dbg{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(270deg,var(--d1,#958e85),var(--d2,#777068));border-radius:0 6px 6px 0;border-left:0;border-right:7px solid var(--de,#aaa298);box-shadow:inset 14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:left center;transform:perspective(620px) rotateY(-24deg)}
-.door.r .dbg::after{right:auto;left:-3px}
+.door{flex:0 0 27%;min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(90deg,var(--d1,#958e85),var(--d2,#777068));display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;padding:12px 5px;border-radius:6px 0 0 6px;position:relative;border-left:7px solid var(--de,#aaa298);box-shadow:inset -14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:right center;transform:perspective(620px) rotateY(24deg);transform-style:preserve-3d;will-change:transform}
+.door::before{content:"";position:absolute;inset:7px 5px;border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),inset 2px 2px 6px rgba(0,0,0,.16);pointer-events:none}
+.door::after{content:"";position:absolute;top:9%;bottom:9%;right:-3px;width:5px;border-radius:2px;background:linear-gradient(#d2cbbe 0 16px,transparent 16px calc(100% - 16px),#d2cbbe calc(100% - 16px));z-index:2;pointer-events:none}
+.door.r::after{right:auto;left:-3px}
+.door.r{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.05)),linear-gradient(270deg,var(--d1,#958e85),var(--d2,#777068));border-radius:0 6px 6px 0;border-left:0;border-right:7px solid var(--de,#aaa298);box-shadow:inset 14px 0 14px -6px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.22);transform-origin:left center;transform:perspective(620px) rotateY(-24deg);transform-style:preserve-3d}
 .door.target{outline:2.5px dashed rgba(255,255,255,.95);outline-offset:-5px}
-/* Böden: komplett flach, 0 Grad, ohne Fluchtpunkt. Die Produkte stehen bündig auf der Oberkante. */
-.door:not(.r) .rack{margin-left:9px}
-.door.r .rack{margin-right:9px}
-.rack{flex:1 1 0;min-height:0;max-height:92px;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:0 2px 10px}
-.rack::before{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;border-radius:2px;background:linear-gradient(180deg,#fbf9f3 0,#fbf9f3 2px,#e2dccd 2px,#d3ccbb 6px,#aaa393 6px,#8d8678 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
-.rack::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;pointer-events:none;z-index:3;background:linear-gradient(180deg,#fdfcf8,#a39d90 58%,#dcd7cc) 0 0/100% 4px no-repeat,linear-gradient(90deg,#f0ede5,#8b857a) 0 0/3px 100% no-repeat,linear-gradient(90deg,#8b857a,#f0ede5) 100% 0/3px 100% no-repeat;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.4))}
+/* Reihen an der Tür: Boden, Halterung und Produkte liegen in derselben Ebene wie die Tür (keine eigene Kippung, kein Versatz in die Tiefe).
+   Dadurch laufen sie genau wie die Tür auf den Fluchtpunkt in der Türmitte zu: oberhalb der Mitte fallen die Linien zur Schrankmitte ab, unterhalb steigen sie an.
+   Glatte Kanten: Boden, Halterung und Produkte werden doppelt so groß gezeichnet und auf die Hälfte verkleinert (Supersampling). */
+.rack{flex:1 1 0;min-height:0;max-height:92px;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:0 2px 10px;transform-style:preserve-3d}
+.rack::before{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:20px;border-radius:4px;background:linear-gradient(180deg,#fbf9f3 0,#fbf9f3 4px,#e2dccd 4px,#d3ccbb 12px,#aaa393 12px,#8d8678 100%);box-shadow:0 6px 8px rgba(0,0,0,.35);transform-origin:50% 100%;transform:scale(.5);pointer-events:none}
+.rack::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:44px;pointer-events:none;transform-origin:50% 100%;transform:translateZ(1px) scale(.5);background:linear-gradient(180deg,#fdfcf8,#a39d90 58%,#dcd7cc) 0 0/100% 8px no-repeat,linear-gradient(90deg,#f0ede5,#8b857a) 0 0/6px 100% no-repeat,linear-gradient(90deg,#8b857a,#f0ede5) 100% 0/6px 100% no-repeat;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
 .rack i.pl{display:none}
-.door .it{flex:0 0 50%;max-height:none;transform:scale(1.1);transform-origin:50% 100%}
+.door .it{flex:0 0 50%;max-height:none;transform:translateZ(.5px) scale(1.1);transform-origin:50% 100%;transform-style:preserve-3d}
+.door .it svg{position:absolute;left:-50%;bottom:0;width:200%;height:200%;transform:translateZ(0) scale(.5);transform-origin:50% 100%;filter:drop-shadow(0 6px 4px rgba(0,0,0,.38))}
+.door,.rack,.rack .it{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .inner{flex:1;min-width:0;display:flex;flex-direction:column;background:
   radial-gradient(70% 30% at 50% 0%,var(--glow,rgba(255,220,160,.55)),rgba(255,220,160,0) 70%),
   repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 46px),
@@ -422,7 +422,7 @@ var ui={tab:'home',panel:null,menu:false,pop:null,undo:null};
 
 function itB(p,s){return '<button class="it'+(ui.pop===p.id?' pop':'')+'" data-pid="'+p.id+'" aria-label="'+esc(p.n)+', '+where(s)+'">'+psvg(p)+'</button>'}
 function door(s){
- var l=onShelf(room(),s),h='<i class="dbg"></i>';
+ var l=onShelf(room(),s),h='';
  for(var k=0;k<4;k++)h+='<div class="rack">'+l.slice(k*2,k*2+2).map(function(p){return itB(p,s)}).join('')+'</div>';
  return h;
 }
