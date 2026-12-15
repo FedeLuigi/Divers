@@ -150,6 +150,8 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .pname{text-align:center;font-weight:800;font-size:14px;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plabel{font-weight:800;font-size:13px;margin:2px 0 6px;color:#4b463c}
 .qrow{display:flex;gap:6px;margin-bottom:8px}
+.qbig{text-align:center;font-size:30px;font-weight:800;color:var(--green-d);margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.qbig.none{font-size:14px;color:var(--muted);font-weight:700}
 .qrow input,.qrow select{height:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);padding:0 10px;min-width:0;-webkit-user-select:text;user-select:text}
 .qrow input{flex:1 1 0;width:0}
 .qrow select{flex:1 1 0;width:0;appearance:auto}
@@ -481,6 +483,9 @@ function renderPanel(){
  var el=$('panel');
  if(!ui.panel){el.classList.remove('on');el.innerHTML='';return}
  var p=prod(ui.panel.pid);if(!p){ui.panel=null;el.classList.remove('on');return}
+ if(ui.panel.view){var qt=qtyText(p);
+  el.innerHTML='<div class="phead"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.n)+'</span><button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div><div class="pimg">'+psvg(p)+'</div><div class="qbig'+(qt?'':' none')+'">'+(qt||'Noch keine Menge')+'</div><div class="prow"><button data-act="more">'+(qt?'Bearbeiten':'Menge eingeben')+'</button></div>';
+  el.classList.add('on');return}
  var h='<div class="phead">Produkt platzieren<button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div>'+
   '<div class="pimg">'+psvg(p)+'</div><div class="pname">'+esc(p.n)+'</div><div class="plabel">Menge:</div><div class="qrow"><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 2" value="'+(p.q!=null?p.q:'')+'" aria-label="Menge"><select id="qtyU" aria-label="Einheit">'+UNITS.map(function(u){return '<option value="'+u[0]+'"'+((p.u||'pk')===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></div><div class="plabel">Platz wählen:</div>';
  h+='<div class="sopts">'+locs(room()).map(function(i){return '<button class="opt'+(ui.panel.sel===i?' on':'')+'" data-sel="'+i+'"><span>'+where(i)+'</span></button>'}).join('')+'</div>';
@@ -545,7 +550,7 @@ function place(id,shelf,x,y){
  save();ui.pop=id;return true;
 }
 function unplace(id){var p=prod(id);if(!p)return;p.s=null;save()}
-function openPanel(id){var p=prod(id);if(!p)return;ui.panel={pid:id,sel:p.s!=null?p.s:0};renderHome()}
+function openPanel(id,view){var p=prod(id);if(!p)return;ui.panel={pid:id,sel:p.s!=null?p.s:0,view:!!view&&p.s!=null};renderHome()}
 function closePanel(){ui.panel=null;renderHome()}
 
 /* ---------- Drag and Drop ---------- */
@@ -607,7 +612,7 @@ function release(e,cancel){
  var pr=press;press=null;
  if(drag){endDrag(!cancel,e.clientX,e.clientY);return}
  pr.el.classList.remove('src');
- if(!cancel&&Math.abs(e.clientX-pr.x)<10&&Math.abs(e.clientY-pr.y)<10&&Date.now()-pr.t<600)openPanel(pr.id);
+ if(!cancel&&Math.abs(e.clientX-pr.x)<10&&Math.abs(e.clientY-pr.y)<10&&Date.now()-pr.t<600)openPanel(pr.id,pr.el.classList.contains('it'));
 }
 document.addEventListener('pointerup',function(e){release(e,false)});
 document.addEventListener('pointercancel',function(e){release(e,true)});
@@ -722,6 +727,7 @@ document.addEventListener('click',function(e){
   var a=b.dataset.act,p=ui.panel&&prod(ui.panel.pid);
   if(a==='close'){closePanel()}
   else if(a==='confirm'&&p){var sel=ui.panel.sel,name=p.n;ui.panel=null;if(place(p.id,sel)){renderAll();toast(name+' ist jetzt '+atWhere(sel)+'.')}else renderHome()}
+  else if(a==='more'&&p){ui.panel.view=false;renderHome()}
   else if(a==='edit'&&p){var eid=p.id;ui.panel=null;renderHome();prodSheet(eid)}
   else if(a==='fav'&&p){p.f=!p.f;save();renderPanel();renderFavs();renderOver()}
   else if(a==='unplace'&&p){unplace(p.id);ui.panel=null;renderAll()}
