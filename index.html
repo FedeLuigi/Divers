@@ -149,6 +149,11 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .pimg svg{width:62px;height:62px}
 .pname{text-align:center;font-weight:800;font-size:14px;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plabel{font-weight:800;font-size:13px;margin:2px 0 6px;color:#4b463c}
+.qrow{display:flex;gap:6px;margin-bottom:8px}
+.qrow input,.qrow select{height:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);padding:0 10px;min-width:0;-webkit-user-select:text;user-select:text}
+.qrow input{flex:1 1 0;width:0}
+.qrow select{flex:1 1 0;width:0;appearance:auto}
+.pc .q{position:absolute;top:5px;left:5px;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:10px;font-weight:800;line-height:1.5;background:var(--green-l);color:var(--green-d);border-radius:8px;padding:0 6px;pointer-events:none}
 .opt{display:flex;align-items:center;gap:10px;width:100%;height:36px;margin-bottom:6px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff9;font-weight:800;font-size:15px}
 .opt svg{width:22px;height:22px;flex:none}
 .opt.on{background:var(--green);border-color:var(--green);color:#fff}
@@ -419,6 +424,9 @@ function $(id){return document.getElementById(id)}
 /* ---------- UI-Zustand ---------- */
 var ui={tab:'home',panel:null,menu:false,pop:null,undo:null};
 
+var UNITS=[['pk','Packung','Pkg.'],['kg','kg','kg'],['g','g','g'],['l','Liter','l'],['ml','ml','ml'],['st','Stück','Stk.']];
+function qtyText(p){if(p.q==null||isNaN(p.q))return '';var u=UNITS.filter(function(x){return x[0]===(p.u||'pk')})[0]||UNITS[0];return String(Math.round(p.q*100)/100).replace('.',',')+' '+u[2]}
+function updQ(p){var el=document.querySelector('.pc[data-pid="'+p.id+'"]');if(!el)return;var q=el.querySelector('.q'),t=qtyText(p);if(!t){if(q)q.remove();return}if(!q){q=document.createElement('em');q.className='q';el.appendChild(q)}q.textContent=t}
 function itB(p,s){return '<button class="it'+(ui.pop===p.id?' pop':'')+'" data-pid="'+p.id+'" aria-label="'+esc(p.n)+', '+where(s)+'">'+psvg(p)+'</button>'}
 function door(s){
  var l=onShelf(room(),s),h='<i class="dbg"></i>';
@@ -461,7 +469,7 @@ function renderHome(){
  ui.pop=null;
  var tray='<div class="thead"><h2>Deine Produkte</h2><span class="count">'+r.p.length+' Artikel</span><button class="add" id="btnAdd">'+I.plus+'Hinzufügen</button></div><div class="strip" id="strip">';
  if(!r.p.length)tray+='<div class="empty">Noch nichts hier. Tippe auf Hinzufügen.</div>';
- r.p.forEach(function(p){tray+='<button class="pc" data-pid="'+p.id+'" aria-label="'+esc(p.n)+'">'+psvg(p)+(p.s!=null?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(p.n)+'</span></button>'});
+ r.p.forEach(function(p){tray+='<button class="pc" data-pid="'+p.id+'" aria-label="'+esc(p.n)+'">'+psvg(p)+(qtyText(p)?'<em class="q">'+qtyText(p)+'</em>':'')+(p.s!=null?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(p.n)+'</span></button>'});
  $('tray').innerHTML=tray+'</div>';
  renderPanel();
  projectRacks();
@@ -471,7 +479,7 @@ function renderPanel(){
  if(!ui.panel){el.classList.remove('on');el.innerHTML='';return}
  var p=prod(ui.panel.pid);if(!p){ui.panel=null;el.classList.remove('on');return}
  var h='<div class="phead">Produkt platzieren<button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div>'+
-  '<div class="pimg">'+psvg(p)+'</div><div class="pname">'+esc(p.n)+'</div><div class="plabel">Platz wählen:</div>';
+  '<div class="pimg">'+psvg(p)+'</div><div class="pname">'+esc(p.n)+'</div><div class="plabel">Menge:</div><div class="qrow"><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 2" value="'+(p.q!=null?p.q:'')+'" aria-label="Menge"><select id="qtyU" aria-label="Einheit">'+UNITS.map(function(u){return '<option value="'+u[0]+'"'+((p.u||'pk')===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></div><div class="plabel">Platz wählen:</div>';
  h+='<div class="sopts">'+locs(room()).map(function(i){return '<button class="opt'+(ui.panel.sel===i?' on':'')+'" data-sel="'+i+'"><span>'+where(i)+'</span></button>'}).join('')+'</div>';
  h+='<button class="ok" data-act="confirm">Bestätigen</button><div class="prow"><button class="fav'+(p.f?' on':'')+'" data-act="fav" aria-pressed="'+!!p.f+'">'+(p.f?I.heartS:I.heart).replace('<svg','<svg width="15" height="15"')+'Favorit</button>'+
   (p.s!=null?'<button data-act="unplace">Ins Lager</button>':'')+'<button data-act="edit">Bearbeiten</button><button data-act="del">Löschen</button></div>';
@@ -493,7 +501,7 @@ function renderCats(){
 function renderOver(){
  var r=room(),n=placedCount(r),t=r.p.length;
  var h='<h2>Übersicht: '+esc(r.n)+'</h2><div class="stats"><div class="stat"><b>'+t+'</b><span>Artikel</span></div><div class="stat"><b>'+n+'</b><span>im Schrank</span></div><div class="stat"><b>'+(t-n)+'</b><span>im Lager</span></div></div>';
- function rows(list){return list.map(function(p){return '<button class="row" data-open="'+p.id+'">'+psvg(p)+esc(p.n)+(p.f?'<small>♥</small>':'')+'</button>'}).join('')}
+ function rows(list){return list.map(function(p){return '<button class="row" data-open="'+p.id+'">'+psvg(p)+esc(p.n)+(p.f||qtyText(p)?'<small>'+qtyText(p)+(p.f&&qtyText(p)?' ':'')+(p.f?'♥':'')+'</small>':'')+'</button>'}).join('')}
  locs(r).forEach(function(s){var name=where(s),l=onShelf(r,s);h+='<div class="group"><h3><span>'+name+'</span><span>'+l.length+'/'+CAP+'</span></h3>'+(l.length?rows(l):'<div class="none">Leer</div>')+'</div>'});
  var un=r.p.filter(function(p){return p.s==null});
  h+='<div class="group"><h3><span>Noch nicht eingeräumt</span><span>'+un.length+'</span></h3>'+(un.length?rows(un):'<div class="none">Alles eingeräumt.</div>')+'</div>';
@@ -602,6 +610,14 @@ document.addEventListener('pointerup',function(e){release(e,false)});
 document.addEventListener('pointercancel',function(e){release(e,true)});
 document.addEventListener('touchmove',function(e){if(drag&&e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
+/* Menge im Produktfenster speichern */
+document.addEventListener('input',function(e){
+ var t=e.target;if(t.id!=='qtyIn'&&t.id!=='qtyU')return;
+ var p=ui.panel&&prod(ui.panel.pid);if(!p)return;
+ if(t.id==='qtyIn'){var v=parseFloat(String(t.value).replace(',','.'));p.q=isNaN(v)||v<0?null:v;if(p.q!=null&&!p.u)p.u='pk'}
+ else p.u=t.value;
+ save();updQ(p);renderOver();renderFavs();
+});
 
 /* ---------- Klicks ---------- */
 function sheet(html){
