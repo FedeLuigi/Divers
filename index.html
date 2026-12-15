@@ -372,7 +372,10 @@ foil:{l:'Alufolie',a:'#cfd3d6',b:'#3f7fb0',d:function(a,b){return `<rect x="6" y
 Object.keys(NEW).forEach(function(k){ICONS[k]=NEW[k]});
 /* Auswahl im Produkt-Konfigurator: nur Dinge, die man regelmäßig nachkauft */
 var KINDS=['milk','eggs','coffee','flour','spice','honey','jar','oil','can','choc','chips','ketchup','tin','cereal','water','soap','laundry','bottle','spray','sponge','dispenser','toothpaste','deo','toilet','kitchenroll','trashbag','tissue','foil'];
-function svg(kind,a,b){var i=ICONS[kind]||ICONS.jar;return '<svg viewBox="0 0 64 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+i.d(a||i.a,b||i.b)+'</svg>'}
+/* Unterkante jedes Symbols messen, damit alle Produkte bündig auf dem Boden aufstehen (kein Leerraum unter dem Symbol) */
+var BOT={};
+function bot(k){if(BOT[k]==null){try{var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),i=ICONS[k]||ICONS.jar;s.setAttribute('viewBox','0 0 64 64');s.style.cssText='position:absolute;left:-9999px;top:0;width:64px;height:64px;visibility:hidden';s.innerHTML=i.d(i.a,i.b);document.body.appendChild(s);var bb=s.getBBox();document.body.removeChild(s);BOT[k]=Math.min(64,Math.max(40,bb.y+bb.height))}catch(e){BOT[k]=64}}return BOT[k]}
+function svg(kind,a,b){var i=ICONS[kind]||ICONS.jar;return '<svg viewBox="0 '+(bot(kind)-64)+' 64 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+i.d(a||i.a,b||i.b)+'</svg>'}
 function psvg(p){return svg(p.k,p.a,p.b)}
 var I={
  home:'<svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M14 3 2.5 13.2c-.6.5-.2 1.5.6 1.5H5v9.3c0 .6.4 1 1 1h5.5v-7h5v7H22c.6 0 1-.4 1-1v-9.3h1.9c.8 0 1.2-1 .6-1.5z"/></svg>',
