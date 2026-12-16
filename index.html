@@ -98,6 +98,9 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .shelf.target{background:rgba(255,255,255,.13)}
 .shelf.target::after{content:"";position:absolute;inset:3px 3px 4px;border:2.5px dashed rgba(255,255,255,.95);border-radius:10px;pointer-events:none}
 .it{flex:0 1 62px;min-width:0;height:100%;border:0;background:none;padding:0;touch-action:none;position:relative;display:flex}
+.stk{position:absolute;inset:0;transform-origin:50% 100%;display:block}
+.stk>span{position:absolute;inset:0;display:block;transform-origin:50% 100%}
+.stk svg{width:100%;height:100%}
 .it svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.38));pointer-events:none}
 .it.src{opacity:.25}
 .it.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
@@ -514,7 +517,12 @@ var ui={tab:'home',panel:null,menu:false,pop:null,undo:null};
 var UNITS=[['pk','Packung','Pkg.'],['kg','kg','kg'],['g','g','g'],['l','Liter','l'],['ml','ml','ml'],['st','Stück','Stk.']];
 function qtyText(p){if(p.q==null||isNaN(p.q))return '';var u=UNITS.filter(function(x){return x[0]===(p.u||'pk')})[0]||UNITS[0];return String(Math.round(p.q*100)/100).replace('.',',')+' '+u[2]}
 function updQ(p){[].forEach.call(document.querySelectorAll('.it[data-pid="'+p.id+'"] .tag'),function(t){t.textContent=qtyText(p)||'–'});var el=document.querySelector('.pc[data-pid="'+p.id+'"]');if(!el)return;var q=el.querySelector('.q'),t=qtyText(p);if(!t){if(q)q.remove();return}if(!q){q=document.createElement('em');q.className='q';el.appendChild(q)}q.textContent=t}
-function itB(p,s){return '<button class="it'+(ui.pop===p.id?' pop':'')+'" data-pid="'+p.id+'" aria-label="'+esc(p.n)+', '+where(s)+'">'+psvg(p)+(cfgOf(room()).k?'<i class="tag">'+(qtyText(p)||'–')+'</i>':'')+'</button>'}
+/* Mehrere Stück sehen mehr aus: ab 3 zwei Symbole hintereinander, ab 5 drei */
+function copies(p){var q=p.q,u=p.u||'pk';if(q==null||isNaN(q)||(u!=='pk'&&u!=='st'))return 1;q=Math.floor(q);return q>=5?3:q>=3?2:1}
+function stackSvg(p){var n=copies(p),sv=psvg(p);if(n<2)return sv;var s=1/(1+.2*(n-1)),h='';
+ for(var j=n-1;j>=1;j--)h+='<span class="bk" style="transform:translate('+(j*20)+'%,'+(-j*3)+'%);filter:brightness('+(1-.1*j)+')">'+sv+'</span>';
+ return '<span class="stk" style="transform:translateX('+(-(n-1)*10*s)+'%) scale('+s+')">'+h+'<span class="fr">'+sv+'</span></span>'}
+function itB(p,s){return '<button class="it'+(ui.pop===p.id?' pop':'')+'" data-pid="'+p.id+'" aria-label="'+esc(p.n)+', '+where(s)+'">'+stackSvg(p)+(cfgOf(room()).k?'<i class="tag">'+(qtyText(p)||'–')+'</i>':'')+'</button>'}
 /* Türen: 4 Halterungen mit je 2 Plätzen = 8 Plätze. p.pos ist der Platz (0 bis 7), Produkte können an beliebiger Stelle stehen. */
 function doorSlots(r,s,skip){var a=[null,null,null,null,null,null,null,null],rest=[];
  onShelf(r,s).forEach(function(p){if(p.id===skip)return;var i=p.pos;if(typeof i==='number'&&i>=0&&i<8&&i===Math.floor(i)&&!a[i])a[i]=p;else rest.push(p)});
