@@ -152,6 +152,10 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .qrow{display:flex;gap:6px;margin-bottom:8px}
 .qbig{text-align:center;font-size:30px;font-weight:800;color:var(--green-d);margin:2px 0 10px;font-variant-numeric:tabular-nums}
 .qbig.none{font-size:14px;color:var(--muted);font-weight:700}
+.qb{flex:none;width:46px;height:40px;border-radius:12px;border:0;background:var(--green);color:#fff;font-size:24px;font-weight:800;padding:0;line-height:1;box-shadow:0 2px 0 var(--green-d)}
+.qb:active{transform:translateY(2px);box-shadow:none}
+.qb[data-qd="-1"]{background:#fff;color:var(--green-d);border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.qstep input{text-align:center;font-weight:800;height:40px}
 #overBody .row small{color:var(--green-d);font-size:15px;font-weight:800}
 .addrow{display:flex;gap:8px;margin-bottom:12px}
 .addrow input{flex:1;min-width:0;height:44px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:16px;font-weight:700;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
@@ -521,7 +525,7 @@ function renderPanel(){
  if(!ui.panel){el.classList.remove('on');el.innerHTML='';return}
  var p=prod(ui.panel.pid);if(!p){ui.panel=null;el.classList.remove('on');return}
  if(ui.panel.view){var qt=qtyText(p);
-  el.innerHTML='<div class="phead"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.n)+'</span><button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div><div class="qrow" style="margin:8px 0 0"><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Menge" value="'+(p.q!=null?String(p.q).replace('.',','):'')+'" aria-label="Menge"><select id="qtyU" aria-label="Einheit">'+UNITS.map(function(u){return '<option value="'+u[0]+'"'+((p.u||'pk')===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></div>';
+  el.innerHTML='<div class="phead"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.n)+'</span><button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div><div class="qrow qstep" style="margin:8px 0 0"><button class="qb" data-qd="-1" aria-label="Weniger">−</button><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Menge" value="'+(p.q!=null?String(p.q).replace('.',','):'')+'" aria-label="Menge"><button class="qb" data-qd="1" aria-label="Mehr">+</button></div><div class="qrow" style="margin:6px 0 0"><select id="qtyU" aria-label="Einheit">'+UNITS.map(function(u){return '<option value="'+u[0]+'"'+((p.u||'pk')===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></div>';
   setTimeout(function(){var i=$('qtyIn');if(i){i.focus();try{i.select()}catch(e){}}},80);
   el.classList.add('on');return}
  var h='<div class="phead">Produkt platzieren<button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div>'+
@@ -795,6 +799,9 @@ document.addEventListener('click',function(e){
   ui.panel=null;ui.menu=false;save();renderAll();
   toast(drm.n+' gelöscht'+(dn?' ('+dn+(dn===1?' Produkt)':' Produkte)'):'')+'.','Rückgängig',function(){S.rooms.splice(Math.min(di,S.rooms.length),0,drm);if(wasCur)S.room=drm.id;save();renderAll()});return}
  if((b=t.closest('[data-room]'))){S.room=b.dataset.room;ui.menu=false;ui.panel=null;ui.tab='home';save();renderAll();return}
+ if((b=t.closest('[data-qd]'))){var qp=ui.panel&&prod(ui.panel.pid);
+  if(qp){var qs=(qp.u==='g'||qp.u==='ml')?100:1,qv=(qp.q==null||isNaN(qp.q))?0:qp.q;qv=Math.max(0,Math.round((qv+(+b.dataset.qd)*qs)*100)/100);qp.q=qv;if(!qp.u)qp.u='pk';save();var qi=$('qtyIn');if(qi)qi.value=String(qv).replace('.',',');updQ(qp);renderOver();renderFavs()}
+  return}
  if((b=t.closest('[data-lact]'))){var la=b.dataset.lact,lid=b.dataset.id,LL=LST();
   if(la==='add'){var li=$('listIn'),ln=li.value.trim();if(!ln){li.focus();return}
    var dup=LL.filter(function(x){return x.n.toLowerCase()===ln.toLowerCase()})[0];
