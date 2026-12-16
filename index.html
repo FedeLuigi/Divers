@@ -501,7 +501,8 @@ function renderPanel(){
  if(!ui.panel){el.classList.remove('on');el.innerHTML='';return}
  var p=prod(ui.panel.pid);if(!p){ui.panel=null;el.classList.remove('on');return}
  if(ui.panel.view){var qt=qtyText(p);
-  el.innerHTML='<div class="phead"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.n)+'</span><button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div><div class="pimg">'+psvg(p)+'</div><div class="qbig'+(qt?'':' none')+'">'+(qt||'Noch keine Menge')+'</div><div class="prow"><button data-act="more">'+(qt?'Bearbeiten':'Menge eingeben')+'</button></div>';
+  el.innerHTML='<div class="phead"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.n)+'</span><button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div><div class="qrow" style="margin:8px 0 0"><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Menge" value="'+(p.q!=null?String(p.q).replace('.',','):'')+'" aria-label="Menge"><select id="qtyU" aria-label="Einheit">'+UNITS.map(function(u){return '<option value="'+u[0]+'"'+((p.u||'pk')===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></div>';
+  setTimeout(function(){var i=$('qtyIn');if(i){i.focus();try{i.select()}catch(e){}}},80);
   el.classList.add('on');return}
  var h='<div class="phead">Produkt platzieren<button class="x" data-act="close" aria-label="Schließen">'+I.x+'</button></div>'+
   '<div class="pimg">'+psvg(p)+'</div><div class="pname">'+esc(p.n)+'</div><div class="plabel">Menge:</div><div class="qrow"><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 2" value="'+(p.q!=null?p.q:'')+'" aria-label="Menge"><select id="qtyU" aria-label="Einheit">'+UNITS.map(function(u){return '<option value="'+u[0]+'"'+((p.u||'pk')===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></div><div class="plabel">Platz wählen:</div>';
