@@ -178,7 +178,7 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .lclear{margin-top:6px;width:100%;height:44px;border-radius:14px;border:1.5px solid var(--line);background:#fff8;font-weight:800;font-size:15px}
 nav#tabs button{font-size:11.5px;min-width:0}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
-.dcol{background:var(--card);border-radius:14px;padding:4px 2px 4px;display:flex;flex-direction:column;align-items:stretch;min-height:230px;box-shadow:0 2px 8px rgba(70,50,20,.08);transition:background .12s,box-shadow .12s}
+.dcol{background:var(--card);border-radius:14px;padding:4px 2px 4px;display:flex;flex-direction:column;align-items:stretch;min-height:200px;box-shadow:0 2px 8px rgba(70,50,20,.08);transition:background .12s,box-shadow .12s}
 .dcol.today{box-shadow:0 0 0 2px var(--green),0 2px 8px rgba(70,50,20,.08)}
 .dcol.hot{background:var(--green-l);box-shadow:0 0 0 2px var(--green)}
 .dl{border:0;background:none;font:inherit;font-weight:800;font-size:13px;height:30px;color:var(--ink)}
@@ -187,17 +187,14 @@ nav#tabs button{font-size:11.5px;min-width:0}
 .ml{border:0;background:none;padding:2px 0 1px;display:flex;flex-direction:column;align-items:center;touch-action:none;position:relative;font:inherit}
 .ml svg{width:100%;max-width:40px;height:36px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));pointer-events:none}
 .ml i{font-style:normal;font-size:9px;font-weight:700;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);margin-top:1px;pointer-events:none}
-.ml.src,.gr.src{opacity:.35}
+.ml.src{opacity:.35}
 .dp{border:0;background:none;color:var(--muted);font-size:20px;font-weight:700;height:30px}
-.rl{display:flex;justify-content:space-between;align-items:baseline}
-.rl span{font-size:12px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
-.rtray{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin-bottom:6px}
-.gr{flex:0 0 84px;height:104px;border:0;border-radius:16px;background:var(--chip);padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;touch-action:pan-x;font:inherit;position:relative}
-.gr svg{width:100%;height:56px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-.gr span{font-size:12px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);pointer-events:none}
-.gr.new{background:var(--green-l);color:var(--green-d);justify-content:center;gap:4px}
-.gr.new b{font-size:30px;font-weight:700;line-height:1}
-.gr.new span{color:var(--green-d)}
+#rtray.hot::after{content:"Hier ablegen: aus dem Plan nehmen"}
+.wact{display:flex;gap:8px;margin-bottom:8px}
+.wact button{flex:1;height:36px;border:0;border-radius:12px;background:var(--chip);font:inherit;font-size:12.5px;font-weight:800;color:var(--ink)}
+.wact button.armed{background:#f3d9d2;color:#9a3a2a}
+#recBody{display:flex;flex-direction:column}
+#recBody .wk{flex:1;margin-bottom:0}
 .dpick{display:flex;flex-wrap:wrap;gap:8px}
 .dpick button{width:52px;height:52px;border-radius:14px;border:2px solid transparent;background:var(--chip);padding:6px}
 .dpick button.on{border-color:var(--green);background:var(--green-l)}
@@ -383,7 +380,7 @@ nav button.on{color:var(--green)}
   <section class="view" id="v-over"><div class="scroll" id="overBody"></div></section>
   <section class="view" id="v-favs"><div class="scroll" id="favsBody"></div></section>
   <section class="view" id="v-list"><div class="scroll" id="listBody"></div></section>
-  <section class="view" id="v-rec"><div class="scroll" id="recBody"></div></section>
+  <section class="view" id="v-rec"><div class="scroll" id="recBody"></div><div class="tray" id="rtray"></div></section>
 
   <nav id="tabs" aria-label="Hauptnavigation"></nav>
 </div>
@@ -684,14 +681,19 @@ function renderRecipes(){
   h+='<div class="dcol'+(d===today?' today':'')+'" data-day="'+d+'"><button class="dl" data-ract="pick" data-d="'+d+'" aria-label="'+DAYS[d]+', Eintrag hinzufügen">'+dn+'</button><div class="dm">'+
   l.map(function(m){return '<button class="ml" data-mid="'+m.id+'" data-d="'+d+'"'+(m.rid?' data-rid="'+m.rid+'"':'')+' aria-label="'+esc(mName(m))+'">'+mIcon(m)+'<i>'+esc(mName(m))+'</i></button>'}).join('')+
   '</div><button class="dp" data-ract="pick" data-d="'+d+'" aria-label="'+DAYS[d]+', Eintrag hinzufügen">+</button></div>'});
- h+='</div><div class="plabel rl">Deine Rezepte <span>Zieh sie auf einen Tag</span></div><div class="rtray"><button class="gr new" data-ract="new"><b>+</b><span>Neu</span></button>'+
-  RCP().slice().sort(function(a,b){return a.n.localeCompare(b.n,'de')}).map(function(x){return '<button class="gr" data-rid="'+x.id+'">'+svg(x.k||'bowl',x.a,x.b)+'<span>'+esc(x.n)+'</span></button>'}).join('')+'</div>';
- if(any)h+='<button class="lclear" data-ract="wlist">Zutaten der Woche auf die Einkaufsliste</button><button class="lclear" data-ract="wclear">Woche leeren</button>';
- el.innerHTML=h;
+ h+='</div>';
+ el.innerHTML=(any?'<div class="wact"><button data-ract="wlist">Zutaten auf die Liste</button><button data-ract="wclear">Woche leeren</button></div>':'')+h;
+ var cnt={};Object.keys(PL).forEach(function(k){PL[k].forEach(function(m){if(m.rid)cnt[m.rid]=(cnt[m.rid]||0)+1})});
+ var R=RCP().slice().sort(function(a,b){return a.n.localeCompare(b.n,'de')}),tr='<div class="thead"><h2>Deine Rezepte</h2><span class="count">'+R.length+(R.length===1?' Rezept':' Rezepte')+'</span><button class="add" data-ract="new">'+I.plus+'Hinzufügen</button></div><div class="strip">';
+ if(!R.length)tr+='<div class="empty">Noch nichts hier. Tippe auf Hinzufügen.</div>';
+ R.forEach(function(x){var c=cnt[x.id]||0;tr+='<button class="pc" data-rid="'+x.id+'" aria-label="'+esc(x.n)+'">'+svg(x.k||'bowl',x.a,x.b)+(c>1?'<em class="q">'+c+'×</em>':'')+(c?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(x.n)+'</span></button>'});
+ $('rtray').innerHTML=tr+'</div>';
+ 
 }
 /* Drag and Drop fuer Rezepte und Gerichte im Wochenplan */
 var rp=null,rd=null;
 function dayAt(x,y){var els=document.elementsFromPoint(x,y);for(var i=0;i<els.length;i++){var s=els[i].closest&&els[i].closest('[data-day]');if(s)return +s.dataset.day}return null}
+function overR(x,y){var b=$('rtray').getBoundingClientRect();return x>b.left&&x<b.right&&y>b.top-8&&y<b.bottom}
 function rStart(){
  if(!rp||rd)return;var g=document.createElement('div');g.className='ghost';
  var m=null;if(rp.mid)(PLN()[rp.d]||[]).forEach(function(x){if(x.id===rp.mid)m=x});
@@ -699,9 +701,10 @@ function rStart(){
  document.body.appendChild(g);rd={g:g,hot:null};rp.el.classList.add('src');
  try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}rMove(rp.lx,rp.ly)}
 function rMove(x,y){if(!rd)return;rd.g.style.transform='translate('+(x-36)+'px,'+(y-70)+'px) scale(1.12) rotate(-4deg)';
+ var ot=!!rp&&!!rp.mid&&overR(x,y);if(ot!==rd.tr){$('rtray').classList.toggle('hot',ot);rd.tr=ot}
  var d=dayAt(x,y);if(d!==rd.hot){document.querySelectorAll('.dcol.hot').forEach(function(e){e.classList.remove('hot')});if(d!=null){var c=document.querySelector('.dcol[data-day="'+d+'"]');if(c)c.classList.add('hot')}rd.hot=d}}
 function rEnd(drop,x,y){
- var pr=rp;rp=null;if(!rd)return;var d=dayAt(x,y),PL=PLN();rd.g.remove();document.querySelectorAll('.dcol.hot').forEach(function(e){e.classList.remove('hot')});rd=null;
+ var pr=rp;rp=null;if(!rd)return;var d=dayAt(x,y),PL=PLN();if(pr.mid&&overR(x,y))d=null;$('rtray').classList.remove('hot');rd.g.remove();document.querySelectorAll('.dcol.hot').forEach(function(e){e.classList.remove('hot')});rd=null;
  if(drop){
   if(d!=null){
    if(pr.mid){var m=null;PL[pr.d]=(PL[pr.d]||[]).filter(function(q){if(q.id===pr.mid){m=q;return false}return true});if(m)(PL[d]||(PL[d]=[])).push(m)}
@@ -713,8 +716,8 @@ function rEnd(drop,x,y){
  renderRecipes()}
 document.addEventListener('pointerdown',function(e){
  if(rd||rp||drag||(e.pointerType==='mouse'&&e.button!==0))return;
- var el=e.target.closest&&e.target.closest('.gr:not(.new),.ml');if(!el)return;
- rp={el:el,rid:el.dataset.rid,mid:el.dataset.mid||null,d:el.dataset.d,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:Date.now(),tray:el.classList.contains('gr'),touch:e.pointerType!=='mouse',timer:null};
+ var el=e.target.closest&&e.target.closest('.pc[data-rid],.ml');if(!el)return;
+ rp={el:el,rid:el.dataset.rid,mid:el.dataset.mid||null,d:el.dataset.d,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:Date.now(),tray:el.classList.contains('pc'),touch:e.pointerType!=='mouse',timer:null};
  if(rp.touch&&rp.tray)rp.timer=setTimeout(function(){if(rp&&!rd)rStart()},260)});
 document.addEventListener('pointermove',function(e){
  if(!rp)return;rp.lx=e.clientX;rp.ly=e.clientY;
@@ -982,7 +985,7 @@ document.addEventListener('click',function(e){
   else if(ra==='pickt'){var tx=$('mealIn').value.trim();if(!tx){$('mealIn').focus();return}(PL[rd]||(PL[rd]=[])).push({id:nid(),t:tx});save();closeSheet();renderRecipes()}
   else if(ra==='mdel'){PL[rd]=(PL[rd]||[]).filter(function(m){return m.id!==rid});save();closeSheet();renderRecipes()}
   else if(ra==='wlist'){var all=[];Object.keys(PL).forEach(function(k){PL[k].forEach(function(m){var r2=m.rid?rfind(m.rid):null;if(r2)ingLines(r2.i).forEach(function(x){all.push(x)})})});if(!all.length){toast('In den geplanten Rezepten stehen keine Zutaten.');return}var wn=addToList(all);toast(wn?wn+' Zutaten auf der Einkaufsliste.':'Alles stand schon auf der Liste.')}
-  else if(ra==='wclear'){if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Wirklich die ganze Woche leeren?';return}S.plan={};save();renderRecipes()}
+  else if(ra==='wclear'){if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Wirklich leeren?';return}S.plan={};save();renderRecipes()}
   return}
  if((b=t.closest('[data-qd]'))){var qp=ui.panel&&prod(ui.panel.pid);
   if(qp){var qs=(qp.u==='g'||qp.u==='ml')?100:1,qv=(qp.q==null||isNaN(qp.q))?0:qp.q;qv=Math.max(0,Math.round((qv+(+b.dataset.qd)*qs)*100)/100);qp.q=qv;if(!qp.u)qp.u='pk';save();var qi=$('qtyIn');if(qi)qi.value=String(qv).replace('.',',');updQ(qp);renderOver();renderFavs()}
