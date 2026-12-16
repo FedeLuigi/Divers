@@ -783,7 +783,10 @@ function listAdd(p,r){
  var e={id:nid(),n:p.n,k:p.k,a:p.a,b:p.b,done:false};L.push(e);return {e:e,fresh:true}
 }
 /* Mindestmenge: kommt ein Produkt aus dem Lager in den Schrank, wird sie als Menge eingesetzt (wenn weniger da ist) */
-function applyMin(p){if(p.m!=null&&!isNaN(p.m)&&(p.q==null||isNaN(p.q)||p.q<p.m)){p.q=p.m;if(!p.u)p.u='pk'}}
+var STD={pk:1,st:1,kg:1,l:1,g:500,ml:500};
+function stdAmt(p){return STD[p.u||'pk']||1}
+function applyMin(p){if(!p.u)p.u='pk';if(p.q==null||isNaN(p.q)||p.q<=0)p.q=(p.m!=null&&!isNaN(p.m)&&p.m>0)?p.m:stdAmt(p);else if(p.m!=null&&!isNaN(p.m)&&p.q<p.m)p.q=p.m}
+function addMore(p){if(p.q==null||isNaN(p.q)||p.q<=0)applyMin(p);else p.q=Math.round((p.q+stdAmt(p))*100)/100;save();ui.pop=p.id;toast(p.n+': jetzt '+qtyText(p)+'.')}
 function readMin(p){var i=$('minIn'),u=$('minU');if(!i)return;var v=parseFloat(String(i.value).replace(',','.'));p.m=isNaN(v)||v<0?null:v;if(u)p.u=u.value}
 function listUndo(res){if(!res)return;if(res.fresh)S.list=LST().filter(function(x){return x!==res.e});else res.e.done=true}
 function unplace(id){var p=prod(id);if(!p)return;var os=p.s,op=p.pos,r=roomOf(id);p.s=null;var res=listAdd(p,r);save();
@@ -819,7 +822,7 @@ function endDrag(drop,x,y){
  var id=drag.id,ok=false,changed=false;
  if(drop){
   var s=shelfAt(x,y);
-  if(s!=null){ok=place(id,s,x,y);changed=ok}
+  if(s!=null){var pp=prod(id);if(pp&&pp.s!=null&&drag.fromShelf==null){addMore(pp);changed=true}else{ok=place(id,s,x,y);changed=ok}}
   else if(overTray(x,y)){var p=prod(id);if(p&&p.s!=null){unplace(id);changed=true}}
  }
  drag.g.remove();document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});$('tray').classList.remove('hot');
