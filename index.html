@@ -152,6 +152,7 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .qrow{display:flex;gap:6px;margin-bottom:8px}
 .qbig{text-align:center;font-size:30px;font-weight:800;color:var(--green-d);margin:2px 0 10px;font-variant-numeric:tabular-nums}
 .qbig.none{font-size:14px;color:var(--muted);font-weight:700}
+#overBody .row small{color:var(--green-d);font-size:15px;font-weight:800}
 .door .slot{flex:0 0 50%}
 .it .tag{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);z-index:5;max-width:calc(100% + 16px);min-width:26px;height:11px;padding:0 7px;border-radius:3px;background:linear-gradient(180deg,#fffaf0 0,#f6ead2 55%,#ead9b8 100%);color:#5a4326;font:800 8px/11px var(--font);font-style:normal;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .5px 0 rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(184,150,96,.6),0 1px 0 #a98f5d,0 2px 0 #8c7345,0 3.5px 4px rgba(0,0,0,.45);pointer-events:none}
 .it .tag::before,.it .tag::after{content:"";position:absolute;top:4px;width:2px;height:2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0d58a,#9c7a2e);box-shadow:0 .5px 0 rgba(0,0,0,.35)}
@@ -526,11 +527,9 @@ function renderCats(){
 }
 function renderOver(){
  var r=room(),n=placedCount(r),t=r.p.length;
- var h='<h2>Übersicht: '+esc(r.n)+'</h2><div class="stats"><div class="stat"><b>'+t+'</b><span>Artikel</span></div><div class="stat"><b>'+n+'</b><span>im Schrank</span></div><div class="stat"><b>'+(t-n)+'</b><span>im Lager</span></div></div>';
+ var h='<h2>Übersicht: '+esc(r.n)+'</h2>';
  function rows(list){return list.map(function(p){return '<button class="row" data-open="'+p.id+'">'+psvg(p)+esc(p.n)+(p.f||qtyText(p)?'<small>'+qtyText(p)+(p.f&&qtyText(p)?' ':'')+(p.f?'♥':'')+'</small>':'')+'</button>'}).join('')}
- locs(r).forEach(function(s){var name=where(s),l=onShelf(r,s);h+='<div class="group"><h3><span>'+name+'</span><span>'+l.length+'/'+CAP+'</span></h3>'+(l.length?rows(l):'<div class="none">Leer</div>')+'</div>'});
- var un=r.p.filter(function(p){return p.s==null});
- h+='<div class="group"><h3><span>Noch nicht eingeräumt</span><span>'+un.length+'</span></h3>'+(un.length?rows(un):'<div class="none">Alles eingeräumt.</div>')+'</div>';
+ h+='<div class="group">'+(t?rows(r.p.slice().sort(function(a,b){return a.n.localeCompare(b.n,'de')})):'<div class="none">Noch keine Produkte.</div>')+'</div>';
  $('overBody').innerHTML=h;
 }
 function renderFavs(){
