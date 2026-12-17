@@ -389,7 +389,11 @@ nav button.on{color:var(--green)}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
 .tg.on{background:var(--green)}
 .tg.on::after{transform:translateX(18px)}
-.sheet .cabprev{margin:8px 0 0;height:96px}
+.sheet .cabprev{margin:0;height:112px}
+.settop{display:flex;gap:10px;margin-top:8px;align-items:stretch}
+.settop .cabprev{flex:1 1 0;min-width:0}
+.vseg{flex:1 1 0;min-width:0;flex-direction:column}
+.vseg .opt{flex:1;height:auto;font-size:14px;padding:0 6px}
 .btn2{height:46px;border-radius:14px;border:1.5px solid var(--line);background:#fff8;font-weight:800;font-size:15px}
 .setrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setfoot{display:flex;justify-content:center;gap:22px;margin-top:6px}.setfoot button{min-height:44px;border:0;background:none;padding:0 6px;font-size:13px;font-weight:800;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.setfoot .danger{color:#a73636}.setfoot .armed{background:#a73636;color:#fff;text-decoration:none;border-radius:10px;padding:0 12px}
 .btn2.danger{color:#a73636;border-color:#e3b3b3}
@@ -1094,7 +1098,7 @@ function cabSheet(){
 function tgl(k,on,label,at){return '<button class="srow tgrow" data-'+(at||'s')+'="'+k+'" data-v="'+(on?'0':'1')+'" role="switch" aria-checked="'+on+'"><span>'+label+'</span><i class="tg'+(on?' on':'')+'"></i></button>'}
 function setVis(){var r=room(),c=cfgOf(r),k=c.y==='k';
  function step(key,val,min,max,label){return '<div class="srow"><span>'+label+'</span><div class="stepper"><button data-s="'+key+'" data-v="-1" aria-label="'+label+' weniger"'+(val<=min?' disabled':'')+'>−</button><b>'+val+'</b><button data-s="'+key+'" data-v="1" aria-label="'+label+' mehr"'+(val>=max?' disabled':'')+'>+</button></div></div>'}
- return '<div class="seg"><button class="opt'+(!k?' on':'')+'" data-s="y" data-v="s">Schrank</button><button class="opt'+(k?' on':'')+'" data-s="y" data-v="k">Kühlschrank</button></div><div class="cabprev">'+cabPrev(c)+'</div>'+
+ return '<div class="settop"><div class="cabprev">'+cabPrev(c)+'</div><div class="seg vseg"><button class="opt'+(!k?' on':'')+'" data-s="y" data-v="s">Schrank</button><button class="opt'+(k?' on':'')+'" data-s="y" data-v="k">Kühlschrank</button></div></div>'+
   '<div class="sgrp">'+step('n',c.n,1,6,k?'Kühlfächer':'Fächer')+(k?step('f',c.f,1,4,'Tiefkühlfächer'):'')+
   '<div class="srow col"><span>Farbe: <b>'+TN[c.t]+'</b></span><div class="swatches">'+Object.keys(themesOf(c)).map(function(x){var th=themesOf(c)[x];return '<button class="sw'+(x===c.t?' on':'')+'" data-s="t" data-v="'+x+'" aria-label="'+TN[x]+'" aria-pressed="'+(x===c.t)+'" style="background:linear-gradient(135deg,'+th.d1+' 0 50%,'+th.fr+' 50%)"></button>'}).join('')+'</div></div></div>'+
   '<div class="sgrp">'+tgl('d',c.d,'Türen')+tgl('l',c.l,'Licht')+tgl('k',c.k,'Schilder mit Menge')+'</div>'}
