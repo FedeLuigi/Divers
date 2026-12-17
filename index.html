@@ -318,6 +318,8 @@ nav button.on{color:var(--green)}
 .scrim{position:fixed;inset:0;background:rgba(40,30,15,.42);z-index:150;display:none;align-items:flex-end;justify-content:center}
 .scrim.on{display:flex}
 .sheet{width:100%;max-width:520px;background:var(--card);border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;animation:rise .25s ease-out}
+.sheet{position:relative}
+.sheet .gz{position:absolute;left:0;right:0;top:0;height:46px;z-index:6;touch-action:none;cursor:grab}
 .grab{width:42px;height:5px;border-radius:3px;background:#cfc3ac;margin:0 auto 10px}
 .sheet h3{margin:4px 0 12px;font-size:20px;font-weight:800}
 .sheet label,.sheet .plabel{display:block;font-weight:800;font-size:13px;margin:10px 0 6px;color:#4b463c}
@@ -917,11 +919,12 @@ function place(id,shelf,x,y){
  var o=shelfLay(r,shelf).filter(function(q){return q.id!==id}),n1=o.length+1,w=sw(n1),px=1,it=document.querySelector('[data-shelf="'+shelf+'"] .items');
  if(typeof x==='number'&&it){var b=it.getBoundingClientRect();if(b.width>0)px=(x-b.left)/b.width}
  px=Math.max(w/2,Math.min(1-w/2,px));
- var best=null,bd=1e9,k,lo,hi,c;
- for(k=0;k<=o.length;k++){lo=k?o[k-1].px+w:w/2;hi=k<o.length?o[k].px-w:1-w/2;if(lo<=hi+1e-6){c=Math.max(lo,Math.min(hi,px));if(Math.abs(c-px)<bd){bd=Math.abs(c-px);best=c}}}
- p.s=shelf;
- if(best===null){var all=o.slice(),at=0;all.forEach(function(q){if(q.px<px)at++});all.splice(at,0,p);all.forEach(function(q,i){q.px=(i+.5)/all.length})}
- else p.px=best;
+ p.s=shelf;p.px=px;
+ var all=o.concat([p]).sort(function(a,b){return a.px-b.px}),pi=all.indexOf(p),m;
+ for(m=pi-1;m>=0;m--)all[m].px=Math.min(all[m].px,all[m+1].px-w);
+ for(m=pi+1;m<all.length;m++)all[m].px=Math.max(all[m].px,all[m-1].px-0+w);
+ for(m=0;m<all.length;m++)all[m].px=Math.max(all[m].px,m?all[m-1].px+w:w/2);
+ for(m=all.length-1;m>=0;m--)all[m].px=Math.min(all[m].px,m<all.length-1?all[m+1].px-w:1-w/2);
  var fin=o.concat([p]).sort(function(a,b){return a.px-b.px});fin.forEach(function(q,i){q.pos=i});
  touch(p);if(wasL)applyMin(p);
  save();ui.pop=id;return true;
@@ -965,7 +968,7 @@ function startDrag(){
 function moveGhost(x,y){
  if(!drag)return;
  drag.g.style.transform='translate('+(x-36)+'px,'+(y-70)+'px) scale(1.12) rotate(-4deg)';
- var s=shelfAt(x,y),t=s==null&&overTray(x,y);
+ var s=shelfAt(x,y-34),t=s==null&&overTray(x,y);
  if(s!==drag.hot){document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});
   if(s!=null){var el=document.querySelector('[data-shelf="'+s+'"]');if(el)el.classList.add('hot')}drag.hot=s}
  var showTray=t&&!!prod(drag.id)&&prod(drag.id).s!=null;
@@ -975,8 +978,8 @@ function endDrag(drop,x,y){
  if(!drag)return;
  var id=drag.id,ok=false,changed=false;
  if(drop){
-  var s=shelfAt(x,y);
-  if(s!=null){var pp=prod(id);if(pp&&pp.s!=null&&drag.fromShelf==null){addMore(pp);changed=true}else{ok=place(id,s,x,y);changed=ok}}
+  var s=shelfAt(x,y-34);
+  if(s!=null){var pp=prod(id);if(pp&&pp.s!=null&&drag.fromShelf==null){addMore(pp);changed=true}else{ok=place(id,s,x,y-34);changed=ok}}
   else if(overTray(x,y)){var p=prod(id);if(p&&p.s!=null){unplace(id);changed=true}}
  }
  drag.g.remove();document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});$('tray').classList.remove('hot');
@@ -1026,14 +1029,22 @@ document.addEventListener('input',function(e){
 /* ---------- Klicks ---------- */
 function sheet(html){
  var s=$('sheet'),old=s.querySelector('.sbody'),top=old?old.scrollTop:0;
- s.innerHTML='<div class="grab"></div><div class="sbody">'+html+'</div>';
+ s.innerHTML='<div class="grab"></div><div class="gz"></div><div class="sbody">'+html+'</div>';
  var ok=s.querySelector('.sbody > .ok');
  if(ok){var f=document.createElement('div');f.className='sfoot';f.appendChild(ok);s.appendChild(f)}
  s.classList.toggle('nofoot',!ok);
  $('scrim').classList.add('on');
  var nb=s.querySelector('.sbody');if(nb&&top)nb.scrollTop=top;
 }
-function closeSheet(){$('scrim').classList.remove('on');$('sheet').innerHTML='';$('sheet').onclick=null}
+function closeSheet(){var s=$('sheet');$('scrim').classList.remove('on');s.innerHTML='';s.onclick=null;s.style.transform='';s.style.transition='';$('scrim').style.background=''}
+/* Sheet nach unten wischen (oben am Rand anfassen) schliesst ihn */
+(function(){var sh=$('sheet'),sc=$('scrim'),d=null;
+ sh.addEventListener('pointerdown',function(e){if(!e.target.classList||!e.target.classList.contains('gz'))return;d={id:e.pointerId,y:e.clientY,t:Date.now(),dy:0};sh.style.transition='none';sh.style.animation='none';try{e.target.setPointerCapture(e.pointerId)}catch(x){}});
+ sh.addEventListener('pointermove',function(e){if(!d||e.pointerId!==d.id)return;d.dy=Math.max(0,e.clientY-d.y);sh.style.transform='translateY('+d.dy+'px)';sc.style.background='rgba(40,30,15,'+(.42*Math.max(.2,1-d.dy/Math.max(sh.offsetHeight,1)))+')'});
+ function end(e){if(!d||e.pointerId!==d.id)return;var dy=d.dy,v=dy/Math.max(Date.now()-d.t,1);d=null;sh.style.animation='';
+  if(dy>90||(dy>30&&v>.5)){sh.style.transition='transform .2s ease-in';sh.style.transform='translateY(100%)';setTimeout(closeSheet,190)}
+  else{sh.style.transition='transform .2s ease-out';sh.style.transform='';sc.style.background='';setTimeout(function(){sh.style.transition=''},220)}}
+ sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end)})();
 var catCur=0,SP=function(a,b){return [a,b]};
 var CAT=[
 ['Essen',[['Eier','eggs','st'],['Mehl','flour','kg'],['Zucker','jar','kg'],['Reis','jar','kg'],['Nudeln','pasta','pk'],['Brot','bread','st'],['Müsli','cereal','pk'],['Honig','honey','pk'],['Konfitüre','jar','pk'],['Schokolade','choc','st'],['Chips','chips','pk'],['Konserven','can','st'],['Tomatensauce','can','pk'],['Ketchup','ketchup','pk'],['Olivenöl','oil','l']]],
