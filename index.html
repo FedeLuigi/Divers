@@ -105,6 +105,7 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .it svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.38));pointer-events:none}
 .it.src{opacity:.25}
 .shelf .items{position:relative;z-index:3}
+.shelf .items>.it{position:absolute;top:10px;bottom:0;height:auto;flex:none;min-width:0}
 .it.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{0%{transform:translateY(-26px) scale(1.2);opacity:.2}100%{transform:none;opacity:1}}
 
@@ -612,6 +613,14 @@ function stackSvg(p){var n=copies(p),sv=psvg(p);if(n<2)return sv;var s=1/(1+.2*(
  for(var j=n-1;j>=1;j--)h+='<span class="bk" style="transform:translate('+(j*20)+'%,'+(-j*3)+'%);filter:brightness('+(1-.1*j)+')">'+sv+'</span>';
  return '<span class="stk" style="transform:translateX('+(-(n-1)*10*s)+'%) scale('+s+')">'+h+'<span class="fr">'+sv+'</span></span>'}
 function itB(p,s){return '<button class="it'+(ui.pop===p.id?' pop':'')+'" data-pid="'+p.id+'" aria-label="'+esc(p.n)+', '+where(s)+'">'+stackSvg(p)+(cfgOf(room()).k?'<i class="tag">'+(qtyText(p)||'–')+'</i>':'')+'</button>'}
+/* Fächer: Produkte stehen frei, p.px ist die Mitte (0 bis 1) entlang des Bretts */
+function sw(n){return n<=3?.33:Math.min(.25,1/n)}
+function shelfLay(r,s){var l=onShelf(r,s).sort(function(a,b){var x=typeof a.px==='number'?a.px:a.pos/100,y=typeof b.px==='number'?b.px:b.pos/100;return x-y});
+ if(l.some(function(p){return typeof p.px!=='number'}))l.forEach(function(p,i){p.px=(i+.5)/l.length});
+ var w=sw(l.length),i;for(i=0;i<l.length;i++)l[i].px=Math.max(l[i].px,i?l[i-1].px+w:w/2);
+ for(i=l.length-1;i>=0;i--)l[i].px=Math.min(l[i].px,i<l.length-1?l[i+1].px-w:1-w/2);
+ return l}
+function shelfHtml(r,s){var l=shelfLay(r,s),w=sw(l.length);return l.map(function(p){return itB(p,s).replace('<button class="it','<button style="left:'+((p.px-w/2)*100).toFixed(2)+'%;width:'+(w*100).toFixed(2)+'%" class="it')}).join('')}
 /* Türen: 4 Halterungen mit je 2 Plätzen = 8 Plätze. p.pos ist der Platz (0 bis 7), Produkte können an beliebiger Stelle stehen. */
 function doorSlots(r,s,skip){var a=[null,null,null,null,null,null,null,null],rest=[];
  onShelf(r,s).forEach(function(p){if(p.id===skip)return;var i=p.pos;if(typeof i==='number'&&i>=0&&i<8&&i===Math.floor(i)&&!a[i])a[i]=p;else rest.push(p)});
@@ -649,11 +658,11 @@ function renderHome(){
  var cab=cf.d?'<div class="door l'+tgt(DL)+'" data-shelf="'+DL+'">'+door(DL)+'</div>':'';
  cab+='<div class="inner"><button class="lamp" data-lamp="1" aria-label="Licht an oder aus"><i></i></button>';
  for(var s=0;s<cf.n;s++){
-  var its=onShelf(r,s).map(function(p){return itB(p,s)}).join('');
+  var its=shelfHtml(r,s);
   cab+='<div class="shelf'+tgt(s)+'" data-shelf="'+s+'"><div class="items">'+its+'</div><div class="board"></div></div>';
  }
  if(cf.y==='k'){cab+='<div class="fdiv"><span>❄ Tiefkühler</span></div><div class="frz" style="flex:'+cf.f+'">';
-  for(var fs=10;fs<10+cf.f;fs++){var fits=onShelf(r,fs).map(function(p){return itB(p,fs)}).join('');cab+='<div class="shelf'+tgt(fs)+'" data-shelf="'+fs+'"><div class="items">'+fits+'</div><div class="board"></div></div>'}
+  for(var fs=10;fs<10+cf.f;fs++){var fits=shelfHtml(r,fs);cab+='<div class="shelf'+tgt(fs)+'" data-shelf="'+fs+'"><div class="items">'+fits+'</div><div class="board"></div></div>'}
   cab+='</div>'}
  cab+='</div>'+(cf.d?'<div class="door r'+tgt(DR)+'" data-shelf="'+DR+'">'+door(DR)+'</div>':'');
  var ce=$('cab');ce.className='cab'+(cf.d?'':' nodoors')+(cf.l?'':' nolight')+(cf.y==='k'?' fridge':'');ce.setAttribute('style',themeStyle(themesOf(cf)[cf.t],cf.l));ce.innerHTML=cab;$('stage').style.setProperty('--n',cf.n+(cf.y==='k'?cf.f:0));
@@ -905,15 +914,16 @@ function place(id,shelf,x,y){
   if(t<0){var bb=-1,bs=1e9;for(var i=0;i<8;i++)if(!sl[i]){var dd=Math.abs(Math.floor(i/2)-Math.max(bk,0))*2+i%2;if(dd<bs){bs=dd;bb=i}}t=bb}
   if(t<0){toast('Diese Tür ist voll (max. '+CAP+' Artikel).');return false}
   p.s=shelf;p.pos=t;sl.forEach(function(q,i){if(q)q.pos=i});touch(p);if(wasL)applyMin(p);save();ui.pop=id;return true}
- var idx=list.length;
- if(typeof x==='number'){
-  var els=[].slice.call(document.querySelectorAll('[data-shelf="'+shelf+'"] .it')).filter(function(e){return e.dataset.pid!==id});
-  idx=0;els.forEach(function(e){var b=e.getBoundingClientRect();
-   if(shelf>=DL&&typeof y==='number'){if(y>b.bottom||(y>=b.top&&x>b.left+b.width/2))idx++}
-   else if(x>b.left+b.width/2)idx++});
- }
- list.splice(Math.min(idx,list.length),0,p);
- p.s=shelf;list.forEach(function(q,i){q.pos=i});touch(p);if(wasL)applyMin(p);
+ var o=shelfLay(r,shelf).filter(function(q){return q.id!==id}),n1=o.length+1,w=sw(n1),px=1,it=document.querySelector('[data-shelf="'+shelf+'"] .items');
+ if(typeof x==='number'&&it){var b=it.getBoundingClientRect();if(b.width>0)px=(x-b.left)/b.width}
+ px=Math.max(w/2,Math.min(1-w/2,px));
+ var best=null,bd=1e9,k,lo,hi,c;
+ for(k=0;k<=o.length;k++){lo=k?o[k-1].px+w:w/2;hi=k<o.length?o[k].px-w:1-w/2;if(lo<=hi+1e-6){c=Math.max(lo,Math.min(hi,px));if(Math.abs(c-px)<bd){bd=Math.abs(c-px);best=c}}}
+ p.s=shelf;
+ if(best===null){var all=o.slice(),at=0;all.forEach(function(q){if(q.px<px)at++});all.splice(at,0,p);all.forEach(function(q,i){q.px=(i+.5)/all.length})}
+ else p.px=best;
+ var fin=o.concat([p]).sort(function(a,b){return a.px-b.px});fin.forEach(function(q,i){q.pos=i});
+ touch(p);if(wasL)applyMin(p);
  save();ui.pop=id;return true;
 }
 /* Genommene Produkte kommen automatisch auf die Einkaufsliste (abschaltbar in den Einstellungen) */
