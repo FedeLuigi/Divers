@@ -710,7 +710,7 @@ function isLow(p){return p.m!=null&&p.q!=null&&!isNaN(p.q)&&p.q<p.m}
 function renderOver(){
  var r=room(),o=OPT(),n=placedCount(r),t=r.p.length;
  var h='<h2>Übersicht: '+esc(r.n)+'</h2>';
- function rows(list){return list.map(function(p){var on=!!onList(p),q=qtyText(p);return '<div class="orow"><button class="row" data-open="'+p.id+'">'+psvg(p)+esc(p.n)+(q?'<small'+(isLow(p)?' class="low"':'')+'>'+q+'</small>':'')+'</button><button class="ocart'+(on?' on':'')+'" data-ocart="'+p.id+'" aria-pressed="'+on+'" aria-label="'+esc(p.n)+(on?' von der Einkaufsliste nehmen':' auf die Einkaufsliste')+'">'+(on?I.chk:I.cart)+'</button></div>'}).join('')}
+ function rows(list){return list.map(function(p){var on=!!onList(p),q=qtyText(p);return '<div class="orow"><button class="row" data-open="'+p.id+'">'+psvg(p)+esc(p.n)+(q?'<small'+(isLow(p)?' class="low"':'')+'>'+q+'</small>':'')+'</button><button class="ocart'+(on?' on':'')+'" data-ocart="'+p.id+'" aria-pressed="'+on+'" aria-label="'+esc(p.n)+(on?' von der Einkaufsliste nehmen':' auf die Einkaufsliste')+'">'+I.cart+'</button></div>'}).join('')}
  var l=r.p.slice();if(o.onlyIn)l=l.filter(function(p){return p.s!=null});
  var by=o.sort||'az';
  l.sort(function(a,b){
