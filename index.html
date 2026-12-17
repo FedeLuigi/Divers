@@ -89,7 +89,7 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
   repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 46px),
   linear-gradient(180deg,var(--b1,#4f3b2d) 0%,var(--b2,#715542) 100%);
   border:6px solid var(--fr,#3a3632);border-bottom-width:9px;box-shadow:inset 16px 0 18px -8px rgba(0,0,0,.55),inset -16px 0 18px -8px rgba(0,0,0,.55),inset 0 18px 20px -10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
-.lamp{position:absolute;top:0;left:50%;width:76px;height:34px;margin-left:-38px;border:0;background:none;padding:0;z-index:4;display:flex;justify-content:center;align-items:flex-start}
+.lamp{position:absolute;top:0;left:50%;width:76px;height:14px;margin-left:-38px;border:0;background:none;padding:0;z-index:4;display:flex;justify-content:center;align-items:flex-start}
 .lamp i{display:block;margin-top:0;width:34px;height:6px;border-radius:0 0 6px 6px;background:#fff3d6;box-shadow:0 0 14px 4px rgba(255,232,170,.8)}
 .shelf{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 8px 0;transition:background .15s}
 .shelf+.shelf{border-top:0}
@@ -105,7 +105,29 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .it svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.38));pointer-events:none}
 .it.src{opacity:.25}
 .shelf .items{position:relative;z-index:3}
-.shelf .items>.it{position:absolute;top:10px;bottom:0;height:auto;flex:none;min-width:0}
+.items{padding-top:var(--pt,10px)}
+.tseg{display:flex;gap:2px;background:var(--chip);border-radius:12px;padding:3px;flex:none}
+.tseg button{border:0;background:none;font-weight:800;font-size:13px;color:var(--muted);padding:0 10px;height:28px;border-radius:9px;white-space:nowrap}
+.tseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.lcard{flex:0 0 118px;height:100%;border:0;border-radius:16px;background:var(--chip);display:grid;place-items:center;position:relative;touch-action:pan-x;padding:0 8px}
+.lcard .chk{position:absolute;top:5px;right:5px;width:17px;height:17px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.lcard .chk svg{width:10px;height:10px}
+.lcard.src{opacity:.35}
+.lb{position:absolute;top:2px;transform:translateX(-50%);z-index:6;height:15px;padding:0 9px;border-radius:3px;font:800 8.5px/15px var(--font);white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis;touch-action:none;-webkit-user-select:none;user-select:none;color:var(--lt);background:linear-gradient(180deg,var(--l1),var(--l2));text-shadow:0 .5px 0 rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px var(--le),0 1px 0 var(--le),0 2px 0 var(--le),0 3.5px 4px rgba(0,0,0,.45)}
+.lb.k0{--l1:#fffaf0;--l2:#f2e4c6;--lt:#5a4326;--le:#a98f5d}
+.lb.k1{--l1:#d9edcd;--l2:#a9cf9a;--lt:#24502a;--le:#6f9a63}
+.lb.k2{--l1:#dcecf6;--l2:#a9cbe3;--lt:#1f4966;--le:#6a98b8}
+.lb.k3{--l1:#f7d8ce;--l2:#e3a595;--lt:#7a2e22;--le:#b76a5a}
+.lb.k4{--l1:#fcefb8;--l2:#f0d36b;--lt:#6b4e0a;--le:#b69a3a}
+.lb.pv{position:static;transform:none;pointer-events:none;max-width:100%;display:inline-block;height:20px;line-height:20px;font-size:11px;padding:0 12px}
+.lb.gh{position:fixed;left:0;top:0;z-index:200;pointer-events:none;max-width:none;height:20px;line-height:20px;font-size:11px;padding:0 12px;will-change:transform}
+.lbprev{display:grid;place-items:center;height:56px;border-radius:14px;background:var(--chip);margin-bottom:4px}
+.lbpre{display:flex;flex-wrap:wrap;gap:6px}
+.lbpre button{border:0;background:var(--chip);border-radius:12px;height:32px;padding:0 12px;font-weight:700;font-size:13px;color:var(--ink)}
+.lbacts{display:flex;gap:8px;margin-top:12px}
+.lbacts button{flex:1;height:42px;border:0;border-radius:13px;background:var(--chip);font-weight:800;font-size:14px;color:var(--ink)}
+.lbacts button.dg{background:#f3d9d4;color:#8a2c20}
+.shelf .items>.it{position:absolute;top:var(--pt,10px);bottom:0;height:auto;flex:none;min-width:0}
 .it.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{0%{transform:translateY(-26px) scale(1.2);opacity:.2}100%{transform:none;opacity:1}}
 
@@ -623,6 +645,12 @@ function shelfLay(r,s){var l=onShelf(r,s).sort(function(a,b){var x=typeof a.px==
  for(i=l.length-1;i>=0;i--)l[i].px=Math.min(l[i].px,i<l.length-1?l[i+1].px-w:1-w/2);
  return l}
 function shelfHtml(r,s){var l=shelfLay(r,s),w=sw(l.length);return l.map(function(p){return itB(p,s).replace('<button class="it','<button style="left:'+((p.px-w/2)*100).toFixed(2)+'%;width:'+(w*100).toFixed(2)+'%" class="it')}).join('')}
+/* Beschriftungen: freie Schilder im Fach, r.lb = [{id,t,c,s,px}] */
+function LB(r){r=r||room();return r.lb||(r.lb=[])}
+function lbFind(id){for(var i=0;i<S.rooms.length;i++){var l=(S.rooms[i].lb||[]).filter(function(x){return x.id===id})[0];if(l)return l}return null}
+function lbOk(r,l){var c=cfgOf(r);return l.s!=null&&(l.s<c.n||(c.y==='k'&&l.s>=10&&l.s<10+c.f))}
+function lbHtml(r,s){return LB(r).filter(function(l){return l.s===s&&lbOk(r,l)}).map(function(l){return '<div class="lb k'+(l.c||0)+'" data-lid="'+l.id+'" style="left:'+(l.px*100).toFixed(1)+'%">'+esc(l.t)+'</div>'}).join('')}
+function shelfBox(r,s){var lh=lbHtml(r,s);return '<div class="items"'+(lh?' style="--pt:22px"':'')+'>'+shelfHtml(r,s)+lh+'</div>'}
 /* Türen: 4 Halterungen mit je 2 Plätzen = 8 Plätze. p.pos ist der Platz (0 bis 7), Produkte können an beliebiger Stelle stehen. */
 function doorSlots(r,s,skip){var a=[null,null,null,null,null,null,null,null],rest=[];
  onShelf(r,s).forEach(function(p){if(p.id===skip)return;var i=p.pos;if(typeof i==='number'&&i>=0&&i<8&&i===Math.floor(i)&&!a[i])a[i]=p;else rest.push(p)});
@@ -661,17 +689,20 @@ function renderHome(){
  cab+='<div class="inner"><button class="lamp" data-lamp="1" aria-label="Licht an oder aus"><i></i></button>';
  for(var s=0;s<cf.n;s++){
   var its=shelfHtml(r,s);
-  cab+='<div class="shelf'+tgt(s)+'" data-shelf="'+s+'"><div class="items">'+its+'</div><div class="board"></div></div>';
+  cab+='<div class="shelf'+tgt(s)+'" data-shelf="'+s+'">'+shelfBox(r,s)+'<div class="board"></div></div>';
  }
  if(cf.y==='k'){cab+='<div class="fdiv"><span>❄ Tiefkühler</span></div><div class="frz" style="flex:'+cf.f+'">';
-  for(var fs=10;fs<10+cf.f;fs++){var fits=shelfHtml(r,fs);cab+='<div class="shelf'+tgt(fs)+'" data-shelf="'+fs+'"><div class="items">'+fits+'</div><div class="board"></div></div>'}
+  for(var fs=10;fs<10+cf.f;fs++){var fits=shelfHtml(r,fs);cab+='<div class="shelf'+tgt(fs)+'" data-shelf="'+fs+'">'+shelfBox(r,fs)+'<div class="board"></div></div>'}
   cab+='</div>'}
  cab+='</div>'+(cf.d?'<div class="door r'+tgt(DR)+'" data-shelf="'+DR+'">'+door(DR)+'</div>':'');
  var ce=$('cab');ce.className='cab'+(cf.d?'':' nodoors')+(cf.l?'':' nolight')+(cf.y==='k'?' fridge':'');ce.setAttribute('style',themeStyle(themesOf(cf)[cf.t],cf.l));ce.innerHTML=cab;$('stage').style.setProperty('--n',cf.n+(cf.y==='k'?cf.f:0));
  ui.pop=null;
- var tray='<div class="thead"><h2>Deine Produkte</h2><span class="count">'+r.p.length+' Artikel</span><button class="add" id="btnAdd">'+I.plus+'Hinzufügen</button></div><div class="strip" id="strip">';
- if(!r.p.length)tray+='<div class="empty">Noch nichts hier. Tippe auf Hinzufügen.</div>';
+ var lm=ui.tm==='l';
+ var tray='<div class="thead"><div class="tseg"><button data-tm="p" class="'+(lm?'':'on')+'">Produkte</button><button data-tm="l" class="'+(lm?'on':'')+'">Beschriftungen</button></div><button class="add" id="btnAdd">'+I.plus+(lm?'Neu':'Hinzufügen')+'</button></div><div class="strip" id="strip">';
+ if(lm){if(!LB(r).length)tray+='<div class="empty">Noch keine Beschriftungen. Tippe auf Neu.</div>';LB(r).forEach(function(l){tray+='<button class="lcard" data-lid="'+l.id+'" aria-label="'+esc(l.t)+'"><span class="lb k'+(l.c||0)+' pv">'+esc(l.t)+'</span>'+(lbOk(r,l)?'<span class="chk">'+I.chk+'</span>':'')+'</button>'})}
+ else{if(!r.p.length)tray+='<div class="empty">Noch nichts hier. Tippe auf Hinzufügen.</div>';
  r.p.map(function(p,i){return [p,i]}).sort(function(a,b){return (b[0].t||0)-(a[0].t||0)||a[1]-b[1]}).forEach(function(x){var p=x[0];tray+='<button class="pc" data-pid="'+p.id+'" aria-label="'+esc(p.n)+'">'+psvg(p)+(qtyText(p)?'<em class="q">'+qtyText(p)+'</em>':'')+(p.s!=null?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(p.n)+'</span></button>'});
+ }
  $('tray').innerHTML=tray+'</div>';
  renderPanel();
  projectRacks();
@@ -1014,7 +1045,55 @@ function release(e,cancel){
 }
 document.addEventListener('pointerup',function(e){release(e,false)});
 document.addEventListener('pointercancel',function(e){release(e,true)});
-document.addEventListener('touchmove',function(e){if(drag&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if((drag||ld)&&e.cancelable)e.preventDefault()},{passive:false});
+/* Beschriftungen anlegen, ziehen und bearbeiten */
+var LCOLS=[['#fffaf0','#f2e4c6'],['#d9edcd','#a9cf9a'],['#dcecf6','#a9cbe3'],['#f7d8ce','#e3a595'],['#fcefb8','#f0d36b']],LPRE=['Frühstück','Backen','Snacks','Konserven','Pasta & Reis','Getränke','Gewürze','Öl & Essig','Süsses','Putzen'];
+function labelSheet(ed){
+ var col=ed?(ed.c||0):0;
+ function prev(){var v=$('lbIn').value.trim()||'Beschriftung';$('lbPrev').innerHTML='<span class="lb k'+col+' pv">'+esc(v)+'</span>'}
+ function cols(){$('lbCols').innerHTML=LCOLS.map(function(c,i){return '<button class="sw'+(i===col?' on':'')+'" data-lc="'+i+'" aria-label="Farbe '+(i+1)+'" aria-pressed="'+(i===col)+'" style="background:linear-gradient(135deg,'+c[0]+' 0 50%,'+c[1]+' 50%)"></button>'}).join('')}
+ sheet('<h3>'+(ed?'Beschriftung bearbeiten':'Beschriftung hinzufügen')+'</h3><div class="lbprev" id="lbPrev"></div><label for="lbIn">Text</label><input id="lbIn" maxlength="18" placeholder="z. B. Backen" value="'+(ed?esc(ed.t):'')+'" autocomplete="off" autocapitalize="words"><div class="plabel">Vorschläge</div><div class="lbpre" id="lbPre">'+LPRE.map(function(t){return '<button data-pre="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div><div class="plabel">Farbe</div><div class="swatches" id="lbCols"></div>'+(ed?'<div class="lbacts">'+(ed.s!=null?'<button data-lbact="home">Ins Lager</button>':'')+'<button class="dg" data-lbact="del">Löschen</button></div>':'')+'<button class="ok" id="lbOk">'+(ed?'Speichern':'Hinzufügen')+'</button>');
+ cols();prev();
+ $('lbIn').oninput=prev;
+ $('sheet').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pre!=null){$('lbIn').value=b.dataset.pre;prev();return}
+  if(b.dataset.lc!=null){col=+b.dataset.lc;cols();prev();return}
+  if(b.dataset.lbact==='home'){ed.s=null;save();closeSheet();renderAll();return}
+  if(b.dataset.lbact==='del'){var rr=roomOf2(ed);rr.lb=rr.lb.filter(function(x){return x!==ed});save();closeSheet();renderAll();return}
+  if(b.id==='lbOk'){var t=$('lbIn').value.trim();if(!t){$('lbIn').focus();return}
+   if(ed){ed.t=t;ed.c=col}else{LB().unshift({id:nid(),t:t,c:col,s:null,px:.5})}
+   save();closeSheet();renderAll();var st=$('strip');if(st)st.scrollLeft=0}}}
+function roomOf2(l){for(var i=0;i<S.rooms.length;i++)if((S.rooms[i].lb||[]).indexOf(l)>=0)return S.rooms[i];return room()}
+var lp=null,ld=null;
+function lStart(){if(!lp||ld)return;var l=lbFind(lp.id);if(!l){lp=null;return}
+ var g=document.createElement('div');g.className='lb gh k'+(l.c||0);g.textContent=l.t;document.body.appendChild(g);ld={g:g,l:l,hot:null,tr:false};lp.el.classList.add('src');
+ try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}lMove(lp.lx,lp.ly)}
+function lMove(x,y){if(!ld)return;ld.g.style.transform='translate('+x+'px,'+(y-34)+'px) translate(-50%,-50%) scale(1.12)';
+ var s=shelfAt(x,y-34);if(s!==ld.hot){document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});if(s!=null&&s<DL){var el=document.querySelector('[data-shelf="'+s+'"]');if(el)el.classList.add('hot')}ld.hot=s}
+ var tr=s==null&&ld.l.s!=null&&overTray(x,y);if(tr!==ld.tr){$('tray').classList.toggle('hot',tr);ld.tr=tr}}
+function lEnd(drop,x,y){var l=ld&&ld.l;if(ld){ld.g.remove();ld=null}document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});$('tray').classList.remove('hot');
+ if(drop&&l){var s=shelfAt(x,y-34);
+  if(s!=null&&s>=DL)toast('Beschriftungen kommen in die Fächer, nicht an die Türen.');
+  else if(s!=null){var it=document.querySelector('[data-shelf="'+s+'"] .items');if(it){var b=it.getBoundingClientRect(),px=b.width>0?(x-b.left)/b.width:.5;l.s=s;l.px=Math.max(.16,Math.min(.84,px));save()}}
+  else if(l.s!=null&&overTray(x,y)){l.s=null;save()}}
+ renderHome()}
+document.addEventListener('pointerdown',function(e){
+ if(lp||ld||drag||(e.pointerType==='mouse'&&e.button!==0))return;
+ var el=e.target.closest&&e.target.closest('[data-lid]');if(!el)return;
+ lp={el:el,id:el.dataset.lid,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:Date.now(),tray:el.classList.contains('lcard'),touch:e.pointerType!=='mouse',timer:null};
+ if(lp.touch&&lp.tray)lp.timer=setTimeout(function(){if(lp&&!ld)lStart()},260)});
+document.addEventListener('pointermove',function(e){
+ if(!lp)return;lp.lx=e.clientX;lp.ly=e.clientY;
+ if(!ld){var dx=e.clientX-lp.x,dy=e.clientY-lp.y,ax=Math.abs(dx),ay=Math.abs(dy);
+  if(lp.tray&&lp.touch){if(ay>8&&dy<0&&ay>ax*.7){clearTimeout(lp.timer);lStart()}else if(ax>10){clearTimeout(lp.timer);lp=null;return}}
+  else if(ax+ay>6)lStart()}
+ if(ld){e.preventDefault();lMove(e.clientX,e.clientY)}},{passive:false});
+function lRel(e,cancel){if(!lp)return;clearTimeout(lp.timer);var pr=lp;lp=null;
+ if(ld){lp=null;lEnd(!cancel,e.clientX,e.clientY);return}
+ pr.el.classList.remove('src');
+ if(!cancel&&Math.abs(e.clientX-pr.x)<10&&Math.abs(e.clientY-pr.y)<10&&Date.now()-pr.t<600){var l=lbFind(pr.id);if(l)labelSheet(l)}}
+document.addEventListener('pointerup',function(e){lRel(e,false)});
+document.addEventListener('pointercancel',function(e){lRel(e,true)});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='listIn'){e.preventDefault();var b=document.querySelector('[data-lact="add"]');if(b)b.click()}});
 /* Menge im Produktfenster speichern */
@@ -1159,7 +1238,8 @@ document.addEventListener('click',function(e){
  var b;
  if((b=t.closest('[data-tab]'))){ui.tab=b.dataset.tab;if(ui.tab!=='home')ui.panel=null;renderAll();return}
  if(t.closest('#btnSettings')){settingsSheet();return}
- if(t.closest('#btnAdd')){catSheet();return}
+ var tmb=t.closest('[data-tm]');if(tmb){ui.tm=tmb.dataset.tm;renderHome();return}
+ if(t.closest('#btnAdd')){if(ui.tm==='l')labelSheet();else catSheet();return}
  if(t.closest('#roomBtn')){ui.menu=!ui.menu;renderMenu();return}
  if((b=t.closest('[data-delroom]'))){var did=b.dataset.delroom;
   if(S.rooms.length<2){toast('Der letzte Raum kann nicht gelöscht werden.');return}
