@@ -279,6 +279,12 @@ nav#tabs button svg{width:26px;height:26px}
 .stat span{font-size:12px;font-weight:700;color:var(--muted)}
 .group{background:var(--card);border-radius:18px;padding:6px 6px;margin-bottom:12px;box-shadow:0 2px 10px rgba(70,50,20,.08)}
 .group h3{margin:8px 10px 4px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;display:flex;justify-content:space-between}
+.orow{display:flex;align-items:center;gap:4px}
+.orow .row{flex:1;min-width:0}
+.ocart{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff9;color:var(--green-d);display:grid;place-items:center;padding:0}
+.ocart svg{width:20px;height:20px}
+.ocart.on{background:var(--green);border-color:var(--green);color:#fff}
+.row small.low{color:#b4541d;font-weight:800}
 .row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:6px 10px;border-radius:12px;text-align:left;font-size:16px;font-weight:700}
 .row:active{background:var(--chip)}
 .row svg{width:38px;height:38px;flex:none}
@@ -667,6 +673,7 @@ function renderPanel(){
  el.innerHTML=h;el.classList.add('on');try{el.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
 }
 function renderTabs(){
+ var gb=$('btnSettings');if(gb)gb.style.visibility=ui.tab==='cats'?'hidden':'';
  var t=[['home','Home','home'],['over','Übersicht','bars'],['list','Einkauf','cart'],['rec','Rezepte','book']];
  $('tabs').innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" class="'+(ui.tab===x[0]?'on':'')+'"'+(ui.tab===x[0]?' aria-current="page"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span></button>'}).join('');
  ['home','cats','over','favs','list','rec'].forEach(function(v){$('v-'+v).classList.toggle('on',ui.tab===v)});
@@ -679,11 +686,20 @@ function renderCats(){
  h+='<div class="rc new"><input id="newRoom" maxlength="20" placeholder="Neuer Raum" autocomplete="off" aria-label="Name des neuen Raums"><button data-act="addroom">Raum anlegen</button></div></div>';
  $('catsBody').innerHTML=h;
 }
+function OPT(){return S.opt||(S.opt={})}
+function onList(p){var nm=p.n.toLowerCase();return LST().filter(function(x){return x.n.toLowerCase()===nm&&!x.done})[0]}
+function isLow(p){return p.m!=null&&p.q!=null&&!isNaN(p.q)&&p.q<p.m}
 function renderOver(){
- var r=room(),n=placedCount(r),t=r.p.length;
+ var r=room(),o=OPT(),n=placedCount(r),t=r.p.length;
  var h='<h2>Übersicht: '+esc(r.n)+'</h2>';
- function rows(list){return list.map(function(p){return '<button class="row" data-open="'+p.id+'">'+psvg(p)+esc(p.n)+(p.f||qtyText(p)?'<small>'+qtyText(p)+(p.f&&qtyText(p)?' ':'')+(p.f?'♥':'')+'</small>':'')+'</button>'}).join('')}
- h+='<div class="group">'+(t?rows(r.p.slice().sort(function(a,b){return a.n.localeCompare(b.n,'de')})):'<div class="none">Noch keine Produkte.</div>')+'</div>';
+ function rows(list){return list.map(function(p){var on=!!onList(p),q=qtyText(p);return '<div class="orow"><button class="row" data-open="'+p.id+'">'+psvg(p)+esc(p.n)+(q?'<small'+(isLow(p)?' class="low"':'')+'>'+q+'</small>':'')+'</button><button class="ocart'+(on?' on':'')+'" data-ocart="'+p.id+'" aria-pressed="'+on+'" aria-label="'+esc(p.n)+(on?' von der Einkaufsliste nehmen':' auf die Einkaufsliste')+'">'+(on?I.chk:I.cart)+'</button></div>'}).join('')}
+ var l=r.p.slice();if(o.onlyIn)l=l.filter(function(p){return p.s!=null});
+ var by=o.sort||'az';
+ l.sort(function(a,b){
+  if(by==='low'){var d=(isLow(b)?1:0)-(isLow(a)?1:0);if(d)return d}
+  else if(by==='recent'){var d2=(b.t||0)-(a.t||0);if(d2)return d2}
+  return a.n.localeCompare(b.n,'de')});
+ h+='<div class="group">'+(l.length?rows(l):'<div class="none">'+(t?'Nichts im Schrank.':'Noch keine Produkte.')+'</div>')+'</div>';
  $('overBody').innerHTML=h;
 }
 function renderFavs(){
@@ -725,6 +741,7 @@ fish:{l:'Fisch',a:'#7fb4d6',b:'#3d6f94',d:function(a,b){return `<path d="M10 34q
 steak:{l:'Fleisch',a:'#c0583f',b:'#7a2e22',d:function(a,b){return `<path d="M10 36C8 22 22 12 38 14c14 2 18 14 14 24-4 10-20 14-30 10-6-2-11-6-12-12z" fill="${a}"/><path d="M14 36c-2-10 8-18 22-17 10 1 14 8 11 16-3 8-16 11-24 8-5-2-8-4-9-7z" fill="${b}" opacity=".35"/><circle cx="26" cy="30" r="6" fill="#f3e3d3"/><circle cx="26" cy="30" r="3" fill="${b}" opacity=".6"/><path d="M18 20q10-4 20 0M40 44q6-3 8-9" stroke="#fff" stroke-width="2" opacity=".4" fill="none" stroke-linecap="round"/>`}}
 };
 Object.keys(NEW3).forEach(function(k){ICONS[k]=NEW3[k]});
+function autoIng(rid){if(!OPT().ing)return;var r=rfind(rid);if(r)addToList(ingLines(r.i))}
 function mIcon(m){var r=m.rid?rfind(m.rid):null;return r?svg(r.k||'bowl',r.a,r.b):svg('bowl')}
 function mName(m){var r=m.rid?rfind(m.rid):null;return r?r.n:(m.t||'?')}
 function renderRecipes(){
@@ -761,7 +778,7 @@ function rEnd(drop,x,y){
  if(drop){
   if(d!=null){
    if(pr.mid){var m=null;PL[pr.d]=(PL[pr.d]||[]).filter(function(q){if(q.id===pr.mid){m=q;return false}return true});if(m)(PL[d]||(PL[d]=[])).push(m)}
-   else (PL[d]||(PL[d]=[])).push({id:nid(),rid:pr.rid});
+   else{(PL[d]||(PL[d]=[])).push({id:nid(),rid:pr.rid});autoIng(pr.rid)}
    save()}
   else if(pr.mid){var gone=null,old=pr.d;PL[old]=(PL[old]||[]).filter(function(q){if(q.id===pr.mid){gone=q;return false}return true});save();
    if(gone)toast(mName(gone)+' entfernt.','Rückgängig',function(){(PLN()[old]||(PLN()[old]=[])).push(gone);save();renderRecipes()})}
@@ -1013,15 +1030,27 @@ function cabSheet(){
   draw();
  };
 }
-function tgl(k,on,label){return '<button class="srow tgrow" data-s="'+k+'" data-v="'+(on?'0':'1')+'" role="switch" aria-checked="'+on+'"><span>'+label+'</span><i class="tg'+(on?' on':'')+'"></i></button>'}
+function tgl(k,on,label,at){return '<button class="srow tgrow" data-'+(at||'s')+'="'+k+'" data-v="'+(on?'0':'1')+'" role="switch" aria-checked="'+on+'"><span>'+label+'</span><i class="tg'+(on?' on':'')+'"></i></button>'}
 function setVis(){var r=room(),c=cfgOf(r),k=c.y==='k';
  function step(key,val,min,max,label){return '<div class="srow"><span>'+label+'</span><div class="stepper"><button data-s="'+key+'" data-v="-1" aria-label="'+label+' weniger"'+(val<=min?' disabled':'')+'>−</button><b>'+val+'</b><button data-s="'+key+'" data-v="1" aria-label="'+label+' mehr"'+(val>=max?' disabled':'')+'>+</button></div></div>'}
  return '<div class="seg"><button class="opt'+(!k?' on':'')+'" data-s="y" data-v="s">Schrank</button><button class="opt'+(k?' on':'')+'" data-s="y" data-v="k">Kühlschrank</button></div><div class="cabprev">'+cabPrev(c)+'</div>'+
   '<div class="sgrp">'+step('n',c.n,1,6,k?'Kühlfächer':'Fächer')+(k?step('f',c.f,1,4,'Tiefkühlfächer'):'')+
   '<div class="srow col"><span>Farbe: <b>'+TN[c.t]+'</b></span><div class="swatches">'+Object.keys(themesOf(c)).map(function(x){var th=themesOf(c)[x];return '<button class="sw'+(x===c.t?' on':'')+'" data-s="t" data-v="'+x+'" aria-label="'+TN[x]+'" aria-pressed="'+(x===c.t)+'" style="background:linear-gradient(135deg,'+th.d1+' 0 50%,'+th.fr+' 50%)"></button>'}).join('')+'</div></div></div>'+
-  '<div class="sgrp">'+tgl('d',c.d,'Türen')+tgl('l',c.l,'Licht')+tgl('k',c.k,'Schilder mit Menge')+tgl('e',c.e,'Genommenes auf die Einkaufsliste')+'</div>'}
+  '<div class="sgrp">'+tgl('d',c.d,'Türen')+tgl('l',c.l,'Licht')+tgl('k',c.k,'Schilder mit Menge')+'</div>'}
+function optSheet(title,html,fn){sheet('<h3>'+title+'</h3>'+html);$('sheet').onclick=function(e){var b=e.target.closest('[data-o]');if(!b)return;fn(b,b.dataset.o,b.dataset.v)}}
+function armBtn(b,txt){if(!b.classList.contains('armed')){b.classList.add('armed');b.dataset.txt=b.textContent;b.textContent=txt;return false}return true}
 function settingsSheet(){
- sheet('<h3>Einstellungen</h3>'+setVis()+'<div class="setfoot"><button id="sClear">Schrank leeren</button><button class="danger" id="sReset">Zurücksetzen</button></div>');
+ var t=ui.tab,o=OPT();
+ if(t==='over'){return optSheet('Einstellungen: Übersicht','<div class="plabel">Sortierung</div><div class="seg"><button class="opt'+((o.sort||'az')==='az'?' on':'')+'" data-o="sort" data-v="az">A–Z</button><button class="opt'+(o.sort==='low'?' on':'')+'" data-o="sort" data-v="low">Knapp</button><button class="opt'+(o.sort==='recent'?' on':'')+'" data-o="sort" data-v="recent">Zuletzt</button></div><div class="sgrp">'+tgl('onlyIn',!!o.onlyIn,'Nur Produkte im Schrank','o')+'</div>',function(b,k,v){if(k==='sort')o.sort=v;else if(k==='onlyIn')o.onlyIn=!o.onlyIn;save();renderOver();settingsSheet()})}
+ if(t==='list'){var rr=room(),cc=cfgOf(rr);return optSheet('Einstellungen: Einkauf','<div class="sgrp">'+tgl('auto',cc.e,'Genommenes aus '+esc(rr.n)+' automatisch auf die Liste','o')+'</div><div class="setrow"><button class="btn2" data-o="clear">Erledigte entfernen</button><button class="btn2 danger" data-o="wipe">Liste leeren</button></div>',function(b,k){
+   if(k==='auto'){var c2=rr.c||(rr.c={});c2.e=!cfgOf(rr).e;save();settingsSheet()}
+   else if(k==='clear'){S.list=LST().filter(function(x){return !x.done});save();renderAll();closeSheet()}
+   else if(k==='wipe'){if(!armBtn(b,'Wirklich leeren?'))return;S.list=[];save();renderAll();closeSheet()}})}
+ if(t==='rec'){return optSheet('Einstellungen: Rezepte','<div class="sgrp">'+tgl('ing',!!o.ing,'Zutaten beim Einplanen auf die Einkaufsliste','o')+'</div><div class="setrow"><button class="btn2" data-o="wlist">Zutaten der Woche auf die Liste</button><button class="btn2 danger" data-o="wclear">Woche leeren</button></div>',function(b,k){
+   if(k==='ing'){o.ing=!o.ing;save();settingsSheet()}
+   else if(k==='wlist'){var all=[],PL=PLN();Object.keys(PL).forEach(function(d){PL[d].forEach(function(m){var r2=m.rid?rfind(m.rid):null;if(r2)ingLines(r2.i).forEach(function(x){all.push(x)})})});if(all.length)addToList(all);closeSheet();toast(all.length?'Zutaten stehen auf der Einkaufsliste.':'In der Woche sind keine Rezepte mit Zutaten.')}
+   else if(k==='wclear'){if(!armBtn(b,'Wirklich leeren?'))return;S.plan={};save();renderRecipes();closeSheet()}})}
+ sheet('<h3>Einstellungen: '+(cfgOf(room()).y==='k'?'Kühlschrank':'Schrank')+'</h3>'+setVis()+'<div class="setfoot"><button id="sClear">Schrank leeren</button><button class="danger" id="sReset">Zurücksetzen</button></div>');
  $('sClear').onclick=function(){room().p.forEach(function(p){p.s=null});save();closeSheet();renderAll();toast('Alle Produkte liegen im Lager.')};
  var armed=false;$('sReset').onclick=function(){if(!armed){armed=true;this.classList.add('armed');this.textContent='Wirklich alles zurücksetzen?';return}S=demo();save();ui.panel=null;closeSheet();renderAll()};
  
@@ -1062,7 +1091,7 @@ document.addEventListener('click',function(e){
   else if(ra==='rdel'){if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Wirklich löschen?';return}
    var gone=rfind(rid);if(gone){Object.keys(PL).forEach(function(k){PL[k].forEach(function(m){if(m.rid===rid){m.rid=null;m.t=gone.n}})});S.recipes=RC.filter(function(x){return x.id!==rid})}save();closeSheet();renderRecipes();toast('Rezept gelöscht.')}
   else if(ra==='pick'){pickSheet(+rd)}
-  else if(ra==='pickr'){(PL[rd]||(PL[rd]=[])).push({id:nid(),rid:rid});save();closeSheet();rsub='w';renderRecipes()}
+  else if(ra==='pickr'){(PL[rd]||(PL[rd]=[])).push({id:nid(),rid:rid});autoIng(rid);save();closeSheet();rsub='w';renderRecipes()}
   else if(ra==='pickt'){var tx=$('mealIn').value.trim();if(!tx){$('mealIn').focus();return}(PL[rd]||(PL[rd]=[])).push({id:nid(),t:tx});save();closeSheet();renderRecipes()}
   else if(ra==='mdel'){PL[rd]=(PL[rd]||[]).filter(function(m){return m.id!==rid});save();closeSheet();renderRecipes()}
   else if(ra==='wlist'){var all=[];Object.keys(PL).forEach(function(k){PL[k].forEach(function(m){var r2=m.rid?rfind(m.rid):null;if(r2)ingLines(r2.i).forEach(function(x){all.push(x)})})});if(!all.length){toast('In den geplanten Rezepten stehen keine Zutaten.');return}var wn=addToList(all);toast(wn?wn+' Zutaten auf der Einkaufsliste.':'Alles stand schon auf der Liste.')}
@@ -1079,6 +1108,7 @@ document.addEventListener('click',function(e){
   else if(la==='del'){S.list=LL.filter(function(x){return x.id!==lid});save();renderList()}
   else if(la==='clear'){S.list=LL.filter(function(x){return !x.done});save();renderList()}
   return}
+ if((b=t.closest('[data-ocart]'))){var cp=prod(b.dataset.ocart);if(cp){var ex=onList(cp);if(ex)S.list=LST().filter(function(x){return x!==ex});else{var L2=LST(),nm2=cp.n.toLowerCase(),old=L2.filter(function(x){return x.n.toLowerCase()===nm2})[0];if(old)old.done=false;else L2.push({id:nid(),n:cp.n,k:cp.k,a:cp.a,b:cp.b,done:false})}save();renderOver();renderList()}return}
  if((b=t.closest('[data-open]'))){var id=b.dataset.open,r=roomOf(id);if(r){S.room=r.id;save()}ui.tab='home';renderAll();openPanel(id);return}
  if((b=t.closest('[data-sel]'))){if(ui.panel){ui.panel.sel=+b.dataset.sel;renderHome()}return}
  if((b=t.closest('[data-act]'))){
