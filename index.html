@@ -205,6 +205,8 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .qb[data-qd="-1"]{background:#fff;color:var(--green-d);border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line)}
 .qstep input{text-align:center;font-weight:800;height:40px}
 #overBody .row small{color:var(--green-d);font-size:15px;font-weight:800}
+.lhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.lhead h2{margin:0}
+.round.sm{width:40px;height:40px;flex:none}
 .addrow{display:flex;gap:8px;margin-bottom:12px}
 .lprev{flex:none;width:44px;height:44px;border-radius:14px;background:var(--chip);display:grid;place-items:center}
 .lprev svg{width:32px;height:32px}
@@ -242,6 +244,8 @@ nav#tabs button{font-size:11.5px;min-width:0}
 .wcell{display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:100px}
 .wcell button{flex:1;min-height:36px;border:0;border-radius:14px;background:var(--chip);font:inherit;font-size:12.5px;font-weight:800;color:var(--ink);padding:0 8px}
 .wcell button.armed{background:#f3d9d2;color:#9a3a2a}
+.wcell .wrow{display:flex;gap:6px;flex:1;min-height:40px;align-items:center;justify-content:flex-end}.wcell .wrow button:not(.round){flex:1;height:100%}
+.wcell .round.sm{flex:none;height:40px;padding:0;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(70,50,20,.14)}
 .wcell .whint{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:0 10px}
 #rtray.hot::after{content:"Hier ablegen: aus dem Plan nehmen"}
 .wact{display:flex;gap:8px;margin-bottom:8px}
@@ -514,6 +518,7 @@ nav button.on{color:var(--green)}
 <script>
 (function(){
 'use strict';
+var GEAR='<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="13" cy="13" r="8.2" stroke-width="4.2" stroke-dasharray="3.3 2.7"/><circle cx="13" cy="13" r="6.4" stroke-width="2.6"/><circle cx="13" cy="13" r="2.6" stroke-width="2.6"/></svg>';
 var CAP=8, KEY='myhome.v1', DL=100, DR=101;
 /* Schrank-Farbwelten: Tür, Rahmen, Rückwand, Licht */
 var THEMES={
@@ -771,6 +776,7 @@ function renderPanel(){
 function renderTabs(){
  var rb=$('roomBtn');if(rb){var hide=ui.tab==='list'||ui.tab==='rec';rb.style.display=hide?'none':'';if(hide&&ui.menu){ui.menu=false;renderMenu()}}
  var gb=$('btnSettings');if(gb)gb.style.visibility=ui.tab==='cats'?'hidden':'';
+ var hd=document.querySelector('header');if(hd)hd.style.display=(ui.tab==='list'||ui.tab==='rec')?'none':'';
  var t=[['home','Home','home'],['over','Übersicht','bars'],['list','Einkauf','cart'],['rec','Rezepte','book']];
  $('tabs').innerHTML=t.map(function(x){return '<button data-tab="'+x[0]+'" class="'+(ui.tab===x[0]?'on':'')+'"'+(ui.tab===x[0]?' aria-current="page"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span></button>'}).join('');
  ['home','cats','over','favs','list','rec'].forEach(function(v){$('v-'+v).classList.toggle('on',ui.tab===v)});
@@ -829,7 +835,7 @@ function iconFor(nm){var q=String(nm||'').trim().toLowerCase(),c=[];if(!q)return
 function LST(){return S.list||(S.list=[])}
 function renderList(){
  var L=LST(),el=$('listBody');if(!el)return;
- var h='<h2>Einkaufsliste</h2><div class="addrow"><span class="lprev" id="listPrev">'+svg('basket')+'</span><input id="listIn" maxlength="30" placeholder="Etwas hinzufügen" autocomplete="off" aria-label="Neuer Eintrag"><button data-lact="add">Hinzufügen</button></div>';
+ var h='<div class="lhead"><h2>Einkaufsliste</h2><button class="round sm" data-gear="1" aria-label="Einstellungen">'+GEAR+'</button></div><div class="addrow"><input id="listIn" maxlength="30" placeholder="Etwas hinzufügen" autocomplete="off" aria-label="Neuer Eintrag"><button data-lact="add">Hinzufügen</button></div>';
  if(L.length)h+='<div class="group">'+L.slice().sort(function(a,b){return (a.done?1:0)-(b.done?1:0)}).map(function(x){return '<div class="lrow'+(x.done?' done':'')+'" data-lact="toggle" data-id="'+x.id+'" role="button" aria-pressed="'+!!x.done+'"><span class="lchk">'+I.chk+'</span>'+svg(x.k||'basket',x.a,x.b)+'<span class="ln">'+esc(x.n)+'</span>'+((x.c||1)>1?'<span class="lc">'+x.c+'×</span>':'')+'<button class="lx" data-lact="del" data-id="'+x.id+'" aria-label="'+esc(x.n)+' entfernen">'+I.x+'</button></div>'}).join('')+'</div>';
  if(L.some(function(x){return x.done}))h+='<button class="lclear" data-lact="clear">Erledigte entfernen</button>';
  el.innerHTML=h;
@@ -862,7 +868,7 @@ function renderRecipes(){
   h+='<div class="dcol'+(d===today?' today':'')+'" data-day="'+d+'"><button class="dl" data-ract="pick" data-d="'+d+'" aria-label="'+DAYS[d]+', Eintrag hinzufügen">'+dn+'</button><div class="dm">'+
   l.map(function(m){return '<button class="ml" data-mid="'+m.id+'" data-d="'+d+'"'+(m.rid?' data-rid="'+m.rid+'"':'')+' aria-label="'+esc(mName(m))+'">'+mIcon(m)+'<i>'+esc(mName(m))+'</i></button>'}).join('')+
   '</div></div>'});
- h+='<div class="wcell">'+(any?'<button data-ract="wlist">Zutaten auf die Liste</button><button data-ract="wclear">Woche leeren</button>':'<div class="whint">Ziehe Rezepte auf einen Tag</div>')+'</div></div>';
+ h+='<div class="wcell">'+(any?'<button data-ract="wlist">Zutaten auf die Liste</button>':'<div class="whint">Ziehe Rezepte auf einen Tag</div>')+'<div class="wrow">'+(any?'<button data-ract="wclear">Woche leeren</button>':'')+'<button class="round sm" data-gear="1" aria-label="Einstellungen">'+GEAR+'</button></div></div></div>';
  el.innerHTML=h;
  var cnt={};Object.keys(PL).forEach(function(k){PL[k].forEach(function(m){if(m.rid)cnt[m.rid]=(cnt[m.rid]||0)+1})});
  var R=RCP().slice().sort(function(a,b){return a.n.localeCompare(b.n,'de')}),tr='<div class="thead"><h2>Deine Rezepte</h2><span class="count">'+R.length+(R.length===1?' Rezept':' Rezepte')+'</span><button class="add" data-ract="new">'+I.plus+'Hinzufügen</button></div><div class="strip">';
@@ -1306,7 +1312,7 @@ document.addEventListener('click',function(e){
  if(ui.panel&&Date.now()-(ui.panelAt||0)>450&&!t.closest('#panel,.it,.pc,#sheet,#scrim,.toast,#toast,.usel')&&document.body.contains(t)){ui.panel=null;$('panel').classList.remove('on');document.querySelectorAll('[data-shelf].target').forEach(function(x){x.classList.remove('target')});renderHome()}
  var b;
  if((b=t.closest('[data-tab]'))){ui.tab=b.dataset.tab;if(ui.tab!=='home')ui.panel=null;renderAll();return}
- if(t.closest('#btnSettings')){settingsSheet();return}
+ if(t.closest('#btnSettings,[data-gear]')){settingsSheet();return}
  var tmb=t.closest('[data-tm]');if(tmb){ui.tm=tmb.dataset.tm;renderHome();return}
  if(t.closest('#btnAdd')){if(ui.tm==='l')labelSheet();else catSheet();return}
  if(t.closest('#roomBtn')){ui.menu=!ui.menu;renderMenu();return}
