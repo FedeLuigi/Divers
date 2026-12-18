@@ -889,7 +889,7 @@ function lqty(x){var c=x.c||1;
 function renderList(){
  var L=LST(),el=$('listBody');if(!el)return;
  var h='<div class="addrow"><input id="listIn" maxlength="30" placeholder="Etwas hinzufügen" autocomplete="off" aria-label="Neuer Eintrag"><button data-lact="add">Hinzufügen</button></div>';
- if(L.length)h+='<div class="group">'+L.slice().sort(function(a,b){return (a.done?1:0)-(b.done?1:0)}).map(function(x){return '<div class="lrow'+(x.done?' done':'')+'" data-lact="toggle" data-id="'+x.id+'" role="button" aria-pressed="'+!!x.done+'"><span class="lchk">'+I.chk+'</span>'+svg(x.k||'basket',x.a,x.b)+'<span class="ln">'+esc(x.n)+'</span>'+lqty(x)+'<button class="lx" data-lact="del" data-id="'+x.id+'" aria-label="'+esc(x.n)+' entfernen">'+I.x+'</button></div>'}).join('')+'</div>';
+ if(L.length)h+='<div class="group">'+L.slice().sort(function(a,b){return (b.done?1:0)-(a.done?1:0)}).map(function(x){return '<div class="lrow'+(x.done?' done':'')+'" data-lact="toggle" data-id="'+x.id+'" role="button" aria-pressed="'+!!x.done+'"><span class="lchk">'+I.chk+'</span>'+svg(x.k||'basket',x.a,x.b)+'<span class="ln">'+esc(x.n)+'</span>'+lqty(x)+'<button class="lx" data-lact="del" data-id="'+x.id+'" aria-label="'+esc(x.n)+' entfernen">'+I.x+'</button></div>'}).join('')+'</div>';
  if(L.some(function(x){return x.done}))h+='<button class="lclear" data-lact="clear">Erledigte entfernen</button>';
  el.innerHTML=h;
 }
