@@ -53,6 +53,14 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 
 /* Raumwahl */
 .roombar{display:flex;flex:none;position:relative;z-index:30}
+#roomDots{display:flex;gap:4px;height:6px;margin-top:3px}#roomDots:empty{display:none}
+#roomDots b{width:6px;height:6px;border-radius:50%;background:#cfc5b0;transition:background .25s,transform .25s,width .25s}
+#roomDots b.on{background:var(--green);width:14px;border-radius:3px}
+.rn{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.pill.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.3)}
+.pill.bump #roomName{animation:rname .38s ease-out}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes rname{from{opacity:0;transform:translateX(var(--rx,12px))}to{opacity:1;transform:none}}
 #roomName{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill{display:flex;align-items:center;gap:7px;height:46px;padding:0 14px 0 12px;border-radius:20px;border:0;background:var(--card);box-shadow:0 2px 10px rgba(70,50,20,.14);font-weight:800;font-size:17px}
 .pill svg.ri{width:24px;height:24px}
@@ -108,10 +116,6 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .items{padding-top:var(--pt,10px)}
 .swin{animation:roomIn .42s cubic-bezier(.2,.9,.25,1) both}
 @keyframes roomIn{from{opacity:0;transform:translateX(var(--sx,60px)) perspective(900px) rotateY(var(--ry,-10deg)) scale(.94)}to{opacity:1;transform:none}}
-.rchip{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:7px;padding:6px 14px 6px 10px;border-radius:16px;background:rgba(255,250,240,.96);box-shadow:0 4px 14px rgba(60,40,15,.28);font-weight:800;font-size:14px;color:var(--green-d);pointer-events:none;animation:chip 1.3s ease both}
-.rchip svg{width:22px;height:22px}
-.rchip i{font-style:normal;display:flex;gap:4px;margin-left:4px}.rchip i b{width:6px;height:6px;border-radius:50%;background:#cfc5b0}.rchip i b.on{background:var(--green)}
-@keyframes chip{0%{opacity:0;transform:translate(-50%,-10px) scale(.9)}16%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-4px)}}
 .tseg{display:flex;gap:2px;background:var(--chip);border-radius:12px;padding:3px;flex:none}
 .tseg button{border:0;background:none;font-weight:800;font-size:13px;color:var(--muted);padding:0 10px;height:28px;border-radius:9px;white-space:nowrap}
 .tseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -455,7 +459,7 @@ nav button.on{color:var(--green)}
 <div id="app">
   <header>
     <div class="roombar">
-      <button class="pill" id="roomBtn" aria-haspopup="true" aria-expanded="false"><span id="roomIcon"></span><span id="roomName">Küche</span>
+      <button class="pill" id="roomBtn" aria-haspopup="true" aria-expanded="false"><span id="roomIcon"></span><span class="rn"><span id="roomName">Küche</span><i id="roomDots"></i></span>
         <svg class="chev" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></button>
       <div class="menu" id="roomMenu" role="menu"></div>
     </div>
@@ -689,7 +693,7 @@ function projectRacks(){
 }
 function renderHome(){
  var r=room();
- $('roomName').textContent=r.n;
+ $('roomName').textContent=r.n;$('roomDots').innerHTML=S.rooms.length>1?S.rooms.map(function(x){return '<b'+(x===r?' class="on"':'')+'></b>'}).join(''):'';
  $('roomIcon').innerHTML='<span class="ri" style="display:block;width:24px;height:24px">'+svg(r.k).replace('<svg','<svg width="24" height="24"')+'</span>';
  var cf=cfgOf(r);
  var cab=cf.d?'<div class="door l'+tgt(DL)+'" data-shelf="'+DL+'">'+door(DL)+'</div>':'';
@@ -1072,8 +1076,7 @@ document.addEventListener('touchmove',function(e){if((drag||ld)&&e.cancelable)e.
    var dir=w.dx<0?1:-1,c=$('cab');c.style.transition='transform .17s ease-in,opacity .17s';c.style.transform='translateX('+(-dir*130)+'px) perspective(900px) rotateY('+(dir*14)+'deg) scale(.92)';c.style.opacity='0';
    setTimeout(function(){var n=S.rooms[ix()+dir];if(!n){reset();return}S.room=n.id;ui.panel=null;ui.menu=false;save();renderAll();
     var c2=$('cab'),t2=$('tray');[c2,t2].forEach(function(el){el.style.setProperty('--sx',(dir*90)+'px');el.style.setProperty('--ry',(-dir*12)+'deg');el.classList.remove('swin');void el.offsetWidth;el.classList.add('swin');el.addEventListener('animationend',function f(){el.classList.remove('swin');el.removeEventListener('animationend',f)})});
-    var old=document.getElementById('rchip');if(old)old.remove();var ch=document.createElement('div');ch.id='rchip';ch.className='rchip';ch.innerHTML=svg(n.k)+'<span>'+esc(n.n)+'</span><i>'+S.rooms.map(function(r){return '<b'+(r===n?' class="on"':'')+'></b>'}).join('')+'</i>';
-    cw.appendChild(ch);setTimeout(function(){ch.remove()},1400)},170)}
+    var pl=$('roomBtn');pl.style.setProperty('--rx',(dir*14)+'px');pl.classList.remove('bump');void pl.offsetWidth;pl.classList.add('bump');setTimeout(function(){pl.classList.remove('bump')},500)},170)}
   else reset()}
  cw.addEventListener('pointerup',end);cw.addEventListener('pointercancel',end)})();
 /* Beschriftungen anlegen, ziehen und bearbeiten */
