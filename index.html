@@ -407,11 +407,11 @@ nav button.on{color:var(--green)}
 .pnrow .sq{flex:none;width:108px;height:108px;margin:0}
 .pnrow .sq svg{width:88px;height:88px}
 .pnf{flex:1;min-width:0;padding-bottom:4px}
-.cchips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
-.cchips button{flex:none;height:34px;padding:0 13px;border-radius:18px;border:1.5px solid var(--line);background:#fff9;font:inherit;font-weight:800;font-size:13px;color:var(--ink)}
+.cchips{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 8px}
+.cchips button{flex:none;height:30px;padding:0 10px;border-radius:16px;border:1.5px solid var(--line);background:#fff9;font:inherit;font-weight:800;font-size:12.5px;color:var(--ink)}
 .cchips button.on{background:var(--green);border-color:var(--green);color:#fff}
 .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sheet.cat{height:88%}.sheet.cat .sbody{overflow:hidden;display:flex;flex-direction:column;padding-bottom:0}.sheet.cat h3{flex:none}.sheet.cat #catBody{flex:1;min-height:0;display:flex;flex-direction:column}.sheet.cat .cchips{flex:none}.sheet.cat .cgrid{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;align-content:start;padding-bottom:8px}
+.sheet.cat{height:92%}.sheet.cat .sbody{overflow:hidden;display:flex;flex-direction:column;padding-bottom:0}.sheet.cat h3{flex:none}.sheet.cat #catBody{flex:1;min-height:0;display:flex;flex-direction:column}.sheet.cat .cchips{flex:none}.sheet.cat .cgrid{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;align-content:start;padding-bottom:8px}
 .cc{position:relative;border:0;border-radius:14px;background:var(--chip);padding:8px 4px 6px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:inherit;color:var(--ink)}
 .cc svg{width:46px;height:46px;pointer-events:none}
 .cc>span:last-child{font-size:12.5px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -419,6 +419,8 @@ nav button.on{color:var(--green)}
 .cc .chk{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center}
 .cc .chk svg{width:12px;height:12px;color:#fff}
 .cc:active{transform:scale(.96)}
+.csearch{flex:none;padding:0 0 8px}.csearch input{width:100%;height:40px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:16px;font-weight:700;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+.cempty{grid-column:1/-1;text-align:center;color:var(--muted);font-weight:700;font-size:14px;padding:26px 10px}
 .sfoot .cown{margin:0 0 8px}
 #cols{flex-wrap:nowrap;gap:5px}
 #cols .sw{width:30px;height:30px;flex:none;margin:0}
@@ -864,7 +866,7 @@ var ING_MAP=[
  [/butter|margarine|ghee/,'butter'],
  [/käse|parmesan|mozzarella|feta|gruyère|gruyere|emmentaler|halloumi|raclette|ricotta|mascarpone|pecorino|gorgonzola|cheddar/,'cheese'],
  [/joghurt|jogurt|quark|skyr/,'yogurt'],
- [/brot|toast|brötchen|baguette|tortilla|wrap|semmel|zopf|ciabatta|fladen/,'bread'],
+ [/tortilla|wrap\b|wraps|fladen|pita/,'bag'],[/brot|toast|brötchen|baguette|semmel|zopf|ciabatta|gipfeli|croissant|brezel/,'loaf'],[/guetzli|keks|biskuit|plätzchen|waffel|lebkuchen|kuchen/,'cookie'],
  [/schokolade|kakao|nutella|schoggi|schoko/,'choc'],
  [/kaffee|espresso/,'coffee'],[/\btee\b|tee$/,'tin'],
  [/honig|ahornsirup|sirup/,'honey'],
@@ -873,9 +875,10 @@ var ING_MAP=[
  [/ketchup|mayo|mayonnaise|senf|sauce|sosse|soße|sojasauce|sojasosse|pesto|tahini|sambal|dressing/,'ketchup'],
  [/salz|pfeffer|zimt|curry|oregano|muskat|gewürz|kräuter|thymian|basilikum|rosmarin|petersilie|schnittlauch|kümmel|kurkuma|chili|vanille|dill|lorbeer|koriander|paprikapulver|kreuzkümmel|zimtstange|safran/,'spice'],
  [/zucker|reis\b|risotto|couscous|bulgur|quinoa|linsen|nüsse|nuss\b|mandeln|rosinen|marmelade|konfitüre|erdnuss|sesam|kürbiskerne|sonnenblumenkerne|chia|leinsamen|polenta|hirse/,'jar'],
- [/wasser|sprudel|mineral/,'water'],[/saft|limonade|cola|bier\b|wein\b|getränk|sirup/,'juice'],
+ [/wasser|sprudel|mineral/,'water'],[/cola|bier\b|fanta|sprite|rivella|energy|tonic|ginger ale/,'sodacan'],[/wein\b|prosecco|sekt|champagner|whisky|wodka|\bgin\b|\brum\b|likör/,'wine'],[/saft|limonade|getränk|sirup/,'juice'],
  [/fisch|lachs|thunfisch|forelle|garnele|shrimp|crevetten|kabeljau|sardine|filet.*fisch|scampi/,'fish'],
- [/fleisch|hack|poulet|huhn|hähnchen|schnitzel|speck|wurst|schinken|bratwurst|rind|schwein|salami|steak|lamm|pute|bacon|geschnetzelte|cervelat|chorizo|entrecôte|gulasch/,'steak'],
+ [/steak|filet|entrecôte|entrecote/,'steak'],[/fleisch|hack|poulet|huhn|hähnchen|schnitzel|speck|wurst|schinken|rind|schwein|salami|lamm|pute|bacon|geschnetzelte|cervelat|chorizo|gulasch|wienerli/,'tray'],
+ [/brokkoli|broccoli|blumenkohl/,'broccoli'],[/pilz|champignon|steinpilz/,'mushroom'],[/gurke|zucchini|aubergine|lauch|porree|maiskolben/,'cuke'],[/kartoffel|erdäpfel|süsskartoffel|ingwer|sellerie/,'potato'],[/karotte|rüebli|möhre|radies|frühlingszwiebel|spargel/,'carrot'],[/zwiebel|knoblauch|kohlrabi|fenchel|rande|rote bete/,'onion'],[/banane/,'banana'],[/traube|beere|kirsche|dattel/,'berries'],[/salat|spinat|rucola|schnittlauch|koriander|minze|kohl|mangold|nüssli|feldsalat|kräuter/,'leafy'],[/apfel|äpfel|birne|orange|mandarine|clementine|zitrone|limette|pfirsich|nektarine|aprikose|pflaume|zwetschge|kiwi|mango|ananas|melone|avocado|feige|granatapfel|tomate|peperoni|paprika|kürbis|kokos|grapefruit/,'fruit'],
  [/salat|gurke|zucchini|aubergine|brokkoli|karotte|rüebli|möhre|zwiebel|knoblauch|lauch|spinat|kohl|kartoffel|erdäpfel|tomate|paprika|pilz|champignon|sellerie|fenchel|erbsen|gemüse|rucola|avocado|apfel|äpfel|banane|zitrone|orange|birne|beere|obst|ingwer|limette|kürbis|mangold|radiesli|rettich|peperoni|frühlingszwiebel|trauben|erdbeer|himbeer|mango|ananas|pfirsich/,'salad']];
 function ingIcon(t){var q=cleanIng(t);if(!q)return null;for(var i=0;i<ING_MAP.length;i++)if(ING_MAP[i][0].test(q)){var k=ING_MAP[i][1],ic=ICONS[k];return ic?{k:k,a:ic.a,b:ic.b}:null}return null}
 function iconFor(nm){var raw=String(nm||'').trim().toLowerCase(),q=cleanIng(raw)||raw,c=[];if(!q)return {k:'basket'};
@@ -887,9 +890,9 @@ function iconFor(nm){var raw=String(nm||'').trim().toLowerCase(),q=cleanIng(raw)
 function LST(){return S.list||(S.list=[])}
 /* Vorschläge beim Eintippen in der Einkaufsliste */
 function sugFind(txt){var q=cleanIng(txt)||String(txt||'').trim().toLowerCase();if(!q)return[];var seen={},out=[];
- function push(n,k,a,b,src,pr,pid){var key=n.toLowerCase();if(seen[key])return;var i=key.indexOf(q);if(i<0)return;seen[key]=1;out.push({n:n,k:k,a:a,b:b,src:src,pid:pid,sc:(i===0?0:1)+(pr||0)})}
+ function push(n,k,a,b,src,pr,pid,al){var key=n.toLowerCase();if(seen[key])return;var i=key.indexOf(q);if(i<0){if(al&&String(al).toLowerCase().indexOf(q)>=0)i=2;else return}seen[key]=1;out.push({n:n,k:k,a:a,b:b,src:src,pid:pid,sc:(i===0?0:1)+(pr||0)})}
  S.rooms.forEach(function(r){r.p.forEach(function(p){push(p.n,p.k,p.a,p.b,r.n,0,p.id)})});
- CAT.forEach(function(g){g[1].forEach(function(x){push(x[0],x[1],x[3],x[4],'',.5,null)})});
+ CAT.forEach(function(g){g[1].forEach(function(x){push(x[0],x[1],x[3],x[4],'',.5,null,x[5])})});
  out.sort(function(a,b){return a.sc-b.sc||a.n.length-b.n.length});return out.slice(0,4)}
 function sugUpdate(txt){var el=$('listSug');if(!el)return;ui.sug=sugFind(txt);
  el.innerHTML=ui.sug.length?'<div class="lsug">'+ui.sug.map(function(x,i){return '<button data-lact="sug" data-i="'+i+'">'+svg(x.k,x.a,x.b)+'<span>'+esc(x.n)+'</span>'+(x.src?'<small>'+esc(x.src)+'</small>':'')+'</button>'}).join('')+'</div>':''}
@@ -931,6 +934,32 @@ fish:{l:'Fisch',a:'#7fb4d6',b:'#3d6f94',d:function(a,b){return `<path d="M10 34q
 steak:{l:'Fleisch',a:'#c0583f',b:'#7a2e22',d:function(a,b){return `<path d="M10 36C8 22 22 12 38 14c14 2 18 14 14 24-4 10-20 14-30 10-6-2-11-6-12-12z" fill="${a}"/><path d="M14 36c-2-10 8-18 22-17 10 1 14 8 11 16-3 8-16 11-24 8-5-2-8-4-9-7z" fill="${b}" opacity=".35"/><circle cx="26" cy="30" r="6" fill="#f3e3d3"/><circle cx="26" cy="30" r="3" fill="${b}" opacity=".6"/><path d="M18 20q10-4 20 0M40 44q6-3 8-9" stroke="#fff" stroke-width="2" opacity=".4" fill="none" stroke-linecap="round"/>`}}
 };
 Object.keys(NEW3).forEach(function(k){ICONS[k]=NEW3[k]});
+var NEW4={
+fruit:{l:'Obst',a:'#d9483b',b:'#a8281f',d:function(a,b){return `<path d="M32 19C20 12 8 20 10 37c2 14 12 22 22 18 10 4 20-4 22-18 2-17-10-25-22-18z" fill="${a}"/><path d="M12 42c3 10 11 16 20 13 9 3 17-3 20-13-5 6-12 9-20 7-8 2-15-1-20-7z" fill="${b}" opacity=".3"/><path d="M32 19c0-6 1-10 5-14" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M36 13c3-6 11-7 15-3-3 6-10 8-15 3z" fill="#6fae4f"/><path d="M17 30c0-5 3-8 7-9" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>`}},
+banana:{l:'Banane',a:'#f2d94a',b:'#c9ac1f',d:function(a,b){return `<path d="M16 14c-2 16 6 30 22 36 8 3 15 2 20-1" stroke="${b}" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M16 14c-2 16 6 30 22 36 8 3 15 2 20-1" stroke="${a}" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 18c0 10 5 19 14 25" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="11" y="5" width="9" height="9" rx="3" fill="#6b4a2a"/>`}},
+carrot:{l:'Karotte',a:'#f2993a',b:'#c5701a',d:function(a,b){return `<path d="M20 22c4-4 20-4 24 0L34 58c-1 3-3 3-4 0z" fill="${a}"/><path d="M24 31h8M32 39h8M28 47h6" stroke="${b}" stroke-width="2.500" stroke-linecap="round"/><path d="M32 22c-6-5-9-11-5-17 3 4 5 10 5 17zM32 22c0-8 3-14 9-16-1 7-4 12-9 16zM32 22c-1-6-8-9-14-8 2 5 8 8 14 8z" fill="#6fae4f"/>`}},
+leafy:{l:'Blattgemüse',a:'#8cc765',b:'#5a9a3a',d:function(a,b){return `<path d="M32 58C14 58 6 44 10 28c6-4 14-3 22 4 8-7 16-8 22-4 4 16-4 30-22 30z" fill="${a}"/><path d="M32 58V30M32 48l-11-9M32 44l11-9" stroke="${b}" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 22c2-8 8-12 12-14 4 2 10 6 12 14-8-4-16-4-24 0z" fill="${b}" opacity=".85"/>`}},
+onion:{l:'Zwiebel',a:'#e6c58a',b:'#b4852f',d:function(a,b){return `<path d="M32 4c3 6 5 10 6 15 13 4 20 14 16 27-4 11-14 15-22 15S14 57 10 46C6 33 13 23 26 19c1-5 3-9 6-15z" fill="${a}"/><path d="M32 19c-7 9-9 21-5 38M32 19c7 9 9 21 5 38" stroke="${b}" stroke-width="2.500" fill="none" opacity=".6"/><path d="M28 59h8" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`}},
+berries:{l:'Beeren',a:'#7a4a8a',b:'#4f2a5e',d:function(a,b){var t='<path d="M32 20c0-6 2-10 6-13" stroke="#6b4a2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 13c4-5 12-5 14 0-4 5-11 5-14 0z" fill="#6fae4f"/>';[[20,29],[32,29],[44,29],[26,40],[38,40],[32,51]].forEach(function(c){t+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="9" fill="'+a+'"/><circle cx="'+(c[0]-3)+'" cy="'+(c[1]-3)+'" r="2.500" fill="#fff" opacity=".5"/>'});return t}},
+mushroom:{l:'Pilz',a:'#c79a6a',b:'#8a5a2e',d:function(a,b){return `<path d="M6 32C6 16 18 6 32 6s26 10 26 26z" fill="${a}"/><circle cx="20" cy="22" r="4" fill="#fff" opacity=".6"/><circle cx="36" cy="16" r="3" fill="#fff" opacity=".6"/><circle cx="45" cy="26" r="3.500" fill="#fff" opacity=".6"/><path d="M23 32h18l-2 22c0 3-3 5-7 5s-7-2-7-5z" fill="#efe6d2"/><path d="M23 32h18" stroke="${b}" stroke-width="3"/>`}},
+cuke:{l:'Gurke',a:'#6fae4f',b:'#437a2f',d:function(a,b){return `<rect x="20" y="3" width="24" height="58" rx="12" fill="${a}"/><path d="M26 12v40M38 12v40" stroke="${b}" stroke-width="2" opacity=".35"/><circle cx="25" cy="18" r="1.800" fill="${b}"/><circle cx="39" cy="30" r="1.800" fill="${b}"/><circle cx="26" cy="42" r="1.800" fill="${b}"/><circle cx="38" cy="52" r="1.800" fill="${b}"/><rect x="28" y="2" width="8" height="6" rx="2" fill="${b}"/>`}},
+potato:{l:'Kartoffel',a:'#d9b36a',b:'#a8743a',d:function(a,b){return `<path d="M8 36c0-12 12-20 26-20 14 0 22 8 20 20-2 12-12 20-26 20S8 48 8 36z" fill="${a}"/><circle cx="22" cy="30" r="2" fill="${b}"/><circle cx="40" cy="28" r="2" fill="${b}"/><circle cx="34" cy="44" r="2" fill="${b}"/><circle cx="18" cy="44" r="1.800" fill="${b}"/><path d="M18 24c3-4 8-6 13-6" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>`}},
+broccoli:{l:'Brokkoli',a:'#6fae4f',b:'#437a2f',d:function(a,b){return `<path d="M26 40h12l3 18H23z" fill="#a9d36a"/><circle cx="20" cy="30" r="11" fill="${a}"/><circle cx="44" cy="30" r="11" fill="${a}"/><circle cx="32" cy="22" r="13" fill="${a}"/><circle cx="32" cy="36" r="10" fill="${a}"/><circle cx="28" cy="18" r="3" fill="${b}" opacity=".5"/><circle cx="40" cy="26" r="3" fill="${b}" opacity=".5"/><circle cx="20" cy="30" r="3" fill="${b}" opacity=".5"/>`}},
+bag:{l:'Beutel',a:'#d9a35a',b:'#8a5a24',d:function(a,b){return `<path d="M12 6h40l2 6-2 4v38a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V16l-2-4z" fill="${a}"/><path d="M12 16h40" stroke="${b}" stroke-width="3" opacity=".5"/><path d="M14 9h4M22 9h4M30 9h4M38 9h4M46 9h4" stroke="${b}" stroke-width="2" opacity=".5"/><rect x="18" y="26" width="28" height="22" rx="5" fill="#fff" opacity=".88"/><circle cx="32" cy="37" r="6.500" fill="${b}" opacity=".75"/>`}},
+tray:{l:'Frischfleisch',a:'#f0a3b0',b:'#c9677a',d:function(a,b){return `<rect x="4" y="30" width="56" height="26" rx="5" fill="#fff"/><rect x="4" y="30" width="56" height="26" rx="5" fill="none" stroke="#d5dadd" stroke-width="2"/><path d="M10 40c6-7 14-7 20 0s14 5 24-2v11c-8 6-16 6-22 1s-14-4-22 2z" fill="${a}"/><path d="M10 40c6-7 14-7 20 0s14 5 24-2" stroke="${b}" stroke-width="2" fill="none" opacity=".6"/><path d="M4 30l5-10h46l5 10z" fill="#fff" opacity=".65"/>`}},
+box:{l:'Schachtel',a:'#e6d0a8',b:'#b9965a',d:function(a,b){return `<path d="M8 20l24-12 24 12v26L32 58 8 46z" fill="${a}"/><path d="M32 32v26L8 46V20z" fill="${b}" opacity=".35"/><path d="M8 20l24 12 24-12" stroke="${b}" stroke-width="2.500" fill="none"/><path d="M32 32v26" stroke="${b}" stroke-width="2.500"/><rect x="38" y="38" width="12" height="9" rx="2" fill="#fff" opacity=".8"/>`}},
+tube:{l:'Tube',a:'#e8e8f0',b:'#4f8fc0',d:function(a,b){return `<path d="M18 4h28v7H18z" fill="${b}"/><path d="M18 11h28l-5 36H23z" fill="${a}"/><path d="M26 22h12M26 30h12" stroke="${b}" stroke-width="3" stroke-linecap="round" opacity=".6"/><rect x="24" y="47" width="16" height="12" rx="3" fill="${b}"/>`}},
+wine:{l:'Flasche',a:'#7a1f2b',b:'#c9a063',d:function(a,b){return `<path d="M27 3h10v12c0 5 9 9 9 18v24a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V33c0-9 9-13 9-18z" fill="${a}"/><rect x="27" y="3" width="10" height="8" fill="${b}"/><rect x="22" y="36" width="20" height="16" rx="2" fill="#f4eedd"/><path d="M26 43h12M26 47h8" stroke="${b}" stroke-width="2"/>`}},
+sodacan:{l:'Getränkedose',a:'#d9483b',b:'#a8281f',d:function(a,b){return `<rect x="18" y="8" width="28" height="50" rx="6" fill="${a}"/><rect x="18" y="8" width="28" height="7" rx="3" fill="#c9d0d4"/><rect x="18" y="50" width="28" height="8" rx="4" fill="${b}" opacity=".5"/><path d="M18 26c8-4 20 4 28 0v14c-8 4-20-4-28 0z" fill="#fff" opacity=".9"/><path d="M26 12h12" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`}},
+loaf:{l:'Brot',a:'#d9a35a',b:'#a8743a',d:function(a,b){return `<path d="M6 34c0-14 11-24 26-24s26 10 26 24c0 4-2 6-5 7v13a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V41c-3-1-5-3-5-7z" fill="${a}"/><path d="M20 22l7 10M31 19l7 12M43 22l-3 9" stroke="${b}" stroke-width="3.500" stroke-linecap="round" opacity=".8"/>`}},
+cookie:{l:'Guetzli',a:'#d9a35a',b:'#6b4429',d:function(a,b){return `<circle cx="32" cy="32" r="26" fill="${a}"/><circle cx="32" cy="32" r="26" fill="none" stroke="${b}" stroke-width="2" opacity=".3"/><circle cx="22" cy="24" r="4" fill="${b}"/><circle cx="38" cy="20" r="3.500" fill="${b}"/><circle cx="42" cy="36" r="4" fill="${b}"/><circle cx="26" cy="42" r="3.500" fill="${b}"/><circle cx="14" cy="36" r="2.500" fill="${b}"/><circle cx="34" cy="48" r="2.500" fill="${b}"/>`}},
+toothbrush:{l:'Zahnbürste',a:'#4f8fc0',b:'#f4f1ea',d:function(a,b){return `<rect x="28" y="22" width="9" height="38" rx="4.500" fill="${a}"/><rect x="25" y="4" width="15" height="20" rx="3" fill="${b}" stroke="#cfd6da" stroke-width="1.500"/><path d="M29 7v14M33 7v14M37 7v14" stroke="${a}" stroke-width="2.500" stroke-linecap="round"/>`}},
+battery:{l:'Batterie',a:'#e6b231',b:'#4c4c4c',d:function(a,b){return `<rect x="20" y="12" width="24" height="48" rx="5" fill="${a}"/><rect x="27" y="5" width="10" height="8" rx="2" fill="#9aa3a8"/><rect x="20" y="12" width="24" height="16" rx="5" fill="${b}"/><path d="M32 36v12M26 42h12" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`}},
+lamp:{l:'Glühbirne',a:'#f2d94a',b:'#b4852f',d:function(a,b){return `<circle cx="32" cy="26" r="18" fill="${a}"/><path d="M26 40h12v8H26z" fill="#c9d0d4"/><path d="M27 48h10v5a5 5 0 0 1-10 0z" fill="#8f979b"/><path d="M26 28l6 8 6-8" stroke="${b}" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 20c2-5 6-8 11-8" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>`}},
+candle:{l:'Kerze',a:'#f4eedd',b:'#d9ceb9',d:function(a,b){return `<rect x="20" y="24" width="24" height="34" rx="3" fill="${a}"/><path d="M20 32h24" stroke="${b}" stroke-width="3"/><path d="M32 4c6 7 6 13 0 17-6-4-6-10 0-17z" fill="#f5b53a"/><path d="M32 12c2 3 2 5 0 7-2-2-2-4 0-7z" fill="#fff3b0"/><path d="M32 21v4" stroke="#444" stroke-width="2.500" stroke-linecap="round"/>`}}
+};
+Object.keys(NEW4).forEach(function(k){ICONS[k]=NEW4[k];if(KINDS.indexOf(k)<0)KINDS.push(k)});
+
 function autoIng(rid){if(!OPT().ing)return;var r=rfind(rid);if(r)addToList(ingLines(r.i))}
 function mIcon(m){var r=m.rid?rfind(m.rid):null;return r?svg(r.k||'bowl',r.a,r.b):svg('bowl')}
 function mName(m){var r=m.rid?rfind(m.rid):null;return r?r.n:(m.t||'?')}
@@ -1335,26 +1364,517 @@ function closeSheet(){var s=$('sheet');s.classList.remove('cat');$('scrim').clas
   else{sh.style.transition='transform .2s ease-out';sh.style.transform='';sc.style.background='';setTimeout(function(){sh.style.transition=''},220)}}
  sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end)})();
 var catCur=0,SP=function(a,b){return [a,b]};
-var CAT=[
-['Essen',[['Eier','eggs','st'],['Mehl','flour','kg'],['Zucker','jar','kg'],['Reis','jar','kg'],['Nudeln','pasta','pk'],['Brot','bread','st'],['Müsli','cereal','pk'],['Honig','honey','pk'],['Konfitüre','jar','pk'],['Schokolade','choc','st'],['Chips','chips','pk'],['Konserven','can','st'],['Tomatensauce','can','pk'],['Ketchup','ketchup','pk'],['Olivenöl','oil','l']]],
-['Kühl & Frisch',[['Butter','butter','pk'],['Käse','cheese','pk'],['Joghurt','yogurt','pk'],['Milch','milk','l'],['Fisch','fish','pk'],['Fleisch','steak','pk'],['Salat','salad','st'],['Pizza','pizza','st'],['Eiscreme','icecream','pk'],['Tiefkühlgemüse','frozen','pk']]],
-['Trinken',[['Wasser','water','l'],['Saft','juice','l'],['Milch','milk','l'],['Kaffee','coffee','pk'],['Tee','tin','pk'],['Kakao','choc','pk'],['Sirup','bottle','l']]],
-['Gewürze',[['Salz','spice','pk','#f4f1ea','#cfc8b8'],['Pfeffer','spice','pk','#5a5550','#2f2b28'],['Paprika','spice','pk','#d9573a','#a33a22'],['Zimt','spice','pk','#b9763f','#7d4a22'],['Curry','spice','pk','#e6b231','#b4851a'],['Oregano','spice','pk','#7aa35d','#4f7a3a'],['Knoblauch','spice','pk','#efe6d2','#cdbb94'],['Muskat','spice','pk','#c98d4d','#8a5a24']]],
-['Putzen',[['Spülmittel','soap','pk'],['Allzweckreiniger','bottle','pk'],['Spülspray','spray','pk'],['Glasreiniger','spray','pk'],['WC-Reiniger','bottle','pk'],['Schwamm','sponge','st'],['Waschmittel','laundry','pk'],['Weichspüler','laundry','pk'],['Geschirrtabs','dispenser','pk'],['Müllsäcke','trashbag','pk']]],
-['Bad & Pflege',[['Zahnpasta','toothpaste','st'],['Deo','deo','st'],['Seife','dispenser','pk'],['Shampoo','bottle','pk'],['Duschgel','bottle','pk'],['Toilettenpapier','toilet','pk'],['Taschentücher','tissue','pk']]],
-['Haushalt',[['Küchenrolle','kitchenroll','pk'],['Alufolie','foil','st'],['Backpapier','kitchenroll','st'],['Müllsäcke','trashbag','pk'],['Taschentücher','tissue','pk'],['Handtücher','towel','st']]]
-];
+var CATRAW=`#Obst
+Äpfel|fruit|st|4|red|apfel
+Grüne Äpfel|fruit|st|4|lgreen|granny smith apfel
+Birnen|fruit|st|3|lgreen|birne
+Bananen|banana|st|5|yellow|banane
+Orangen|fruit|st|4|orange|orange
+Mandarinen|fruit|st|6|orange|clementinen
+Zitronen|fruit|st|2|yellow|zitrone
+Limetten|fruit|st|2|dgreen|limette
+Grapefruit|fruit|st|2|pink
+Trauben|berries|pk|1|purple|weintrauben
+Weisse Trauben|berries|pk|1|lgreen|weintrauben
+Erdbeeren|berries|pk|1|red|erdbeere
+Himbeeren|berries|pk|1|dred|himbeere
+Heidelbeeren|berries|pk|1|purple|blaubeeren
+Brombeeren|berries|pk|1|dbrown|brombeere
+Kirschen|berries|pk|1|dred|kirsche
+Pfirsiche|fruit|st|3|peach|pfirsich
+Nektarinen|fruit|st|3|peach|nektarine
+Aprikosen|fruit|st|4|orange|marillen
+Pflaumen|fruit|st|6|purple|zwetschgen
+Kiwi|fruit|st|4|kiwi
+Mango|fruit|st|1|orange
+Ananas|fruit|st|1|gold
+Melone|fruit|st|1|lgreen|wassermelone honigmelone
+Avocado|fruit|st|2|avo
+Feigen|fruit|st|4|purple
+Granatapfel|fruit|st|1|dred
+Datteln|berries|pk|1|dbrown
+Kokosnuss|fruit|st|1|brown
+Rosinen|bag|pk|1|dbrown
+Trockenfrüchte|bag|pk|1|orange|dörrobst
+#Gemüse
+Tomaten|fruit|kg|.5|red
+Cherrytomaten|berries|pk|1|red|cherry
+Gurken|cuke|st|2|dgreen|gurke
+Zucchini|cuke|st|2|dgreen
+Aubergine|cuke|st|1|purple
+Peperoni|fruit|st|3|red|paprika
+Gelbe Peperoni|fruit|st|2|yellow|paprika
+Karotten|carrot|kg|.5|orange|rüebli möhren
+Radiesli|carrot|pk|1|pink|radieschen
+Kartoffeln|potato|kg|2|tan|erdäpfel
+Süsskartoffeln|potato|kg|1|orange|süßkartoffel
+Zwiebeln|onion|kg|1|tan|zwiebel
+Rote Zwiebeln|onion|pk|1|purple|zwiebel
+Knoblauch|onion|st|1|cream
+Lauch|cuke|st|2|lgreen|porree
+Frühlingszwiebeln|carrot|pk|1|lgreen
+Ingwer|potato|st|1|beige
+Brokkoli|broccoli|st|1|dgreen|broccoli
+Blumenkohl|broccoli|st|1|white
+Kohlrabi|onion|st|2|lgreen
+Rotkohl|leafy|st|1|purple|rotkraut
+Weisskohl|leafy|st|1|lgreen
+Spinat|leafy|pk|1|dgreen
+Salat|leafy|st|1|lgreen|kopfsalat
+Eisbergsalat|leafy|st|1|lgreen|salat
+Rucola|leafy|pk|1|dgreen
+Nüsslisalat|leafy|pk|1|dgreen|feldsalat
+Mischsalat|leafy|pk|1|lgreen|salat
+Pilze|mushroom|pk|1|beige|champignons
+Steinpilze|mushroom|pk|1|brown
+Fenchel|onion|st|1|lgreen
+Sellerie|potato|st|1|beige
+Maiskolben|cuke|st|2|yellow|mais
+Zuckerschoten|leafy|pk|1|dgreen
+Kürbis|fruit|st|1|orange
+Randen|onion|st|3|dred|rote bete
+Spargel|carrot|pk|1|lgreen
+Frische Kräuter|leafy|pk|1|dgreen|petersilie basilikum
+Basilikum|leafy|pk|1|dgreen
+Petersilie|leafy|pk|1|dgreen
+Schnittlauch|leafy|pk|1|dgreen
+Koriander|leafy|pk|1|dgreen
+Minze|leafy|pk|1|dgreen
+#Brot
+Brot|loaf|st|1|tan
+Ruchbrot|loaf|st|1|dbrown
+Zopf|loaf|st|1|gold
+Toastbrot|loaf|pk|1|cream|toast
+Vollkornbrot|loaf|st|1|brown
+Baguette|loaf|st|1|tan
+Brötchen|loaf|pk|1|tan|semmel
+Gipfeli|loaf|st|4|gold|croissant
+Laugenbrezel|loaf|st|2|brown|brezel
+Wraps|bag|pk|1|cream|tortilla
+Pitabrot|bag|pk|1|cream|pita
+Knäckebrot|box|pk|1|beige
+Zwieback|box|pk|1|beige
+Biskuits|cookie|pk|1|tan|kekse
+Guetzli|cookie|pk|1|brown|kekse plätzchen
+Kuchen|cookie|st|1|pink
+Pizzateig|box|st|1|cream
+Blätterteig|box|st|1|cream
+Mürbeteig|box|st|1|cream
+Paniermehl|bag|pk|1|cream|semmelbrösel
+#Milch & Eier
+Milch|milk|l|2
+Vollmilch|milk|l|2
+Magermilch|milk|l|2
+Haferdrink|milk|l|1|cream|hafermilch
+Sojadrink|milk|l|1|cream|sojamilch
+Mandeldrink|milk|l|1|cream|mandelmilch
+Rahm|milk|pk|1|white|sahne
+Halbrahm|milk|pk|1|white
+Kaffeerahm|milk|pk|1|white
+Saurer Halbrahm|yogurt|pk|1|white|sauerrahm
+Butter|butter|pk|1
+Margarine|butter|pk|1|yellow
+Eier|eggs|st|6
+Bio-Eier|eggs|st|6|cream|eier
+Joghurt|yogurt|pk|4
+Griechischer Joghurt|yogurt|pk|1|white
+Fruchtjoghurt|yogurt|pk|4|pink
+Quark|yogurt|pk|1|white
+Skyr|yogurt|pk|1|white
+Hüttenkäse|yogurt|pk|1|white|cottage cheese
+Frischkäse|cheese|pk|1|white|philadelphia
+Käse|cheese|pk|1
+Emmentaler|cheese|pk|1|gold
+Gruyère|cheese|pk|1|gold|gruyere
+Appenzeller|cheese|pk|1|gold
+Raclettekäse|cheese|pk|1|gold|raclette
+Mozzarella|cheese|pk|2|white
+Parmesan|cheese|pk|1|gold
+Feta|cheese|pk|1|white
+Halloumi|cheese|pk|1|white
+Mascarpone|yogurt|pk|1|white
+Ricotta|yogurt|pk|1|white
+Reibkäse|bag|pk|1|gold
+Pudding|yogurt|pk|4|brown|dessert
+Dessert|yogurt|pk|4|pink|pudding
+#Fleisch & Fisch
+Pouletbrust|tray|pk|1|pink|huhn hähnchen
+Pouletschenkel|tray|pk|1|brown|huhn
+Hackfleisch|tray|pk|1|dred|gehacktes
+Rindfleisch|tray|pk|1|dred
+Rindsfilet|steak|pk|1|dred
+Schweinefleisch|tray|pk|1|pink
+Schweinssteak|steak|pk|2|pink|steak
+Fleisch|steak|pk|1
+Schnitzel|tray|pk|1|pink
+Geschnetzeltes|tray|pk|1|pink
+Bratwurst|tray|pk|1|brown|wurst
+Cervelat|tray|pk|1|dred|wurst
+Wienerli|tray|pk|1|pink|würstchen
+Speck|tray|pk|1|pink|bacon
+Schinken|tray|pk|1|pink
+Salami|tray|pk|1|dred
+Aufschnitt|tray|pk|1|pink
+Lachs|fish|pk|1|orange
+Lachsfilet|fish|pk|1|orange
+Räucherlachs|fish|pk|1|orange
+Forelle|fish|pk|1|blue
+Fisch|fish|pk|1
+Thunfisch|can|st|2|blue|dose
+Sardinen|can|st|2|blue
+Fischstäbchen|box|pk|1|blue
+Crevetten|fish|pk|1|pink|garnelen shrimps
+Tofu|box|pk|1|cream
+Tempeh|box|pk|1|beige
+Vegi Burger|tray|pk|1|brown|veggie
+#Pasta & Reis
+Nudeln|pasta|pk|1|gold
+Spaghetti|pasta|pk|2
+Penne|pasta|pk|1
+Fusilli|pasta|pk|1
+Hörnli|pasta|pk|1|gold|makkaroni
+Lasagneplatten|box|pk|1|gold|lasagne
+Gnocchi|pasta|pk|1|cream
+Reis|jar|kg|.5
+Basmatireis|jar|kg|1|cream|reis
+Risottoreis|jar|kg|.5|cream|reis
+Vollkornreis|jar|kg|1|brown|reis
+Couscous|jar|pk|1|beige
+Bulgur|jar|pk|1|beige
+Quinoa|jar|pk|1|tan
+Linsen|jar|pk|1|brown
+Polenta|jar|pk|1|gold
+Haferflocken|cereal|pk|1|beige
+Mehl|flour|kg|.5
+Weissmehl|flour|kg|1|white|mehl
+Zopfmehl|flour|kg|1|white|mehl
+Vollkornmehl|flour|kg|1|brown|mehl
+Maisstärke|flour|pk|1|white
+Zucker|jar|kg|.5
+Puderzucker|flour|pk|1|white|staubzucker
+Brauner Zucker|jar|pk|1|brown|zucker
+Backpulver|bag|pk|1|white
+Hefe|box|pk|1|cream
+Vanillezucker|bag|pk|1|cream
+Nüsse|bag|pk|1|brown|nussmischung
+Mandeln|bag|pk|1|beige
+Baumnüsse|bag|pk|1|brown|walnüsse
+Haselnüsse|bag|pk|1|brown
+Erdnüsse|bag|pk|1|tan
+Cashewnüsse|bag|pk|1|beige|cashew
+Pistazien|bag|pk|1|lgreen
+Sonnenblumenkerne|bag|pk|1|gold
+Kürbiskerne|bag|pk|1|dgreen
+Chiasamen|bag|pk|1|gray
+Leinsamen|bag|pk|1|brown
+Sesam|bag|pk|1|cream
+#Saucen & Dosen
+Konserven|can|st|3
+Gehackte Tomaten|can|st|3|red|dosentomaten pelati
+Tomatensauce|can|pk|2|red
+Tomatenmark|tube|st|1|red
+Passata|can|pk|2|red
+Mais (Dose)|can|st|2|yellow|mais
+Erbsen & Karotten|can|st|2|orange
+Kichererbsen|can|st|2|tan
+Weisse Bohnen|can|st|2|cream|bohnen
+Kidneybohnen|can|st|2|dred|bohnen
+Pilze (Dose)|can|st|1|beige|champignons
+Ananas (Dose)|can|st|1|gold
+Pfirsiche (Dose)|can|st|1|peach
+Kokosmilch|can|st|2|cream
+Suppe (Dose)|can|st|2|red|fertigsuppe
+Gemüsebrühe|box|pk|1|dgreen|bouillon
+Fleischbrühe|box|pk|1|brown|bouillon
+Ketchup|ketchup|st|1
+Mayonnaise|tube|st|1|cream|mayo
+Senf|tube|st|1|gold
+Sojasauce|ketchup|st|1|dbrown|sojasosse
+Pesto|jar|pk|1|dgreen
+Bratensauce|ketchup|pk|1|brown
+Barbecuesauce|ketchup|st|1|dbrown|bbq
+Sriracha|ketchup|st|1|red
+Sambal Oelek|jar|pk|1|red
+Currysauce|ketchup|st|1|gold
+Salsa|jar|pk|1|red
+Hummus|jar|pk|1|beige
+Olivenöl|oil|l|.5|green
+Rapsöl|oil|l|1|gold
+Sonnenblumenöl|oil|l|1|yellow
+Sesamöl|oil|st|1|brown
+Essig|oil|st|1|brown
+Balsamico|oil|st|1|dbrown|essig
+Apfelessig|oil|st|1|gold|essig
+Essiggurken|jar|pk|1|lgreen|gurken
+Oliven|jar|pk|1|dgreen
+Kapern|jar|pk|1|dgreen
+Peperoncini|jar|pk|1|red
+Sauerkraut|jar|pk|1|cream
+Rotkraut (Glas)|jar|pk|1|purple|rotkohl
+#Süsses
+Müsli|cereal|pk|1
+Cornflakes|cereal|pk|1|gold
+Granola|cereal|pk|1|brown
+Schoko-Müsli|cereal|pk|1|dbrown|müsli
+Porridge|cereal|pk|1|beige|haferbrei
+Honig|honey|pk|1
+Konfitüre|jar|pk|1
+Erdbeerkonfitüre|jar|pk|1|red|marmelade
+Aprikosenkonfitüre|jar|pk|1|orange|marmelade
+Nutella|jar|pk|1|dbrown|nusspli haselnuss
+Erdnussbutter|jar|pk|1|tan
+Ovomaltine|jar|pk|1|gold|ovo
+Ahornsirup|honey|st|1|brown
+Schokolade|choc|st|2
+Milchschokolade|choc|st|2|brown
+Dunkle Schokolade|choc|st|2|dbrown
+Backschokolade|choc|st|1|dbrown
+Schokoriegel|choc|pk|1|brown|riegel
+Müesliriegel|choc|pk|1|tan|riegel
+Chips|chips|pk|1
+Paprika Chips|chips|pk|1|red
+Salzstangen|bag|pk|1|tan
+Cracker|box|pk|1|tan
+Popcorn|bag|pk|1|yellow
+Nussmischung|bag|pk|1|brown|nüsse
+Gummibärchen|bag|pk|1|red|süssigkeiten
+Bonbons|bag|pk|1|pink|süssigkeiten
+Kaugummi|box|pk|1|lgreen
+Kekse|cookie|pk|1|tan|guetzli
+Waffeln|cookie|pk|1|beige
+Lebkuchen|cookie|pk|1|dbrown
+#Gewürze
+Salz|spice|pk|1|white
+Meersalz|spice|pk|1|white|salz
+Pfeffer|spice|pk|1|pepper
+Paprikapulver|spice|pk|1|red|paprika
+Zimt|spice|pk|1|cinn
+Curry|spice|pk|1|gold
+Oregano|spice|pk|1|dgreen
+Muskat|spice|pk|1|brown
+Basilikum (getrocknet)|spice|pk|1|dgreen|basilikum
+Thymian|spice|pk|1|dgreen
+Rosmarin|spice|pk|1|dgreen
+Majoran|spice|pk|1|dgreen
+Kreuzkümmel|spice|pk|1|brown|kumin
+Kurkuma|spice|pk|1|gold
+Ingwerpulver|spice|pk|1|beige|ingwer
+Chili|spice|pk|1|red
+Chiliflocken|spice|pk|1|red|chili
+Knoblauchpulver|spice|pk|1|cream|knoblauch
+Zwiebelpulver|spice|pk|1|beige|zwiebel
+Lorbeerblätter|spice|pk|1|dgreen|lorbeer
+Nelken|spice|pk|1|dbrown
+Kümmel|spice|pk|1|brown
+Vanille|spice|pk|1|dbrown
+Safran|spice|pk|1|orange
+Kräutersalz|spice|pk|1|dgreen
+Italienische Kräuter|spice|pk|1|dgreen
+Gewürzmischung|spice|pk|1|tan
+Grillgewürz|spice|pk|1|dred
+Natron|bag|pk|1|white
+Gelatine|box|pk|1|cream
+Puddingpulver|box|pk|1|yellow
+Kuchenglasur|box|pk|1|brown
+Zuckerstreusel|jar|pk|1|pink
+#Getränke
+Wasser|water|l|6
+Mineralwasser|water|l|6|blue|sprudel
+Stilles Wasser|water|l|6|white|wasser ohne kohlensäure
+Apfelsaft|juice|l|1|gold|saft
+Orangensaft|juice|l|1|orange|saft
+Multivitaminsaft|juice|l|1|orange|saft
+Traubensaft|juice|l|1|purple|saft
+Tomatensaft|juice|l|1|red|saft
+Saft|juice|l|1
+Eistee|juice|l|1.5|gold|ice tea
+Sirup|bottle|l|.5
+Himbeersirup|bottle|l|.5|red|sirup
+Cola|sodacan|st|6|dred
+Cola Zero|sodacan|st|6|black
+Fanta|sodacan|st|6|orange|limo
+Sprite|sodacan|st|6|lgreen|limo
+Rivella|sodacan|st|6|red
+Ginger Ale|sodacan|st|6|gold
+Tonic Water|sodacan|st|6|blue
+Energy Drink|sodacan|st|4|blue|red bull
+Limonade|bottle|l|1.5|yellow
+Bier|sodacan|st|6|gold
+Alkoholfreies Bier|sodacan|st|6|tan|bier
+Rotwein|wine|st|1|dred|wein
+Weisswein|wine|st|1|lgreen|wein
+Rosé|wine|st|1|pink|wein
+Prosecco|wine|st|1|gold|sekt
+Champagner|wine|st|1|gold
+Whisky|wine|st|1|brown
+Wodka|wine|st|1|white
+Gin|wine|st|1|teal
+Rum|wine|st|1|brown
+Likör|wine|st|1|dred
+Kaffee|coffee|pk|1
+Kaffeebohnen|coffee|pk|1|dbrown|kaffee
+Kaffeekapseln|box|pk|1|dbrown|nespresso kaffee
+Löslicher Kaffee|jar|pk|1|brown|instant kaffee
+Espresso|coffee|pk|1|black
+Tee|tin|pk|1
+Schwarztee|tin|pk|1|dbrown|tee
+Grüntee|tin|pk|1|dgreen|tee
+Kräutertee|tin|pk|1|lgreen|tee
+Früchtetee|tin|pk|1|red|tee
+Pfefferminztee|tin|pk|1|dgreen|minze tee
+Kamillentee|tin|pk|1|yellow|tee
+Kakao|choc|pk|1
+Trinkschokolade|jar|pk|1|brown|kakao
+#Tiefkühl
+Tiefkühlgemüse|frozen|pk|2
+Tiefkühlerbsen|frozen|pk|1|dgreen|erbsen
+Tiefkühlspinat|frozen|pk|2|dgreen|spinat
+Tiefkühlbeeren|frozen|pk|1|purple|beeren
+Pommes Frites|frozen|pk|1|gold|pommes
+Rösti|frozen|pk|1|gold
+Kroketten|frozen|pk|1|tan
+Pizza|pizza|st|2
+Tiefkühlfisch|fish|pk|1|blue|fisch
+Chicken Nuggets|frozen|pk|1|tan|poulet
+Fertiggericht|frozen|pk|2|red|tk gericht
+Eiscreme|icecream|pk|1
+Glacé|icecream|pk|1|pink|eis
+Eis am Stiel|icecream|pk|1|orange|glacé
+Eiswürfel|frozen|pk|1|blue
+#Putzen
+Spülmittel|soap|pk|1
+Allzweckreiniger|bottle|pk|1
+Spülspray|spray|pk|1
+Glasreiniger|spray|pk|1
+WC-Reiniger|bottle|pk|1
+Schwamm|sponge|st|2
+Schwämme|sponge|pk|1|yellow|schwamm
+Geschirrtabs|dispenser|pk|1
+Spülmaschinensalz|box|pk|1|white
+Klarspüler|bottle|st|1|blue
+Maschinenreiniger|box|st|1|white
+Entkalker|bottle|st|1|white
+Backofenreiniger|spray|st|1|red
+Badreiniger|spray|st|1|teal
+Kalkreiniger|spray|st|1|blue
+Bodenreiniger|bottle|st|1|lgreen
+Parkettreiniger|bottle|st|1|brown|boden
+Scheuermilch|bottle|st|1|beige
+Fettlöser|spray|st|1|yellow
+Desinfektionsmittel|spray|st|1|teal
+Rohrreiniger|bottle|st|1|dgreen
+WC-Steine|box|pk|1|blue
+Waschmittel|laundry|pk|1
+Colorwaschmittel|laundry|pk|1|red|waschmittel
+Feinwaschmittel|laundry|pk|1|pink|waschmittel
+Weichspüler|laundry|pk|1
+Fleckentferner|spray|st|1|orange
+Putztücher|tissue|pk|1|blue|mikrofasertücher
+Spültücher|tissue|pk|1|lgreen
+Putzhandschuhe|bag|pk|1|yellow
+Müllsäcke|trashbag|pk|1
+Kehrichtsäcke|trashbag|pk|1|gray|müllsäcke abfall
+Kompostbeutel|trashbag|pk|1|dgreen
+#Bad & Pflege
+Zahnpasta|toothpaste|st|2
+Zahnbürste|toothbrush|st|1|blue
+Zahnseide|box|st|1|white
+Mundspülung|bottle|st|1|teal
+Deo|deo|st|1
+Seife|dispenser|pk|1
+Handseife|dispenser|st|1|pink|seife
+Duschseife|box|pk|1|white|seifenstück
+Shampoo|bottle|pk|1
+Duschgel|bottle|pk|1
+Conditioner|bottle|st|1|pink|spülung
+Haarspray|spray|st|1|gray
+Haargel|tube|st|1|blue
+Haarfarbe|box|st|1|brown
+Körperlotion|tube|st|1|white|bodylotion
+Handcreme|tube|st|1|pink
+Gesichtscreme|tube|st|1|cream
+Sonnencreme|tube|st|1|orange
+Lippenpflege|tube|st|1|red
+Rasierklingen|box|pk|1|gray|rasierer
+Rasierschaum|spray|st|1|white
+Aftershave|bottle|st|1|teal
+Parfum|bottle|st|1|purple
+Badeschaum|bottle|st|1|purple
+Wattepads|tissue|pk|1|white
+Wattestäbchen|box|pk|1|white
+Abschminktücher|tissue|pk|1|pink
+Feuchttücher|tissue|pk|1|blue
+Tampons|box|pk|1|pink
+Damenbinden|box|pk|1|pink
+Slipeinlagen|box|pk|1|pink
+Pflaster|box|pk|1|cream
+Nagellackentferner|bottle|st|1|gray
+Toilettenpapier|toilet|pk|2
+Taschentücher|tissue|pk|2
+Kosmetiktücher|tissue|pk|1|pink|taschentücher
+#Haushalt
+Küchenrolle|kitchenroll|pk|2
+Alufolie|foil|st|1
+Frischhaltefolie|foil|st|1|white
+Backpapier|kitchenroll|st|1
+Butterbrotpapier|kitchenroll|st|1|cream
+Gefrierbeutel|bag|pk|1|white
+Servietten|tissue|pk|1|red
+Handtücher|towel|st|2
+Geschirrtücher|towel|pk|1|cream
+Badetuch|towel|st|1|blue
+Waschlappen|towel|pk|1|pink
+Batterien AA|battery|pk|1|gold|batterie
+Batterien AAA|battery|pk|1|blue|batterie
+Knopfzellen|battery|pk|1|gray|batterie
+Glühbirnen|lamp|st|2|yellow|lampe led
+LED-Lampen|lamp|pk|1|white|glühbirne
+Kerzen|candle|pk|1|cream
+Teelichter|candle|pk|1|white|kerzen
+Streichhölzer|box|pk|1|red|feuerzeug
+Klebeband|kitchenroll|st|1|tan
+Briefumschläge|box|pk|1|cream
+Druckerpapier|box|pk|1|white
+Druckerpatronen|box|pk|1|black|tinte
+Notizblock|box|st|1|yellow
+Stifte|box|pk|1|blue
+Staubsaugerbeutel|box|pk|1|gray
+Kaffeefilter|box|pk|1|tan
+Insektenspray|spray|st|1|dgreen
+Blumenerde|bag|pk|1|dbrown
+Blumendünger|bottle|st|1|dgreen
+Katzenfutter|can|st|6|brown
+Hundefutter|can|st|4|brown
+Katzenstreu|bag|pk|1|beige
+Vogelfutter|bag|pk|1|gold
+Leckerli|bag|pk|1|brown|tierfutter
+Babynahrung|jar|st|4|orange
+Babymilch|box|pk|1|cream|pre milch
+Windeln|box|pk|1|blue
+Babytücher|tissue|pk|1|blue|feuchttücher`;
+var COLC={red:['#d9483b','#a8281f'],dred:['#a8281f','#6e1510'],dgreen:['#6fae4f','#437a2f'],lgreen:['#a9d36a','#6fa03a'],green:['#8cc765','#5a9a3a'],orange:['#f2993a','#c5701a'],yellow:['#f2d94a','#c9ac1f'],gold:['#e6b231','#b4851a'],purple:['#7a4a8a','#4f2a5e'],brown:['#b9763f','#7d4a22'],dbrown:['#6b4429','#3d2414'],cream:['#efe6d2','#cdbb94'],white:['#f4f1ea','#cfc8b8'],blue:['#7fb4d6','#3d6f94'],pink:['#f0a3b0','#c9677a'],gray:['#b9c0c4','#7d878c'],black:['#4c4c4c','#2c2c2c'],teal:['#7ab8a8','#3f8a78'],tan:['#e0b96a','#b4852f'],beige:['#e6d0a8','#b9965a'],peach:['#f4a77a','#d06f45'],kiwi:['#9dbf4a','#6a8a2a'],avo:['#6f8f3a','#3f5a22'],pepper:['#5a5550','#2f2b28'],cinn:['#b9763f','#7d4a22']};
+var CAT=[];
+(function(){var cur=null;CATRAW.split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l.charAt(0)==='#'){cur=[l.slice(1).trim(),[]];CAT.push(cur);return}
+ var f=l.split('|'),c=COLC[f[4]]||[],mn=parseFloat(f[3]);cur[1].push([f[0],f[1],f[2],c[0],c[1],f[5]||'',mn]);
+ var key=f[0].toLowerCase();if(!PRESET[key]&&!isNaN(mn))PRESET[key]=[f[2],mn]})})();
+var catQ='';
 function catSheet(){
+ var shown=[];
  function inRoom(nm){return room().p.some(function(p){return p.n.toLowerCase()===nm.toLowerCase()})}
- function body(){var c=CAT[catCur];
-  return '<div class="cchips">'+CAT.map(function(x,i){return '<button class="'+(i===catCur?'on':'')+'" data-cat="'+i+'">'+x[0]+'</button>'}).join('')+'</div><div class="cgrid">'+
-   c[1].map(function(x,i){var on=inRoom(x[0]);return '<button class="cc'+(on?' in':'')+'" data-add="'+i+'" aria-label="'+esc(x[0])+(on?' (schon vorhanden)':'')+'">'+svg(x[1],x[3],x[4])+(on?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(x[0])+'</span></button>'}).join('')+'</div>'}
- sheet('<h3>Produkt hinzufügen</h3><div id="catBody">'+body()+'</div><button class="cown" data-own="1">Nichts dabei? Eigenes Produkt erstellen</button><button class="ok" id="catDone">Fertig</button>');
+ function find(q){q=q.trim().toLowerCase();var seen={},out=[];if(!q)return out;
+  CAT.forEach(function(g){g[1].forEach(function(x){var k=x[0].toLowerCase();if(seen[k])return;var n=k.indexOf(q),a=String(x[5]||'').toLowerCase().indexOf(q);if(n<0&&a<0)return;seen[k]=1;out.push([x,n===0?0:n>0?1:2])})});
+  out.sort(function(a,b){return a[1]-b[1]||a[0][0].length-b[0][0].length});return out.map(function(o){return o[0]})}
+ function body(){var c=CAT[catCur],q=catQ.trim();shown=q?find(q):c[1];
+  return '<div class="cchips">'+CAT.map(function(x,i){return '<button class="'+(!q&&i===catCur?'on':'')+'" data-cat="'+i+'">'+x[0]+'</button>'}).join('')+'</div><div class="cgrid">'+
+   (shown.length?shown.map(function(x,i){var on=inRoom(x[0]);return '<button class="cc'+(on?' in':'')+'" data-add="'+i+'" aria-label="'+esc(x[0])+(on?' (schon vorhanden)':'')+'">'+svg(x[1],x[3],x[4])+(on?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(x[0])+'</span></button>'}).join(''):'<div class="cempty">Nichts gefunden. Unten kannst du ein eigenes Produkt erstellen.</div>')+'</div>'}
+ catQ='';
+ sheet('<h3>Produkt hinzufügen</h3><div class="csearch"><input id="catQ" type="search" placeholder="Produkt suchen…" autocomplete="off" aria-label="Produkt suchen"></div><div id="catBody">'+body()+'</div><button class="cown" data-own="1">Nichts dabei? Eigenes Produkt erstellen</button><button class="ok" id="catDone">Fertig</button>');
  $('sheet').classList.add('cat');
  var ft=$('sheet').querySelector('.sfoot'),ow=$('sheet').querySelector('.cown');if(ft&&ow)ft.insertBefore(ow,ft.firstChild);
+ var qi=$('catQ');if(qi)qi.addEventListener('input',function(){catQ=qi.value;$('catBody').innerHTML=body();var g=$('catBody').querySelector('.cgrid');if(g)g.scrollTop=0});
  $('sheet').onclick=function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.dataset.cat!=null){catCur=+b.dataset.cat;$('catBody').innerHTML=body();return}
-  if(b.dataset.add!=null){var x=CAT[catCur][1][+b.dataset.add];if(inRoom(x[0]))return;var np=P(x[0],x[1],null,{a:x[3],b:x[4]});if(np.m==null)np.u=x[2];touch(np);room().p.push(np);save();renderHome();renderOver();$('catBody').innerHTML=body();var st=$('strip');if(st)st.scrollLeft=0;return}
+  if(b.dataset.cat!=null){catCur=+b.dataset.cat;catQ='';if(qi)qi.value='';$('catBody').innerHTML=body();return}
+  if(b.dataset.add!=null){var x=shown[+b.dataset.add];if(!x||inRoom(x[0]))return;var np=P(x[0],x[1],null,{a:x[3],b:x[4]});if(np.m==null)np.u=x[2];touch(np);room().p.push(np);save();renderHome();renderOver();var gs=$('catBody').querySelector('.cgrid'),st=gs?gs.scrollTop:0;$('catBody').innerHTML=body();gs=$('catBody').querySelector('.cgrid');if(gs)gs.scrollTop=st;var tr=$('strip');if(tr)tr.scrollLeft=0;return}
   if(b.dataset.own){closeSheet();prodSheet();return}
   if(b.id==='catDone')closeSheet()};
 }
