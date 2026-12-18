@@ -847,11 +847,40 @@ function renderMenu(){
  $('roomBtn').setAttribute('aria-expanded',ui.menu);
 }
 /* Symbol zum eingetippten Namen: erst eigene Produkte, dann Katalog, dann Teiltreffer */
-function iconFor(nm){var q=String(nm||'').trim().toLowerCase(),c=[];if(!q)return {k:'basket'};
+var ING_UNITS='kg|g|mg|ml|dl|cl|l|el|tl|esslöffel|teelöffel|prise|prisen|stk|stück|stücke|dose|dosen|bund|zehe|zehen|scheibe|scheiben|packung|pack|pkg|pck|becher|glas|gläser|schuss|handvoll|würfel|blatt|blätter|zweig|zweige|stange|stangen|kopf|knolle|tasse|tassen|etwas|ein|eine|einen|einem|einer|paar|gross|grosse|grosser|kleine|kleiner|mittelgrosse|frische|frischer|frisches|gehackte|geriebene|geriebener|reife|reifer';
+function cleanIng(t){var q=String(t||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[,;:].*$/,' ').replace(/[\d½¼¾][\d.,\/½¼¾\-–]*/g,' ');
+ var re=new RegExp('(^|\\s)('+ING_UNITS+')(?=\\s|$|\\.)','g');q=q.replace(re,' ').replace(re,' ').replace(/[.]/g,' ').replace(/\s+/g,' ').trim();return q}
+var ING_MAP=[
+ [/tiefkühl|tk-/,'frozen'],[/\beis\b|eiscreme|glace|gelato/,'icecream'],[/pizza/,'pizza'],
+ [/müsli|haferflocken|cornflakes|granola|porridge/,'cereal'],
+ [/tomatensauce|tomatenmark|passata|tomaten.*dose|dosentomaten|geschälte tomaten|mais\b|bohnen|kichererbsen|konserve|kokosmilch/,'can'],
+ [/brühe|bouillon|suppe|fond/,'soup'],
+ [/spaghetti|pasta|nudel|penne|tagliatelle|lasagne|fusilli|makkaroni|maccheroni|rigatoni|gnocchi|ravioli|tortellini|farfalle|cannelloni/,'pasta'],
+ [/\beier?\b|eigelb|eiweiss|eiweiß/,'eggs'],
+ [/milch|sahne|rahm|haferdrink|mandeldrink|drink\b/,'milk'],
+ [/butter|margarine|ghee/,'butter'],
+ [/käse|parmesan|mozzarella|feta|gruyère|gruyere|emmentaler|halloumi|raclette|ricotta|mascarpone|pecorino|gorgonzola|cheddar/,'cheese'],
+ [/joghurt|jogurt|quark|skyr/,'yogurt'],
+ [/brot|toast|brötchen|baguette|tortilla|wrap|semmel|zopf|ciabatta|fladen/,'bread'],
+ [/schokolade|kakao|nutella|schoggi|schoko/,'choc'],
+ [/kaffee|espresso/,'coffee'],[/\btee\b|tee$/,'tin'],
+ [/honig|ahornsirup|sirup/,'honey'],
+ [/mehl|stärke|backpulver|hefe|griess|grieß|semmelbrösel|paniermehl|natron/,'flour'],
+ [/öl\b|olivenöl|rapsöl|sonnenblumenöl|sesamöl|kokosöl|essig/,'oil'],
+ [/ketchup|mayo|mayonnaise|senf|sauce|sosse|soße|sojasauce|sojasosse|pesto|tahini|sambal|dressing/,'ketchup'],
+ [/salz|pfeffer|zimt|curry|oregano|muskat|gewürz|kräuter|thymian|basilikum|rosmarin|petersilie|schnittlauch|kümmel|kurkuma|chili|vanille|dill|lorbeer|koriander|paprikapulver|kreuzkümmel|zimtstange|safran/,'spice'],
+ [/zucker|reis\b|risotto|couscous|bulgur|quinoa|linsen|nüsse|nuss\b|mandeln|rosinen|marmelade|konfitüre|erdnuss|sesam|kürbiskerne|sonnenblumenkerne|chia|leinsamen|polenta|hirse/,'jar'],
+ [/wasser|sprudel|mineral/,'water'],[/saft|limonade|cola|bier\b|wein\b|getränk|sirup/,'juice'],
+ [/fisch|lachs|thunfisch|forelle|garnele|shrimp|crevetten|kabeljau|sardine|filet.*fisch|scampi/,'fish'],
+ [/fleisch|hack|poulet|huhn|hähnchen|schnitzel|speck|wurst|schinken|bratwurst|rind|schwein|salami|steak|lamm|pute|bacon|geschnetzelte|cervelat|chorizo|entrecôte|gulasch/,'steak'],
+ [/salat|gurke|zucchini|aubergine|brokkoli|karotte|rüebli|möhre|zwiebel|knoblauch|lauch|spinat|kohl|kartoffel|erdäpfel|tomate|paprika|pilz|champignon|sellerie|fenchel|erbsen|gemüse|rucola|avocado|apfel|äpfel|banane|zitrone|orange|birne|beere|obst|ingwer|limette|kürbis|mangold|radiesli|rettich|peperoni|frühlingszwiebel|trauben|erdbeer|himbeer|mango|ananas|pfirsich/,'salad']];
+function ingIcon(t){var q=cleanIng(t);if(!q)return null;for(var i=0;i<ING_MAP.length;i++)if(ING_MAP[i][0].test(q)){var k=ING_MAP[i][1],ic=ICONS[k];return ic?{k:k,a:ic.a,b:ic.b}:null}return null}
+function iconFor(nm){var raw=String(nm||'').trim().toLowerCase(),q=cleanIng(raw)||raw,c=[];if(!q)return {k:'basket'};
  S.rooms.forEach(function(r){r.p.forEach(function(p){c.push([p.n.toLowerCase(),p.k,p.a,p.b])})});
  CAT.forEach(function(g){g[1].forEach(function(x){c.push([x[0].toLowerCase(),x[1],x[3],x[4]])})});
  var m=c.filter(function(x){return x[0]===q})[0]||(q.length>=3&&c.filter(function(x){return x[0].length>=3&&(x[0].indexOf(q)===0||q.indexOf(x[0])>=0)})[0]);
- return m&&ICONS[m[1]]?{k:m[1],a:m[2],b:m[3]}:{k:'basket'}}
+ if(m&&ICONS[m[1]])return {k:m[1],a:m[2],b:m[3]};
+ return ingIcon(raw)||{k:'basket'}}
 function LST(){return S.list||(S.list=[])}
 function lqty(x){var c=x.c||1;
  if(x.q!=null&&x.u){var one=qtyText({q:x.q,u:x.u});
@@ -870,7 +899,7 @@ function RCP(){return S.recipes||(S.recipes=[])}
 function PLN(){return S.plan||(S.plan={})}
 function rfind(i){return RCP().filter(function(x){return x.id===i})[0]}
 function ingLines(t){return String(t||'').split('\n').map(function(x){return x.replace(/^[\-•*\s]+/,'').trim()}).filter(Boolean)}
-function addToList(lines){var L=LST(),n=0;lines.forEach(function(t){var d=L.filter(function(x){return x.n.toLowerCase()===t.toLowerCase()})[0];if(d){if(d.done){d.done=false;n++}}else{L.push({id:nid(),n:t,k:'basket',done:false});n++}});save();renderList();return n}
+function addToList(lines){var L=LST(),n=0;lines.forEach(function(t){var d=L.filter(function(x){return x.n.toLowerCase()===t.toLowerCase()})[0];if(d){if(d.done){d.done=false;n++}}else{var ic=iconFor(t);L.push({id:nid(),n:t,k:ic.k,a:ic.a,b:ic.b,done:false});n++}});save();renderList();return n}
 var DISH=['bowl','pasta','pizza','burger','salad','soup','fish','steak','eggs','cheese'],DS=['Mo','Di','Mi','Do','Fr','Sa','So'],rcK='bowl';
 var NEW3={
 bowl:{l:'Gericht',a:'#f1e3c8',b:'#c9573f',d:function(a,b){return `<path d="M6 30h52a26 24 0 0 1-52 0z" fill="#fff"/><path d="M6 30h52" stroke="#cfd6da" stroke-width="3"/><path d="M12 30a20 14 0 0 1 40 0z" fill="${a}"/><circle cx="26" cy="22" r="3" fill="${b}"/><circle cx="38" cy="24" r="3" fill="#6fae4f"/><circle cx="32" cy="18" r="3" fill="${b}"/><rect x="24" y="52" width="16" height="5" rx="2" fill="#cfd6da"/>`}},
