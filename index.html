@@ -972,9 +972,8 @@ function renderAll(){renderTabs();renderHome();renderCats();renderOver();renderF
 
 /* ---------- Aktionen ---------- */
 var tT;
-function toast(msg,label,fn){var t=$('toast');t.innerHTML='<span>'+esc(msg)+'</span>'+(label?'<button id="toastBtn">'+label+'</button>':'');
- t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},label?5000:2200);
- if(label){$('toastBtn').onclick=function(){fn();t.classList.remove('on')}}}
+/* Meldungen sind abgeschaltet */
+function toast(){}
 function place(id,shelf,x,y){
  var r=roomOf(id),p=prod(id,r);if(!p)return false;var wasL=p.s==null;
  var list=onShelf(r,shelf).filter(function(q){return q.id!==id});
