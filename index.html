@@ -226,18 +226,23 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 nav#tabs button{font-size:11.5px;min-width:0}
 #roomMenu .mgr{border-top:1px solid var(--line);color:var(--green-d);font-weight:800}
 #roomMenu .mgr svg{width:26px;height:26px}
-.wk{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-.dcol{background:var(--card);border-radius:18px;padding:4px 8px 4px 4px;display:flex;flex-direction:row;align-items:center;flex:none;min-height:74px;box-shadow:0 2px 8px rgba(70,50,20,.08);transition:background .12s,box-shadow .12s}
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;align-items:stretch}
+.dcol{background:var(--card);border-radius:20px;padding:6px 6px 4px 10px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;grid-template-areas:"dl dp" "dm dm";align-content:start;min-height:100px;box-shadow:0 2px 8px rgba(70,50,20,.08);transition:background .12s,box-shadow .12s}
 .dcol.today{box-shadow:0 0 0 2px var(--green),0 2px 8px rgba(70,50,20,.08)}
 .dcol.hot{background:var(--green-l);box-shadow:0 0 0 2px var(--green)}
-.dl{border:0;background:none;font:inherit;font-weight:800;font-size:16px;width:44px;align-self:stretch;color:var(--ink);flex:none}
+.dl{grid-area:dl;border:0;background:none;font:inherit;font-weight:800;font-size:16px;text-align:left;padding:0;color:var(--ink);align-self:center}
 .dcol.today .dl{color:var(--green)}
-.dm{flex:1;display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 6px;min-width:0;align-items:center}
-.ml{border:0;background:none;padding:3px 0 2px;width:72px;display:flex;flex-direction:column;align-items:center;touch-action:none;position:relative;font:inherit}
-.ml svg{width:100%;max-width:48px;height:44px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));pointer-events:none}
-.ml i{font-style:normal;font-size:10.5px;font-weight:700;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);margin-top:1px;pointer-events:none}
+.dm{grid-area:dm;display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 1px;min-width:0;align-items:flex-start;margin:0 0 0 -4px}
+.ml{border:0;background:none;padding:1px 0 2px;width:50px;display:flex;flex-direction:column;align-items:center;touch-action:none;position:relative;font:inherit}
+.ml svg{width:100%;max-width:46px;height:42px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));pointer-events:none}
+.ml i{font-style:normal;font-size:9.5px;font-weight:700;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);margin-top:2px;pointer-events:none}
 .ml.src{opacity:.35}
-.dp{border:0;background:var(--chip);color:var(--muted);font-size:20px;font-weight:700;width:36px;height:36px;border-radius:50%;flex:none;padding:0}
+.dp{grid-area:dp;border:0;background:var(--chip);color:var(--muted);font-size:20px;font-weight:700;width:30px;height:30px;border-radius:50%;flex:none;padding:0;line-height:1}
+.dcol:not(:has(.ml)) .dm{display:none}
+.wcell{display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:100px}
+.wcell button{flex:1;min-height:36px;border:0;border-radius:14px;background:var(--chip);font:inherit;font-size:12.5px;font-weight:800;color:var(--ink);padding:0 8px}
+.wcell button.armed{background:#f3d9d2;color:#9a3a2a}
+.wcell .whint{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:0 10px}
 #rtray.hot::after{content:"Hier ablegen: aus dem Plan nehmen"}
 .wact{display:flex;gap:8px;margin-bottom:8px}
 .wact button{flex:1;height:36px;border:0;border-radius:12px;background:var(--chip);font:inherit;font-size:12.5px;font-weight:800;color:var(--ink)}
@@ -857,8 +862,8 @@ function renderRecipes(){
   h+='<div class="dcol'+(d===today?' today':'')+'" data-day="'+d+'"><button class="dl" data-ract="pick" data-d="'+d+'" aria-label="'+DAYS[d]+', Eintrag hinzufügen">'+dn+'</button><div class="dm">'+
   l.map(function(m){return '<button class="ml" data-mid="'+m.id+'" data-d="'+d+'"'+(m.rid?' data-rid="'+m.rid+'"':'')+' aria-label="'+esc(mName(m))+'">'+mIcon(m)+'<i>'+esc(mName(m))+'</i></button>'}).join('')+
   '</div><button class="dp" data-ract="pick" data-d="'+d+'" aria-label="'+DAYS[d]+', Eintrag hinzufügen">+</button></div>'});
- h+='</div>';
- el.innerHTML=(any?'<div class="wact"><button data-ract="wlist">Zutaten auf die Liste</button><button data-ract="wclear">Woche leeren</button></div>':'')+h;
+ h+='<div class="wcell">'+(any?'<button data-ract="wlist">Zutaten auf die Liste</button><button data-ract="wclear">Woche leeren</button>':'<div class="whint">Ziehe Rezepte auf einen Tag</div>')+'</div></div>';
+ el.innerHTML=h;
  var cnt={};Object.keys(PL).forEach(function(k){PL[k].forEach(function(m){if(m.rid)cnt[m.rid]=(cnt[m.rid]||0)+1})});
  var R=RCP().slice().sort(function(a,b){return a.n.localeCompare(b.n,'de')}),tr='<div class="thead"><h2>Deine Rezepte</h2><span class="count">'+R.length+(R.length===1?' Rezept':' Rezepte')+'</span><button class="add" data-ract="new">'+I.plus+'Hinzufügen</button></div><div class="strip">';
  if(!R.length)tr+='<div class="empty">Noch nichts hier. Tippe auf Hinzufügen.</div>';
