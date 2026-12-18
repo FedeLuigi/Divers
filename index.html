@@ -227,12 +227,12 @@ nav#tabs button{font-size:11.5px;min-width:0}
 #roomMenu .mgr{border-top:1px solid var(--line);color:var(--green-d);font-weight:800}
 #roomMenu .mgr svg{width:26px;height:26px}
 .wk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;align-items:stretch}
-.dcol{background:var(--card);border-radius:20px;padding:6px 6px 4px 10px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;grid-template-areas:"dl dp" "dm dm";align-content:start;min-height:100px;box-shadow:0 2px 8px rgba(70,50,20,.08);transition:background .12s,box-shadow .12s}
+.dcol{background:var(--card);border-radius:20px;padding:6px 6px 4px 10px;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;grid-template-areas:"dl" "dm";align-content:start;min-height:96px;box-shadow:0 2px 8px rgba(70,50,20,.08);transition:background .12s,box-shadow .12s}
 .dcol.today{box-shadow:0 0 0 2px var(--green),0 2px 8px rgba(70,50,20,.08)}
 .dcol.hot{background:var(--green-l);box-shadow:0 0 0 2px var(--green)}
 .dl{grid-area:dl;border:0;background:none;font:inherit;font-weight:800;font-size:16px;text-align:left;padding:0;color:var(--ink);align-self:center}
 .dcol.today .dl{color:var(--green)}
-.dm{grid-area:dm;display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 1px;min-width:0;align-items:flex-start;margin:0 0 0 -4px}
+.dm{grid-area:dm;margin-top:2px;display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 1px;min-width:0;align-items:flex-start;margin:0 0 0 -4px}
 .ml{border:0;background:none;padding:1px 0 2px;width:50px;display:flex;flex-direction:column;align-items:center;touch-action:none;position:relative;font:inherit}
 .ml svg{width:100%;max-width:46px;height:42px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));pointer-events:none}
 .ml i{font-style:normal;font-size:9.5px;font-weight:700;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);margin-top:2px;pointer-events:none}
@@ -861,7 +861,7 @@ function renderRecipes(){
  DS.forEach(function(dn,d){var l=PL[d]||[];if(l.length)any=true;
   h+='<div class="dcol'+(d===today?' today':'')+'" data-day="'+d+'"><button class="dl" data-ract="pick" data-d="'+d+'" aria-label="'+DAYS[d]+', Eintrag hinzufügen">'+dn+'</button><div class="dm">'+
   l.map(function(m){return '<button class="ml" data-mid="'+m.id+'" data-d="'+d+'"'+(m.rid?' data-rid="'+m.rid+'"':'')+' aria-label="'+esc(mName(m))+'">'+mIcon(m)+'<i>'+esc(mName(m))+'</i></button>'}).join('')+
-  '</div><button class="dp" data-ract="pick" data-d="'+d+'" aria-label="'+DAYS[d]+', Eintrag hinzufügen">+</button></div>'});
+  '</div></div>'});
  h+='<div class="wcell">'+(any?'<button data-ract="wlist">Zutaten auf die Liste</button><button data-ract="wclear">Woche leeren</button>':'<div class="whint">Ziehe Rezepte auf einen Tag</div>')+'</div></div>';
  el.innerHTML=h;
  var cnt={};Object.keys(PL).forEach(function(k){PL[k].forEach(function(m){if(m.rid)cnt[m.rid]=(cnt[m.rid]||0)+1})});
