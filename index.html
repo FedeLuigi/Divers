@@ -116,10 +116,13 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .items{padding-top:var(--pt,10px)}
 .swin{animation:roomIn .42s cubic-bezier(.2,.9,.25,1) both}
 @keyframes roomIn{from{opacity:0;transform:translateX(var(--sx,60px)) perspective(900px) rotateY(var(--ry,-10deg)) scale(.94)}to{opacity:1;transform:none}}
-.usedz{position:absolute;left:18px;right:18px;top:8px;height:46px;z-index:25;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;background:rgba(255,250,240,.96);border:2px dashed #c9a35a;color:#8a5a24;font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(60,40,15,.3);opacity:0;transform:translateY(-14px) scale(.96);pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1.2),background .12s,border-color .12s}
-.usedz svg{width:22px;height:22px}.usedz small{font-size:12px;font-weight:700;opacity:.7}
+.usedz{position:absolute;left:14px;right:14px;top:8px;height:54px;z-index:25;display:flex;gap:8px;opacity:0;transform:translateY(-14px) scale(.96);pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.9,.3,1.2)}
 .usedz.on{opacity:1;transform:none}
-.usedz.hot{background:#e6f0e2;border:2px solid #4f9a5e;color:var(--green-d);transform:scale(1.04)}
+.uzb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:16px;background:rgba(255,250,240,.97);border:2px dashed #c9a35a;color:#8a5a24;box-shadow:0 6px 18px rgba(60,40,15,.3);transition:background .12s,border-color .12s,transform .15s}
+.uzb b{font-size:16px;font-weight:800;line-height:1.1}.uzb small{font-size:11px;font-weight:700;opacity:.75}.uzb svg{width:20px;height:20px}
+#uzAll{background:rgba(255,244,238,.97);border-color:#c8735f;color:#8a2c20}
+.uzb.hot{background:#e6f0e2;border:2px solid #4f9a5e;color:var(--green-d);transform:scale(1.05)}
+#uzAll.hot{background:#f6d9d2;border-color:#c0452f;color:#8a2c20}
 .tseg{display:flex;gap:2px;background:var(--chip);border-radius:12px;padding:3px;flex:none}
 .tseg button{border:0;background:none;font-weight:800;font-size:13px;color:var(--muted);padding:0 10px;height:28px;border-radius:9px;white-space:nowrap}
 .tseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -479,7 +482,7 @@ nav button.on{color:var(--green)}
         <div class="cab" id="cab"></div>
       </div>
       <div class="tray" id="tray"></div>
-      <div class="usedz" id="usedZ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Verbraucht</span><small>hierher ziehen</small></div>
+      <div class="usedz" id="usedZ"><div class="uzb" id="uzOne"><b id="uzOneT">−1</b><small>Mindestmenge</small></div><div class="uzb" id="uzAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Alles verbraucht</b></div></div>
       <div class="panel" id="panel" role="dialog" aria-label="Produkt platzieren"></div>
     </div>
   </section>
@@ -733,6 +736,11 @@ function panelActs(p){var h='';
 /* Verbraucht: raus aus dem Schrank, Menge leeren, auf die Einkaufsliste (wenn aktiv) */
 function usedUp(id){var p=prod(id);if(!p)return;var r=roomOf(id),os=p.s,op=p.pos,oq=p.q,onl=cfgOf(r).e;p.s=null;p.q=null;touch(p);var res=listAdd(p,r);save();
  toast(p.n+' ist verbraucht'+(onl?' und kommt auf die Einkaufsliste.':'.'),'Rückgängig',function(){listUndo(res);p.s=os;p.pos=op;p.q=oq;save();renderAll()})}
+function useAmt(p){return Math.round((p.m!=null&&!isNaN(p.m)&&p.m>0?p.m:stdAmt(p))*100)/100}
+function useOne(id){var p=prod(id);if(!p)return;var am=useAmt(p);
+ if(p.q==null||isNaN(p.q)||p.q-am<=0.0001){usedUp(id);return}
+ var oq=p.q;p.q=Math.round((p.q-am)*100)/100;touch(p);save();
+ toast(p.n+': '+qtyText({q:am,u:p.u})+' gebraucht, noch '+qtyText(p)+'.','Rückgängig',function(){p.q=oq;save();renderAll()})}
 function renderPanel(){
  var el=$('panel');
  if(!ui.panel){el.classList.remove('on');el.innerHTML='';return}
@@ -1011,7 +1019,7 @@ function startDrag(){
  var g=document.createElement('div');g.className='ghost';g.innerHTML=psvg(p);document.body.appendChild(g);
  drag={id:press.id,g:g,fromShelf:p.s!=null&&!press.fromTray?p.s:null,hot:null,tray:false};
  press.el.classList.add('src');
- if(p.s!=null)$('usedZ').classList.add('on');
+ if(p.s!=null){var am=useAmt(p),ut=UNITS.filter(function(x){return x[0]===(p.u||'pk')})[0]||UNITS[0];$('uzOneT').textContent='−'+String(am).replace('.',',')+' '+ut[2];$('usedZ').classList.add('on')}
  if(ui.panel){ui.panel=null;$('panel').classList.remove('on');document.querySelectorAll('[data-shelf].target').forEach(function(s){s.classList.remove('target')})}
  try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}
  moveGhost(press.lx,press.ly);
@@ -1019,8 +1027,9 @@ function startDrag(){
 function moveGhost(x,y){
  if(!drag)return;
  drag.g.style.transform='translate('+(x-36)+'px,'+(y-70)+'px) scale(1.12) rotate(-4deg)';
- var pd=prod(drag.id),uz=$('usedZ').getBoundingClientRect(),ou=!!pd&&pd.s!=null&&x>uz.left&&x<uz.right&&((y>uz.top-10&&y<uz.bottom+12)||(y-34>uz.top&&y-34<uz.bottom));
- if(ou!==drag.used){$('usedZ').classList.toggle('hot',ou);drag.used=ou}
+ var pd=prod(drag.id),ou=null;
+ if(pd&&pd.s!=null)['One','All'].forEach(function(k){var r=$('uz'+k).getBoundingClientRect();if(x>r.left&&x<r.right&&((y>r.top-10&&y<r.bottom+12)||(y-34>r.top&&y-34<r.bottom)))ou=k});
+ if(ou!==drag.used){$('uzOne').classList.toggle('hot',ou==='One');$('uzAll').classList.toggle('hot',ou==='All');drag.used=ou}
  var s=ou?null:shelfAt(x,y-34),t=!ou&&s==null&&overTray(x,y);
  if(s!==drag.hot){document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});
   if(s!=null){var el=document.querySelector('[data-shelf="'+s+'"]');if(el)el.classList.add('hot')}drag.hot=s}
@@ -1032,11 +1041,12 @@ function endDrag(drop,x,y){
  var id=drag.id,ok=false,changed=false;
  if(drop){
   var s=drag.used?null:shelfAt(x,y-34);
-  if(drag.used){usedUp(id);changed=true}
+  if(drag.used==='All'){usedUp(id);changed=true}
+  else if(drag.used==='One'){useOne(id);changed=true}
   else if(s!=null){var pp=prod(id);if(pp&&pp.s!=null&&drag.fromShelf==null){addMore(pp);changed=true}else{ok=place(id,s,x,y-34);changed=ok}}
   else if(overTray(x,y)){var p=prod(id);if(p&&p.s!=null){unplace(id);changed=true}}
  }
- $('usedZ').classList.remove('on','hot');
+ $('usedZ').classList.remove('on');$('uzOne').classList.remove('hot');$('uzAll').classList.remove('hot');
  drag.g.remove();document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});$('tray').classList.remove('hot');
  drag=null;
  renderHome();renderCats();renderOver();renderFavs();
