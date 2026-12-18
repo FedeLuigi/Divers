@@ -364,6 +364,8 @@ nav#tabs button svg{width:26px;height:26px}
 .ocart{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff9;color:var(--green-d);display:grid;place-items:center;padding:0}
 .ocart svg{width:20px;height:20px}
 .ocart{position:relative}.ocart .cn{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--text,#2b2a26);color:#fff;font:800 11px/18px var(--font);text-align:center;padding:0 4px}
+.lsug{background:var(--card);border-radius:16px;box-shadow:0 4px 16px rgba(70,50,20,.16);padding:4px;margin:-4px 0 10px;flex:none}.lsug button{display:flex;align-items:center;gap:10px;width:100%;height:46px;border:0;background:none;border-radius:12px;font:inherit;font-weight:800;font-size:15px;text-align:left;padding:0 8px;color:var(--ink)}.lsug button:active{background:var(--chip)}.lsug svg{width:32px;height:32px;flex:none}.lsug span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lsug small{flex:none;font-size:11px;font-weight:700;color:var(--muted);background:var(--chip);border-radius:8px;padding:2px 8px}
+#listSug{flex:none}
 .lrow .lq{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.lrow .lq b{font-size:15px;font-weight:800;color:var(--green-d)}.lrow .lq small{font-size:11px;font-weight:700;color:var(--muted)}
 .lrow.done .lq{opacity:.5}
 .lrow .lc{flex:none;font-size:13px;font-weight:800;color:var(--green-d);background:var(--chip);border-radius:9px;padding:1px 8px}
@@ -883,13 +885,27 @@ function iconFor(nm){var raw=String(nm||'').trim().toLowerCase(),q=cleanIng(raw)
  if(m&&ICONS[m[1]])return {k:m[1],a:m[2],b:m[3]};
  return ingIcon(raw)||{k:'basket'}}
 function LST(){return S.list||(S.list=[])}
+/* Vorschläge beim Eintippen in der Einkaufsliste */
+function sugFind(txt){var q=cleanIng(txt)||String(txt||'').trim().toLowerCase();if(!q)return[];var seen={},out=[];
+ function push(n,k,a,b,src,pr,pid){var key=n.toLowerCase();if(seen[key])return;var i=key.indexOf(q);if(i<0)return;seen[key]=1;out.push({n:n,k:k,a:a,b:b,src:src,pid:pid,sc:(i===0?0:1)+(pr||0)})}
+ S.rooms.forEach(function(r){r.p.forEach(function(p){push(p.n,p.k,p.a,p.b,r.n,0,p.id)})});
+ CAT.forEach(function(g){g[1].forEach(function(x){push(x[0],x[1],x[3],x[4],'',.5,null)})});
+ out.sort(function(a,b){return a.sc-b.sc||a.n.length-b.n.length});return out.slice(0,4)}
+function sugUpdate(txt){var el=$('listSug');if(!el)return;ui.sug=sugFind(txt);
+ el.innerHTML=ui.sug.length?'<div class="lsug">'+ui.sug.map(function(x,i){return '<button data-lact="sug" data-i="'+i+'">'+svg(x.k,x.a,x.b)+'<span>'+esc(x.n)+'</span>'+(x.src?'<small>'+esc(x.src)+'</small>':'')+'</button>'}).join('')+'</div>':''}
+function listAddSug(x){var L=LST(),q=null,u=null,pp=x.pid?prod(x.pid):null;
+ if(pp){var b=buyAmt(pp);q=b.q;u=b.u}else{var pr=PRESET[x.n.toLowerCase()];if(pr){u=pr[0];q=pr[1]}}
+ var ex=L.filter(function(e){return e.n.toLowerCase()===x.n.toLowerCase()})[0];
+ if(ex){if(ex.done){ex.done=false;ex.c=1}else ex.c=(ex.c||1)+1;if(ex.q==null&&q!=null){ex.q=q;ex.u=u}}
+ else{var e={id:nid(),n:x.n,k:x.k,a:x.a,b:x.b,c:1,done:false};if(q!=null){e.q=q;e.u=u}L.push(e)}
+ save();ui.sug=[];renderList();var l2=$('listIn');if(l2)l2.focus()}
 function lqty(x){var c=x.c||1;
  if(x.q!=null&&x.u){var one=qtyText({q:x.q,u:x.u});
   return c>1?'<span class="lq"><b>'+qtyText({q:x.q*c,u:x.u})+'</b><small>'+c+' × '+one+'</small></span>':'<span class="lq"><b>'+one+'</b></span>'}
  return c>1?'<span class="lc">'+c+'×</span>':''}
 function renderList(){
  var L=LST(),el=$('listBody');if(!el)return;
- var h='<div class="addrow"><input id="listIn" maxlength="30" placeholder="Etwas hinzufügen" autocomplete="off" aria-label="Neuer Eintrag"><button data-lact="add">Hinzufügen</button></div>';
+ var h='<div class="addrow"><input id="listIn" maxlength="30" placeholder="Etwas hinzufügen" autocomplete="off" aria-label="Neuer Eintrag"><button data-lact="add">Hinzufügen</button></div><div id="listSug"></div>';
  var sc0=el.querySelector('.lscroll .group'),st0=sc0?sc0.scrollTop:0;
  h+='<div class="lscroll">';
  if(L.length)h+='<div class="group">'+L.slice().sort(function(a,b){return (b.done?1:0)-(a.done?1:0)}).map(function(x){return '<div class="lrow'+(x.done?' done':'')+'" data-lact="toggle" data-id="'+x.id+'" role="button" aria-pressed="'+!!x.done+'"><span class="lchk">'+I.chk+'</span>'+svg(x.k||'basket',x.a,x.b)+'<span class="ln">'+esc(x.n)+'</span>'+lqty(x)+'<button class="lx" data-lact="del" data-id="'+x.id+'" aria-label="'+esc(x.n)+' entfernen">'+I.x+'</button></div>'}).join('')+'</div>';
@@ -1292,7 +1308,7 @@ document.addEventListener('contextmenu',function(e){e.preventDefault()});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='listIn'){e.preventDefault();var b=document.querySelector('[data-lact="add"]');if(b)b.click()}});
 /* Menge im Produktfenster speichern */
 document.addEventListener('input',function(e){
- var t=e.target;if(t.id==='listIn'){var pv=$('listPrev'),ic=iconFor(t.value);if(pv)pv.innerHTML=svg(ic.k,ic.a,ic.b);return}if(t.id!=='qtyIn'&&t.id!=='qtyU')return;
+ var t=e.target;if(t.id==='listIn'){sugUpdate(t.value);return}if(t.id!=='qtyIn'&&t.id!=='qtyU')return;
  var p=ui.panel&&prod(ui.panel.pid);if(!p)return;touch(p);
  if(t.id==='qtyIn'){var v=parseFloat(String(t.value).replace(',','.'));p.q=isNaN(v)||v<0?null:v;if(p.q!=null&&!p.u)p.u='pk'}
  else p.u=t.value;
@@ -1471,6 +1487,7 @@ document.addEventListener('click',function(e){
   if(qp){var qs=(qp.u==='g'||qp.u==='ml')?100:1,qv=(qp.q==null||isNaN(qp.q))?0:qp.q;qv=Math.max(0,Math.round((qv+(+b.dataset.qd)*qs)*100)/100);if(qv===0&&+b.dataset.qd<0&&qp.s!=null&&qp.q>0){ui.panel=null;usedUp(qp.id);renderAll();return}qp.q=qv;touch(qp);if(!qp.u)qp.u='pk';save();var qi=$('qtyIn');if(qi)qi.value=String(qv).replace('.',',');updQ(qp);renderOver();renderFavs()}
   return}
  if((b=t.closest('[data-lact]'))){var la=b.dataset.lact,lid=b.dataset.id,LL=LST();
+  if(la==='sug'){var sx=(ui.sug||[])[+b.dataset.i];if(sx)listAddSug(sx);return}
   if(la==='add'){var li=$('listIn'),ln=li.value.trim();if(!ln){li.focus();return}
    var dup=LL.filter(function(x){return x.n.toLowerCase()===ln.toLowerCase()})[0];
    if(dup)dup.done=false;else{var ic=iconFor(ln);LL.push({id:nid(),n:ln,k:ic.k,a:ic.a,b:ic.b,done:false})}save();renderList();var l2=$('listIn');if(l2)l2.focus()}
