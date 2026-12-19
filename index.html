@@ -113,7 +113,7 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .it svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.38));pointer-events:none}
 .it.src{opacity:.25}
 .shelf .items{position:relative;z-index:3}
-.items{padding-top:var(--pt,10px)}
+.items{padding-top:19px}
 .swin{animation:roomIn .42s cubic-bezier(.2,.9,.25,1) both}
 @keyframes roomIn{from{opacity:0;transform:translateX(var(--sx,60px)) perspective(900px) rotateY(var(--ry,-10deg)) scale(.94)}to{opacity:1;transform:none}}
 .dz{position:absolute;left:10px;right:10px;bottom:8px;height:var(--tray-h);z-index:26;display:flex;gap:8px;padding:12px;border-radius:22px;background:var(--card);box-shadow:0 4px 16px rgba(70,50,20,.16);opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .16s,transform .24s cubic-bezier(.2,.9,.3,1.15)}
@@ -744,7 +744,7 @@ function LB(r){r=r||room();return r.lb||(r.lb=[])}
 function lbFind(id){for(var i=0;i<S.rooms.length;i++){var l=(S.rooms[i].lb||[]).filter(function(x){return x.id===id})[0];if(l)return l}return null}
 function lbOk(r,l){var c=cfgOf(r);return l.s!=null&&(l.s<c.n||(c.y==='k'&&l.s>=10&&l.s<10+c.f))}
 function lbHtml(r,s){return LB(r).filter(function(l){return l.s===s&&lbOk(r,l)}).map(function(l){if(l.d)return '<div class="dv" data-lid="'+l.id+'" style="left:'+(l.px*100).toFixed(1)+'%;'+dvVars(l)+'"></div>';return '<div class="lb k'+(l.c||0)+'" data-lid="'+l.id+'" style="left:'+(l.px*100).toFixed(1)+'%">'+esc(l.t)+'</div>'}).join('')}
-function shelfBox(r,s){var lh=lbHtml(r,s),hl=LB(r).some(function(l){return !l.d&&l.s===s&&lbOk(r,l)});return '<div class="items"'+(hl?' style="--pt:22px"':'')+'>'+shelfHtml(r,s)+lh+'</div>'}
+function shelfBox(r,s){var lh=lbHtml(r,s),hl=LB(r).some(function(l){return !l.d&&l.s===s&&lbOk(r,l)});return '<div class="items">'+shelfHtml(r,s)+lh+'</div>'}
 /* Türen: 4 Halterungen mit je 2 Plätzen = 8 Plätze. p.pos ist der Platz (0 bis 7), Produkte können an beliebiger Stelle stehen. */
 function doorSlots(r,s,skip){var a=[null,null,null,null,null,null,null,null],rest=[];
  onShelf(r,s).forEach(function(p){if(p.id===skip)return;var i=p.pos;if(typeof i==='number'&&i>=0&&i<8&&i===Math.floor(i)&&!a[i])a[i]=p;else rest.push(p)});
