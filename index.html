@@ -163,6 +163,12 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .dcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .dvp{display:block;width:9px;height:calc(var(--dn,95)*.4px);border-radius:2px;background:linear-gradient(90deg,var(--d1,#a8733d),var(--d0,#e2b67f) 45%,var(--d1,#a8733d));box-shadow:inset 0 0 0 1px rgba(80,50,20,.4),0 1px 3px rgba(0,0,0,.3)}
 .dvt{font-size:11px;font-weight:800;color:var(--ink)}
+.dvrow{display:flex;gap:16px;align-items:flex-start}.dvc .swatches{width:124px;margin:0}.dvh{flex:1;min-width:0}
+.dvh input[type=range]{width:100%;height:30px;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;margin:2px 0 0}
+.dvh input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--line)}
+.dvh input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8.5px;border-radius:50%;background:var(--green);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.dvh input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--line)}.dvh input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--green);border:2.5px solid #fff}
+.hbt{display:flex;gap:8px;margin-top:6px}.hbt button{flex:1;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff8;font-size:22px;font-weight:800;color:var(--ink);padding:0}
 .hrow{display:flex;align-items:center;gap:12px}.hrow button{flex:none;width:52px;height:52px;border-radius:16px;border:1.5px solid var(--line);background:#fff8;font-size:26px;font-weight:800;color:var(--ink);padding:0}.hrow button:active{transform:scale(.94)}
 .hrow input[type=range]{flex:1;min-width:0;height:44px;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;accent-color:var(--green)}
 .hrow input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--chip);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -1354,7 +1360,7 @@ function dvSheet(ed){var col=ed?(ed.dc||0):0,hh=ed?dvPct(ed):100,cnt=1;
  function prev(){var f=$('dvPrev');if(f)f.innerHTML='<span class="dvp" style="'+dvVars({dc:col,dp:hh})+'"></span>'}
  function draw(){$('dvCols').innerHTML=DVC.map(function(c,i){return '<button class="sw'+(i===col?' on':'')+'" data-dc="'+i+'" aria-label="'+c[2]+'" aria-pressed="'+(i===col)+'" style="background:linear-gradient(135deg,'+c[0]+' 0 50%,'+c[1]+' 50%)"></button>'}).join('');
   var hv=$('dvHr');if(hv&&+hv.value!==hh)hv.value=hh;var ht=$('dvHt');if(ht)ht.textContent=hh+' %';prev();var n=$('dvN');if(n)n.textContent=cnt}
- sheet('<h3>'+(ed?'Trennwand bearbeiten':'Trennwand hinzufügen')+'</h3><div class="lbprev" id="dvPrev"></div><div class="plabel">Farbe</div><div class="swatches" id="dvCols"></div><div class="plabel">Höhe <span id="dvHt" class="dvht"></span></div><div class="hrow"><button data-hs="-10" aria-label="Niedriger">−</button><input type="range" id="dvHr" min="20" max="100" step="1" value="'+hh+'" aria-label="Höhe"><button data-hs="10" aria-label="Höher">+</button></div>'+
+ sheet('<h3>'+(ed?'Trennwand bearbeiten':'Trennwand hinzufügen')+'</h3><div class="lbprev" id="dvPrev"></div><div class="dvrow"><div class="dvc"><div class="plabel">Farbe</div><div class="swatches" id="dvCols"></div></div><div class="dvh"><div class="plabel">Höhe <span id="dvHt" class="dvht"></span></div><input type="range" id="dvHr" min="20" max="100" step="1" value="'+hh+'" aria-label="Höhe"><div class="hbt"><button data-hs="-5" aria-label="Niedriger">−</button><button data-hs="5" aria-label="Höher">+</button></div></div></div>'+
   (ed?'':'<div class="plabel">Anzahl</div><div class="stepper"><button data-dn="-1" aria-label="Eine weniger">−</button><b id="dvN">1</b><button data-dn="1" aria-label="Eine mehr">+</button></div>')+
   (ed?'<div class="lbacts">'+(ed.s!=null?'<button data-lbact="home">Ins Lager</button>':'')+'<button class="dg" data-lbact="del">Löschen</button></div>':'')+'<button class="ok" id="dvOk">'+(ed?'Speichern':'Hinzufügen')+'</button>');
  draw();$('dvHr').oninput=function(){hh=+this.value;var ht=$('dvHt');if(ht)ht.textContent=hh+' %';prev()};
