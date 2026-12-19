@@ -1399,10 +1399,10 @@ function lStart(){if(!lp||ld||(ui.tdel&&lp.tray))return;var l=lbFind(lp.id),cl=f
 function lMove(x,y){if(!ld)return;ld.g.style.transform='translate('+x+'px,'+(y-34)+'px) translate(-50%,-50%) scale(1.12)';
  var s=shelfAt(x,y-34);if(s!==ld.hot){document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});if(s!=null&&s<DL){var el=document.querySelector('[data-shelf="'+s+'"]');if(el)el.classList.add('hot')}ld.hot=s}
  var tr=s==null&&ld.l.s!=null&&overTray(x,y);if(tr!==ld.tr){$('tray').classList.toggle('hot',tr);ld.tr=tr}}
-function lEnd(drop,x,y){var l=ld&&ld.l,cl=ld&&ld.cl;if(ld){ld.g.remove();ld=null}document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});$('tray').classList.remove('hot');
+function lEnd(drop,x,y){var l=ld&&ld.l,cl=ld&&ld.cl,gw=ld?ld.g.getBoundingClientRect().width/(ld.l.d?1:1.15)*(8.5/11)/1.0:0;if(ld){ld.g.remove();ld=null}document.querySelectorAll('[data-shelf].hot').forEach(function(e){e.classList.remove('hot')});$('tray').classList.remove('hot');
  if(drop&&l){var s=shelfAt(x,y-34);
   if(s!=null&&s>=DL)toast('Beschriftungen kommen in die Fächer, nicht an die Türen.');
-  else if(s!=null){var it=document.querySelector('[data-shelf="'+s+'"] .items');if(it){var b=it.getBoundingClientRect(),px=b.width>0?(x-b.left)/b.width:.5;l.s=s;l.px=l.d?Math.max(.06,Math.min(.94,px)):Math.max(.16,Math.min(.84,px));if(cl)LB(roomOf2(l)).push(l);save()}}
+  else if(s!=null){var it=document.querySelector('[data-shelf="'+s+'"] .items');if(it){var b=it.getBoundingClientRect(),px=b.width>0?(x-b.left)/b.width:.5;l.s=s;var hf=l.d?.012:Math.min(.5,(gw/2+2)/Math.max(1,b.width));l.px=Math.max(hf,Math.min(1-hf,px));if(cl)LB(roomOf2(l)).push(l);save()}}
   else if(l.s!=null&&overTray(x,y)){if(l.d&&!l.tpl){var rr=roomOf2(l);rr.lb=rr.lb.filter(function(q){return q!==l})}else l.s=null;save()}}
  renderHome()}
 document.addEventListener('pointerdown',function(e){
