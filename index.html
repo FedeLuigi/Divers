@@ -686,6 +686,8 @@ var uid=0;function nid(){return 'p'+Date.now().toString(36)+(uid++)}
 var PRESET={'eier':['st',6],'mehl':['kg',.5],'zucker':['kg',.5],'reis':['kg',.5],'nudeln':['pk',1],'brot':['st',1],'müsli':['pk',1],'honig':['pk',1],'konfitüre':['pk',1],'schokolade':['st',2],'chips':['pk',1],'konserven':['st',3],'tomatensauce':['pk',2],'ketchup':['pk',1],'olivenöl':['l',.5],'öl':['l',.5],'butter':['pk',1],'käse':['pk',1],'joghurt':['pk',4],'milch':['l',2],'fisch':['pk',1],'fleisch':['pk',1],'salat':['st',1],'pizza':['st',2],'eiscreme':['pk',1],'tiefkühlgemüse':['pk',2],'wasser':['l',6],'saft':['l',1],'kaffee':['pk',1],'tee':['pk',1],'kakao':['pk',1],'sirup':['l',.5],'salz':['pk',1],'pfeffer':['pk',1],'paprika':['pk',1],'zimt':['pk',1],'curry':['pk',1],'oregano':['pk',1],'knoblauch':['st',1],'muskat':['pk',1],'spülmittel':['pk',1],'allzweckreiniger':['pk',1],'spülspray':['pk',1],'glasreiniger':['pk',1],'wc-reiniger':['pk',1],'schwamm':['st',2],'waschmittel':['pk',1],'weichspüler':['pk',1],'geschirrtabs':['pk',1],'müllsäcke':['pk',1],'zahnpasta':['st',2],'deo':['st',1],'seife':['pk',1],'shampoo':['pk',1],'duschgel':['pk',1],'toilettenpapier':['pk',2],'taschentücher':['pk',2],'küchenrolle':['pk',2],'alufolie':['st',1],'backpapier':['st',1],'handtücher':['st',2]};
 function presetMin(p){var x=PRESET[String(p.n).trim().toLowerCase()];if(!x)return;if(p.m==null&&(p.u==null||p.u===x[0]||p.q==null)){p.u=x[0];p.m=x[1];if(x[2]!=null)p.e=x[2]}}
 function P(n,k,sh,o){o=o||{};var p={id:nid(),n:n,k:k,s:sh,pos:0,f:!!o.f,a:o.a,b:o.b};presetMin(p);return p}
+var ROOMI=[[/k(ü|ue)che|kochen|essen/,'🍳'],[/keller/,'📦'],[/garten|rasen|beet/,'🌳'],[/wohnzimmer|stube|wohnung|salon|lounge/,'🛋️'],[/bad|dusche|wc|toilette/,'🛁'],[/schlaf|bett/,'🛏️'],[/kind|spiel/,'🧸'],[/garage|auto|carport/,'🚗'],[/balkon|terrasse|sitzplatz/,'🪴'],[/b(ü|ue)ro|arbeit|studio|homeoffice/,'💻'],[/estrich|dach|galerie/,'🏠'],[/speise|vorrat|pantry|kammer/,'🥫'],[/waschk|wasch|wäsche/,'🧺'],[/g(ä|ae)ste/,'🛏️'],[/flur|gang|eingang|garderobe|diele/,'🚪'],[/werkstatt|hobby|bastel/,'🔧'],[/k(ü|ue)hl|frigo/,'🧊'],[/tiefk(ü|ue)hl|gefrier/,'❄️'],[/ferien|chalet|hütte|wochenend/,'🏖️'],[/tier|hund|katze/,'🐾'],[/bar|wein/,'🍷'],[/ess/,'🍽️']];
+function roomIcon(n){var t=String(n||'').toLowerCase();for(var i=0;i<ROOMI.length;i++)if(ROOMI[i][0].test(t))return 'e:'+ROOMI[i][1];return 'e:🏠'}
 function demo(){
  var r=[
   {id:'kueche',n:'Küche',k:'pot',p:[P('Nudeln','jar',0,{a:'#e6b865',b:'#b4852f'}),
@@ -1949,6 +1951,7 @@ var CAT=[],CATBY={};
  var key=f[0].toLowerCase();CATBY[key]=[f[0],f[1]];if(!isNaN(mn))PRESET[key]=[f[2],mn,isNaN(st)?null:st]})})();
 if(S.v<6){S.rooms.forEach(function(r){r.p.forEach(function(p){var key=String(p.n).trim().toLowerCase(),x=PRESET[key],c=CATBY[key];if(c&&ICONS[p.k])p.k=c[1];if(x){var ou=p.u||'pk';if(ou!==x[0]){p.q=null;p.u=x[0];p.m=x[1]}else if(p.m==null)p.m=x[1];if(x[2]!=null)p.e=x[2];if(p.s!=null&&p.q==null)p.q=p.m}})});S.v=6;save()}
 if(S.v<7){S.rooms.forEach(function(r){(r.lb||[]).forEach(function(l){if(l.d&&l.s==null&&!l.tpl)l.tpl=1})});S.v=7;save()}
+if(S.v<8){S.rooms.forEach(function(r){r.k=roomIcon(r.n)});S.v=8;save()}
 var catQ='';
 function catSheet(){
  var shown=[];
@@ -2068,11 +2071,11 @@ document.addEventListener('click',function(e){
  if((b=t.closest('[data-delroom]'))){var did=b.dataset.delroom;
   var di=-1;S.rooms.forEach(function(x,i){if(x.id===did)di=i});if(di<0)return;
   var drm=S.rooms[di],wasCur=S.room===did,dn=drm.p.length;
-  S.rooms.splice(di,1);var fresh=null;if(!S.rooms.length){fresh={id:'r'+Date.now().toString(36),n:'Neuer Raum',k:'basket',p:[]};S.rooms.push(fresh)}if(wasCur||!S.rooms.some(function(x){return x.id===S.room}))S.room=S.rooms[0].id;
+  S.rooms.splice(di,1);var fresh=null;if(!S.rooms.length){fresh={id:'r'+Date.now().toString(36),n:'Neuer Raum',k:roomIcon('Neuer Raum'),p:[]};S.rooms.push(fresh)}if(wasCur||!S.rooms.some(function(x){return x.id===S.room}))S.room=S.rooms[0].id;
   ui.panel=null;ui.menu=false;save();renderAll();
   toast(drm.n+' gelöscht'+(dn?' ('+dn+(dn===1?' Produkt)':' Produkte)'):'')+'.','Rückgängig',function(){if(fresh)S.rooms=S.rooms.filter(function(x){return x!==fresh});S.rooms.splice(Math.min(di,S.rooms.length),0,drm);if(wasCur)S.room=drm.id;save();renderAll()});return}
  if((b=t.closest('[data-renroom]'))){var rr0=S.rooms.filter(function(x){return x.id===b.dataset.renroom})[0];if(!rr0)return;sheet('<h3>Raum umbenennen</h3><label for="rnIn">Name</label><input id="rnIn" maxlength="20" value="'+esc(rr0.n)+'" autocomplete="off" autocapitalize="words"><button class="ok" data-rensave="'+rr0.id+'">Speichern</button>');return}
- if((b=t.closest('[data-rensave]'))){var rr1=S.rooms.filter(function(x){return x.id===b.dataset.rensave})[0],nn=$('rnIn').value.trim();if(!rr1||!nn){$('rnIn').focus();return}rr1.n=nn;save();closeSheet();renderAll();return}
+ if((b=t.closest('[data-rensave]'))){var rr1=S.rooms.filter(function(x){return x.id===b.dataset.rensave})[0],nn=$('rnIn').value.trim();if(!rr1||!nn){$('rnIn').focus();return}rr1.n=nn;rr1.k=roomIcon(nn);save();closeSheet();renderAll();return}
  if((b=t.closest('[data-tdel]'))){ui.tdel=!ui.tdel;renderHome();return}
  if((b=t.closest('[data-lamp]'))){var lr=room(),lc=lr.c||(lr.c={});lc.l=!cfgOf(lr).l;save();renderHome();return}
  if((b=t.closest('[data-mgr]'))){ui.menu=false;ui.panel=null;ui.tab='cats';renderAll();return}
@@ -2125,7 +2128,7 @@ document.addEventListener('click',function(e){
   else if(a==='unplace'&&p){unplace(p.id);ui.panel=null;renderAll()}
   else if(a==='del'&&p){delProd(p.id)}
   else if(a==='addroom'){var inp=$('newRoom'),n=inp.value.trim();if(!n){inp.focus();return}
-   var kinds=['basket','tin','dispenser','cereal'];S.rooms.push({id:'r'+Date.now().toString(36),n:n,k:kinds[S.rooms.length%kinds.length],p:[]});save();renderAll()}
+   S.rooms.push({id:'r'+Date.now().toString(36),n:n,k:roomIcon(n),p:[]});save();renderAll()}
  }
 });
 
