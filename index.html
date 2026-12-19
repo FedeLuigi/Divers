@@ -291,6 +291,8 @@ nav#tabs button{font-size:11.5px;min-width:0}
 #recBody{display:flex;flex-direction:column}
 #recBody .wk{margin-bottom:0}
 .dpick{display:flex;flex-wrap:wrap;gap:8px}
+.rcseg{display:flex;gap:6px;margin:2px 0 8px}.rcseg button{flex:1;height:34px;border-radius:12px;border:1.5px solid var(--line);background:#fff9;font:inherit;font-weight:800;font-size:13px;color:var(--ink)}.rcseg button.on{background:var(--green);border-color:var(--green);color:#fff}
+.rcem{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:196px;overflow-y:auto;padding:2px;-webkit-overflow-scrolling:touch}.rcem button{height:44px;border-radius:12px;border:2px solid transparent;background:var(--chip);font-size:25px;line-height:1;padding:0}.rcem button.on{border-color:var(--green);background:var(--green-l)}
 .dpick button{width:52px;height:52px;border-radius:14px;border:2px solid transparent;background:var(--chip);padding:6px}
 .dpick button.on{border-color:var(--green);background:var(--green-l)}
 .dpick button svg{width:100%;height:100%}
@@ -986,6 +988,10 @@ function addToList(lines){var L=LST(),n=0;lastAdded=[];
      if(add!=null){d.q=Math.round((tot+add)*100)/100;d.c=1;n++;lastAdded.push(d)}}}}
   else{var ic=iconFor(nm),e={id:nid(),n:nm,k:ic.k,a:ic.a,b:ic.b,c:1,done:false};if(lq){e.q=lq.q;e.u=lq.u}L.push(e);n++;lastAdded.push(e)}});
  save();renderList();return n}
+var REM=['🍳','🥚','🥞','🍞','🥐','🥖','🥯','🧇','🥣','🥗','🍲','🥘','🍜','🍝','🍛','🍚','🍙','🍱','🥟','🍕','🍔','🌭','🥪','🌮','🌯','🥙','🧆','🫔','🥩','🍖','🍗','🥓','🦐','🦞','🦀','🐟','🍣','🐠','🧀','🫕','🥔','🍟','🍠','🥕','🌽','🥦','🥬','🥒','🍅','🍆','🫑','🌶️','🧄','🧅','🍄','🥑','🫘','🥜','🌰','🎃','🥥','🍎','🍏','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍒','🍑','🥭','🍍','🥝','🍰','🎂','🧁','🥧','🍮','🍫','🍬','🍪','🍩','🍦','🍯','🥛','🧈','🍿','🥨','🫓','🧂','🌿','🍃','☘️','🌱','🌾','🔥','♨️','⭐','❤️','🍽️','👨‍🍳','🥄','🔪','🧊','❄️','🌞','🌙'];
+var rcE=['',''],rcSl=0;
+function rcFromK(k){rcE=['',''];if(typeof k==='string'&&k.indexOf('e:')===0){var t=k.slice(2),i=t.indexOf('+');rcE=i>0?[t.slice(0,i),t.slice(i+1)]:[t,'']}}
+function rcPickHtml(){return '<div class="rcseg"><button data-ract="rslot" data-sl="0" class="'+(rcSl===0?'on':'')+'">Hauptsymbol</button><button data-ract="rslot" data-sl="1" class="'+(rcSl===1?'on':'')+'">Zusatz (klein)</button></div><div class="rcem">'+(rcSl===1?'<button data-ract="rem" data-e="" class="'+(!rcE[1]?'on':'')+'" aria-label="Kein Zusatz">✕</button>':'')+REM.map(function(e){return '<button data-ract="rem" data-e="'+e+'" class="'+(rcE[rcSl]===e?'on':'')+'">'+e+'</button>'}).join('')+'</div>'}
 var DISH=['bowl','pasta','pizza','burger','salad','soup','fish','steak','eggs','cheese'],DS=['Mo','Di','Mi','Do','Fr','Sa','So'],rcK='bowl';
 var NEW3={
 bowl:{l:'Gericht',a:'#f1e3c8',b:'#c9573f',d:function(a,b){return `<path d="M6 30h52a26 24 0 0 1-52 0z" fill="#fff"/><path d="M6 30h52" stroke="#cfd6da" stroke-width="3"/><path d="M12 30a20 14 0 0 1 40 0z" fill="${a}"/><circle cx="26" cy="22" r="3" fill="${b}"/><circle cx="38" cy="24" r="3" fill="#6fae4f"/><circle cx="32" cy="18" r="3" fill="${b}"/><rect x="24" y="52" width="16" height="5" rx="2" fill="#cfd6da"/>`}},
@@ -1143,8 +1149,8 @@ function irowHtml(a,u,n){return '<div class="irow"><input class="ia" type="text"
 function irowsHtml(t){var L=ingLines(t),h='';L.forEach(function(l){var x=parseIng(l);h+=irowHtml(x.a,x.u,x.n)});if(!L.length)h=irowHtml()+irowHtml()+irowHtml();return h}
 function irowsText(){var out=[];document.querySelectorAll('#rcRows .irow').forEach(function(r){var a=parseFloat(String(r.querySelector('.ia').value).replace(',','.')),u=r.querySelector('.iu').value,n=r.querySelector('.in').value.trim();if(!n)return;out.push(fmtIng(isNaN(a)?null:a,u,n))});return out.join('\n')}
 function recipeSheet(id){
- var r=id?rfind(id):null;rcK=r&&r.k||'bowl';
- sheet('<h3>'+(r?'Rezept bearbeiten':'Neues Rezept')+'</h3><div class="pnrow"><div class="pimg cfgprev sq" id="rcPrev">'+svg(rcK)+'</div><div class="pnf"><label for="rcN">Name</label><input id="rcN" maxlength="40" placeholder="z. B. Spaghetti Bolognese" value="'+(r?esc(r.n):'')+'" autocomplete="off"></div></div><div class="plabel">Symbol</div><div class="dpick">'+DISH.map(function(k){return '<button data-ract="ricon" data-k="'+k+'" class="'+(k===rcK?'on':'')+'" aria-label="'+ICONS[k].l+'">'+svg(k)+'</button>'}).join('')+'</div><div class="plabel">Zutaten</div><div class="irows" id="rcRows">'+irowsHtml(r?r.i:'')+'</div><button class="iadd" data-ract="iadd">'+I.plus+'Zutat hinzufügen</button><label for="rcZ">Zubereitung</label><textarea id="rcZ" rows="5" placeholder="Schritte, Tipps, Dauer ...">'+(r?esc(r.z||''):'')+'</textarea>'+
+ var r=id?rfind(id):null;rcK=r&&r.k||'bowl';rcFromK(rcK);rcSl=0;
+ sheet('<h3>'+(r?'Rezept bearbeiten':'Neues Rezept')+'</h3><div class="pnrow"><div class="pimg cfgprev sq" id="rcPrev">'+svg(rcK)+'</div><div class="pnf"><label for="rcN">Name</label><input id="rcN" maxlength="40" placeholder="z. B. Spaghetti Bolognese" value="'+(r?esc(r.n):'')+'" autocomplete="off"></div></div><div class="plabel">Symbol</div><div id="rcPick">'+rcPickHtml()+'</div><div class="plabel" style="margin-top:8px">Oder klassisch</div><div class="dpick">'+DISH.map(function(k){return '<button data-ract="ricon" data-k="'+k+'" class="'+(k===rcK?'on':'')+'" aria-label="'+ICONS[k].l+'">'+svg(k)+'</button>'}).join('')+'</div><div class="plabel">Zutaten</div><div class="irows" id="rcRows">'+irowsHtml(r?r.i:'')+'</div><button class="iadd" data-ract="iadd">'+I.plus+'Zutat hinzufügen</button><label for="rcZ">Zubereitung</label><textarea id="rcZ" rows="5" placeholder="Schritte, Tipps, Dauer ...">'+(r?esc(r.z||''):'')+'</textarea>'+
   (r?'<div class="setrow" style="margin-top:12px"><button class="btn2" data-ract="rlist" data-id="'+r.id+'">Zutaten auf die Einkaufsliste</button><button class="btn2 danger" data-ract="rdel" data-id="'+r.id+'">Rezept löschen</button></div>':'')+
   '<button class="ok" data-ract="rsave" data-id="'+(r?r.id:'')+'">Speichern</button>');
 }
@@ -2104,7 +2110,9 @@ document.addEventListener('click',function(e){
   if(ra==='sub'){rsub=b.dataset.v;renderRecipes()}
   else if(ra==='iadd'){var rw=$('rcRows');rw.insertAdjacentHTML('beforeend',irowHtml());var ins=rw.querySelectorAll('.in');ins[ins.length-1].focus();try{ins[ins.length-1].scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
   else if(ra==='irm'){var ir=b.closest('.irow');if(ir){if(document.querySelectorAll('#rcRows .irow').length>1)ir.remove();else{ir.querySelector('.ia').value='';ir.querySelector('.in').value='';ir.querySelector('.iu').value=''}}}
-  else if(ra==='ricon'){rcK=b.dataset.k;var pv=$('rcPrev');if(pv)pv.innerHTML=svg(rcK);document.querySelectorAll('.dpick button').forEach(function(x){x.classList.toggle('on',x===b)})}
+  else if(ra==='rslot'){rcSl=+b.dataset.sl;$('rcPick').innerHTML=rcPickHtml()}
+  else if(ra==='rem'){var ee=b.dataset.e;if(rcSl===0&&!ee)return;rcE[rcSl]=ee;if(rcSl===0&&!rcE[0])rcE[0]='🍽️';rcK='e:'+rcE[0]+(rcE[1]?'+'+rcE[1]:'');var pv0=$('rcPrev');if(pv0)pv0.innerHTML=svg(rcK);$('rcPick').innerHTML=rcPickHtml();document.querySelectorAll('.dpick button').forEach(function(x){x.classList.remove('on')})}
+  else if(ra==='ricon'){rcK=b.dataset.k;rcFromK(rcK);$('rcPick').innerHTML=rcPickHtml();var pv=$('rcPrev');if(pv)pv.innerHTML=svg(rcK);document.querySelectorAll('.dpick button').forEach(function(x){x.classList.toggle('on',x===b)})}
   else if(ra==='new'){recipeCatSheet()}
   else if(ra==='edit'||ra==='mopen'){if(rfind(rid)){closeSheet();recipeSheet(rid)}}
   else if(ra==='rsave'){var rn=$('rcN').value.trim();if(!rn){$('rcN').focus();return}var rr=rid?rfind(rid):null;if(!rr){rr={id:nid()};RC.push(rr)}rr.n=rn;rr.k=rcK;rr.i=irowsText();rr.z=$('rcZ').value;save();closeSheet();renderRecipes();toast('Rezept gespeichert.')}
