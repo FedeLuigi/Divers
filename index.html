@@ -212,7 +212,7 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .thead{display:flex;align-items:center;gap:5px;padding-right:12px;flex:none}
 .thead h2{margin:0;font-size:17px;font-weight:800;white-space:nowrap}
 .count{white-space:nowrap;background:#d8d0c2;color:#5c564b;font-size:13px;font-weight:800;padding:3px 10px;border-radius:12px}
-.bk .bdg{display:none}.tdelb{margin-left:auto;flex:none;width:30px;height:34px;border:0;border-radius:12px;background:var(--chip);color:var(--muted);display:grid;place-items:center;padding:0}.tdelb svg{width:19px;height:19px}.tdelb.on{background:#f6dcd4;color:#c9573f;box-shadow:inset 0 0 0 2px #c9573f}.tdelb+.add{margin-left:0}.strip.tdm .chk{display:none}.strip.tdm .pc::before,.strip.tdm .lcard::before{content:"×";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#c9573f;color:#fff;font:800 15px/19px system-ui,sans-serif;text-align:center;z-index:3}.strip.tdm .pc,.strip.tdm .lcard{box-shadow:inset 0 0 0 2px #e7b9ad}.add{white-space:nowrap;margin-left:auto;height:34px;padding:0 10px 0 7px;display:flex;align-items:center;gap:4px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:800;font-size:13.5px}
+.bk .bdg{display:none}.bk .edc{display:none}.tdelb{margin-left:auto;flex:none;width:30px;height:34px;border:0;border-radius:12px;background:var(--chip);color:var(--muted);display:grid;place-items:center;padding:0}.tdelb svg{width:19px;height:19px}.tdelb.on{background:#f6dcd4;color:#c9573f;box-shadow:inset 0 0 0 2px #c9573f}.tdelb+.add{margin-left:0}.strip.tdm .chk{display:none}.strip.tdm .pc::before,.strip.tdm .lcard::before{content:"×";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#c9573f;color:#fff;font:800 15px/19px system-ui,sans-serif;text-align:center;z-index:3}.strip.tdm .pc,.strip.tdm .lcard{box-shadow:inset 0 0 0 2px #e7b9ad}.add{white-space:nowrap;margin-left:auto;height:34px;padding:0 10px 0 7px;display:flex;align-items:center;gap:4px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:800;font-size:13.5px}
 .add:active{background:var(--green-d)}
 .strip{flex:1;min-height:0;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:10px 12px 12px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
@@ -430,7 +430,7 @@ nav button.on{color:var(--green)}
 .pnrow .sq{flex:none;width:108px;height:108px;margin:0}
 .pnrow .sq svg{width:88px;height:88px}
 .pnf{flex:1;min-width:0;padding-bottom:4px}
-.cgrp{display:flex;gap:4px;padding:2px 0 6px;flex:none}.cgrp button{flex:1;min-width:0;height:36px;padding:0 2px;border-radius:12px;border:1.5px solid var(--line);background:#fff9;font:inherit;font-weight:800;font-size:12.5px;color:var(--ink);white-space:nowrap}.cgrp button.on{background:var(--green-d,#2f5a3a);border-color:var(--green-d,#2f5a3a);color:#fff}
+.cgrp{display:flex;gap:4px;padding:2px 0 6px;flex:none}.cgrp button i{display:block;font-style:normal;font-size:17px;line-height:19px}.cgrp button span{display:block;font-size:11px;line-height:13px;overflow:hidden;text-overflow:ellipsis}.cgrp button{flex:1;min-width:0;height:50px;padding:3px 1px;border-radius:12px;border:1.5px solid var(--line);background:#fff9;font:inherit;font-weight:800;font-size:12.5px;color:var(--ink);white-space:nowrap}.cgrp button.on{background:var(--green-d,#2f5a3a);border-color:var(--green-d,#2f5a3a);color:#fff}
 .cchips{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 8px}.cgrp+.cchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cgrp+.cchips::-webkit-scrollbar{display:none}
 .cchips button{flex:none;height:30px;padding:0 10px;border-radius:16px;border:1.5px solid var(--line);background:#fff9;font:inherit;font-weight:800;font-size:12.5px;color:var(--ink)}
 .cchips button.on{background:var(--green);border-color:var(--green);color:#fff}
@@ -663,7 +663,7 @@ Object.keys(NEW2).forEach(function(k){ICONS[k]=NEW2[k]});
 var KINDS=['milk','eggs','coffee','flour','spice','honey','jar','oil','can','choc','chips','ketchup','tin','cereal','water','soap','laundry','bottle','spray','sponge','dispenser','toothpaste','deo','toilet','kitchenroll','trashbag','tissue','foil','butter','yogurt','cheese','juice','icecream','frozen','pizza'];
 /* Unterkante jedes Symbols messen, damit alle Produkte bündig auf dem Boden aufstehen (kein Leerraum unter dem Symbol) */
 var BOT={};
-var GI={};function getIcon(k){if(ICONS[k])return ICONS[k];if(GI[k])return GI[k];if(typeof k!=='string')return ICONS.jar;var g;if(k.indexOf('e:')===0){var em=k.slice(2);g={l:'Symbol',a:'#e6b865',b:'#b4852f',d:function(){return '<text x="32" y="50" font-size="50" text-anchor="middle">'+em+'</text>'}}}else if(k.indexOf('+')>0){var bs=k.split('+'),bi=ICONS[bs[0]]||ICONS.jar,be=bs.slice(1).join('+');g={l:bi.l,a:bi.a,b:bi.b,d:function(a,b){return bi.d(a,b)+'<circle class="bdg" cx="44" cy="44" r="18" fill="#fffdf6" stroke="rgba(60,45,20,.35)" stroke-width="1.5"/><text class="bdg" x="44" y="52" font-size="23" text-anchor="middle">'+be+'</text>'}}}else g=ICONS.jar;GI[k]=g;return g}
+var GI={};function getIcon(k){if(ICONS[k])return ICONS[k];if(GI[k])return GI[k];if(typeof k!=='string')return ICONS.jar;var g;if(k.indexOf('e:')===0){var em=k.slice(2),eb='';if(em.indexOf('+')>0){eb=em.slice(em.indexOf('+')+1);em=em.slice(0,em.indexOf('+'))}g={l:'Symbol',a:'#e6b865',b:'#b4852f',d:function(a){return '<circle class="edc" cx="32" cy="34" r="29" fill="'+a+'" fill-opacity=".38"/><text x="'+(eb?27:32)+'" y="'+(eb?47:50)+'" font-size="'+(eb?44:50)+'" text-anchor="middle">'+em+'</text>'+(eb?'<circle class="bdg" cx="46" cy="46" r="16" fill="#fffdf6" stroke="rgba(60,45,20,.35)" stroke-width="1.5"/><text class="bdg" x="46" y="53" font-size="20" text-anchor="middle">'+eb+'</text>':'')}}}else if(k.indexOf('+')>0){var bs=k.split('+'),bi=ICONS[bs[0]]||ICONS.jar,be=bs.slice(1).join('+');g={l:bi.l,a:bi.a,b:bi.b,d:function(a,b){return bi.d(a,b)+'<circle class="bdg" cx="44" cy="44" r="18" fill="#fffdf6" stroke="rgba(60,45,20,.35)" stroke-width="1.5"/><text class="bdg" x="44" y="52" font-size="23" text-anchor="middle">'+be+'</text>'}}}else g=ICONS.jar;GI[k]=g;return g}
 function bot(k){if(typeof k==='string'){if(k.indexOf('e:')===0)return 58;if(k.indexOf('+')>0)k=k.split('+')[0]}if(BOT[k]==null){try{var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),i=ICONS[k]||ICONS.jar;s.setAttribute('viewBox','0 0 64 64');s.style.cssText='position:absolute;left:-9999px;top:0;width:64px;height:64px;visibility:hidden';s.innerHTML=i.d(i.a,i.b);document.body.appendChild(s);var bb=s.getBBox();document.body.removeChild(s);BOT[k]=Math.min(64,Math.max(40,bb.y+bb.height))}catch(e){BOT[k]=64}}return BOT[k]}
 function svg(kind,a,b){var i=getIcon(kind);return '<svg viewBox="0 '+(bot(kind)-64)+' 64 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+i.d(a||i.a,b||i.b)+'</svg>'}
 function psvg(p){return svg(p.k,p.a,p.b)}
@@ -1117,18 +1117,25 @@ var RCAT=[
 ['Kartoffelstock mit Spiegelei','eggs','800 g Kartoffeln\n100 ml Milch\nButter\n4 Eier\nMuskat','Kartoffeln kochen und mit Milch und Butter stampfen. Eier als Spiegelei braten und darauf legen.']]]
 ];
 RCAT.push.apply(RCAT,[["Frühstück", [["Pancakes", "eggs", "200 g Mehl\n2 Eier\n300 ml Milch\n1 TL Backpulver\n1 Prise Salz\nButter\nAhornsirup", "Teig anrühren, portionsweise in Butter goldgelb backen, mit Sirup servieren."], ["French Toast", "eggs", "4 Scheiben Toastbrot\n2 Eier\n100 ml Milch\n1 TL Zimt\nButter\nAhornsirup", "Eier mit Milch und Zimt verquirlen, Brot tränken und in Butter ausbacken."], ["Avocado-Toast", "eggs", "2 Scheiben Brot\n1 Avocado\n1 Zitrone\nSalz\nPfeffer\nChiliflocken", "Avocado zerdrücken, würzen, auf geröstetes Brot streichen."], ["Spiegeleier mit Speck", "eggs", "4 Eier\n4 Scheiben Speck\nButter\nSalz\nPfeffer", "Speck knusprig braten, Eier daneben als Spiegelei braten."], ["Birchermüesli", "bowl", "100 g Haferflocken\n200 ml Milch\n1 Apfel\n150 g Joghurt\n1 EL Honig\n1 EL Nüsse", "Haferflocken in Milch einweichen, Apfel raffeln, alles mit Joghurt und Honig mischen."], ["Griessbrei", "bowl", "500 ml Milch\n80 g Gries\n2 EL Zucker\n1 Prise Salz\nZimt", "Milch aufkochen, Gries einrühren, quellen lassen und mit Zimt-Zucker servieren."], ["Smoothie Bowl", "bowl", "1 Banane\n150 g Tiefkühlbeeren\n100 g Joghurt\n2 EL Müsli\n1 EL Honig", "Banane, Beeren und Joghurt pürieren, mit Müsli und Honig toppen."], ["Zopf mit Konfitüre", "cheese", "4 Scheiben Zopf\nButter\n4 EL Konfitüre", "Zopf mit Butter und Konfitüre bestreichen."], ["Eierbrot", "eggs", "4 Scheiben Brot\n4 Eier\n50 g Butter\nSalz\nPfeffer", "Eier hart kochen, Brot buttern, Eier in Scheiben darauf legen."]]], ["Pasta & Reis", [["Pasta Arrabbiata", "pasta", "250 g Penne\n400 g Tomatensauce\n2 Knoblauchzehen\n1 TL Chiliflocken\nOlivenöl\nBasilikum", "Knoblauch und Chili anbraten, Sauce zugeben, mit Penne mischen."], ["Spaghetti Aglio e Olio", "pasta", "250 g Spaghetti\n4 Knoblauchzehen\n100 ml Olivenöl\n1 TL Chiliflocken\nPetersilie", "Knoblauch im Öl sanft braten, mit Spaghetti und Petersilie mischen."], ["Lasagne", "pasta", "250 g Lasagneplatten\n400 g Hackfleisch\n500 g Tomatensauce\n500 ml Milch\n50 g Butter\n40 g Mehl\n100 g Reibkäse", "Sugo kochen, Béchamel rühren, schichten und 40 Minuten bei 190 Grad backen."], ["Älplermagronen", "pasta", "300 g Hörnli\n400 g Kartoffeln\n200 ml Rahm\n150 g Reibkäse\n2 Zwiebeln\nButter\nApfelmus", "Kartoffeln und Hörnli kochen, mit Rahm und Käse mischen, mit Röstzwiebeln und Apfelmus servieren."], ["Pasta mit Rahmsauce und Schinken", "pasta", "250 g Penne\n150 g Schinken\n200 ml Rahm\n1 Zwiebel\n50 g Parmesan", "Zwiebel und Schinken anbraten, Rahm zugeben, mit Penne mischen."], ["Gnocchi mit Tomatensauce", "pasta", "500 g Gnocchi\n400 g Tomatensauce\n100 g Mozzarella\nBasilikum", "Gnocchi kochen, mit Sauce und Mozzarella kurz überbacken."], ["Pasta Primavera", "pasta", "250 g Pasta\n1 Zucchini\n1 Peperoni\n150 g Cherrytomaten\nOlivenöl\n50 g Parmesan", "Gemüse anbraten und mit Pasta und Parmesan mischen."], ["Tomatenrisotto", "bowl", "200 g Risottoreis\n400 g Tomatensauce\n1 Zwiebel\n500 ml Gemüsebrühe\n50 g Parmesan", "Reis andünsten, nach und nach Brühe und Tomatensauce zugeben."], ["Spaghetti alla Napoletana", "pasta", "250 g Spaghetti\n400 g Tomatensauce\n1 Zwiebel\nOlivenöl\nBasilikum", "Zwiebel andünsten, Sauce köcheln, mit Spaghetti mischen."], ["Pasta mit Thunfisch", "pasta", "250 g Penne\n2 Dosen Thunfisch\n400 g Tomatensauce\n1 Zwiebel\nKapern", "Zwiebel anbraten, Thunfisch und Sauce zugeben, mit Penne mischen."], ["Nasi Goreng", "bowl", "250 g Reis\n2 Eier\n2 Karotten\n1 Zwiebel\n3 EL Sojasauce\nÖl", "Gekochten Reis mit Gemüse anbraten, Eier einrühren, mit Sojasauce würzen."], ["Reis mit Poulet und Curry", "bowl", "200 g Reis\n300 g Pouletbrust\n200 ml Kokosmilch\n2 EL Curry\n1 Zwiebel", "Poulet anbraten, Curry und Kokosmilch zugeben, mit Reis servieren."]]], ["Fleisch & Fisch", [["Gehacktes mit Hörnli", "pasta", "300 g Hörnli\n400 g Hackfleisch\n1 Zwiebel\n400 g Tomatensauce\nReibkäse", "Hackfleisch anbraten, Sauce zugeben, mit Hörnli und Käse servieren."], ["Cordon bleu", "steak", "2 Schnitzel\n2 Scheiben Schinken\n2 Scheiben Käse\n1 Ei\n50 g Paniermehl\nButter", "Schnitzel füllen, panieren und in Butter ausbacken."], ["Wienerschnitzel", "steak", "2 Schnitzel\n1 Ei\n50 g Mehl\n50 g Paniermehl\nButter\n1 Zitrone", "Schnitzel panieren und in Butter goldbraun braten."], ["Zürcher Geschnetzeltes", "steak", "400 g Geschnetzeltes\n200 ml Rahm\n1 Zwiebel\n150 g Pilze\n100 ml Weisswein\nButter", "Fleisch anbraten, Pilze und Zwiebel dazu, mit Wein und Rahm köcheln."], ["Braten mit Kartoffeln", "steak", "800 g Rindfleisch\n800 g Kartoffeln\n2 Karotten\n2 Zwiebeln\n200 ml Bratensauce\nOlivenöl", "Fleisch anbraten, mit Gemüse im Ofen 90 Minuten schmoren."], ["Pouletflügeli", "steak", "1 kg Pouletflügeli\n3 EL Honig\n3 EL Sojasauce\n2 Knoblauchzehen\nPaprikapulver", "Flügeli marinieren und 40 Minuten bei 200 Grad backen."], ["Fischknusperli", "fish", "400 g Fischfilet\n1 Ei\n50 g Mehl\n50 g Paniermehl\n1 Zitrone\nÖl", "Fisch panieren und knusprig braten, mit Zitrone servieren."], ["Lachs mit Reis", "fish", "2 Lachsfilets\n200 g Reis\n1 Zitrone\n2 EL Sojasauce\nOlivenöl", "Lachs in der Pfanne braten, mit Reis und Sojasauce servieren."], ["Crevetten mit Knoblauch", "fish", "300 g Crevetten\n4 Knoblauchzehen\nOlivenöl\n1 Zitrone\nPetersilie\nBrot", "Crevetten mit Knoblauch in Öl braten, mit Brot servieren."], ["Fischstäbchen mit Kartoffelstock", "fish", "10 Fischstäbchen\n800 g Kartoffeln\n100 ml Milch\nButter\nErbsen", "Fischstäbchen backen, Kartoffeln stampfen, mit Erbsen servieren."], ["Bratwurst mit Zwiebelsauce", "steak", "4 Bratwürste\n3 Zwiebeln\n300 ml Bratensauce\nButter\nRösti", "Würste braten, Zwiebeln dünsten, mit Sauce und Rösti servieren."], ["Hackbraten", "steak", "600 g Hackfleisch\n1 Ei\n50 g Paniermehl\n1 Zwiebel\nSenf\nSalz\nPfeffer", "Alles vermengen, formen und 50 Minuten bei 180 Grad backen."], ["Hamburger Steak", "burger", "400 g Hackfleisch\n1 Zwiebel\n1 Ei\nSalz\nPfeffer\nKetchup", "Patties formen, braten und mit Ketchup servieren."], ["Poulet im Ofen", "steak", "4 Pouletschenkel\n600 g Kartoffeln\n2 Karotten\nOlivenöl\nPaprikapulver\nSalz", "Alles würzen und 45 Minuten bei 200 Grad backen."], ["Schweinssteak mit Gemüse", "steak", "2 Schweinssteaks\n1 Zucchini\n1 Peperoni\nOlivenöl\nSalz\nPfeffer", "Steaks braten, Gemüse separat anbraten."], ["Chili con Carne", "bowl", "400 g Hackfleisch\n1 Dose Kidneybohnen\n1 Dose Mais\n400 g Tomatensauce\n1 Zwiebel\n1 TL Chiliflocken", "Fleisch anbraten, Rest zugeben und 30 Minuten köcheln."]]], ["Suppen & Salate", [["Minestrone", "soup", "2 Karotten\n1 Zucchini\n200 g Kartoffeln\n1 Dose Weisse Bohnen\n500 g Tomatensauce\n800 ml Gemüsebrühe\n100 g Pasta", "Gemüse andünsten, mit Brühe und Sauce köcheln, Pasta zugeben."], ["Kartoffelsuppe", "soup", "600 g Kartoffeln\n1 Lauch\n1 Zwiebel\n800 ml Gemüsebrühe\n100 ml Rahm", "Gemüse weich kochen, pürieren und Rahm einrühren."], ["Hühnersuppe", "soup", "2 Pouletschenkel\n2 Karotten\n1 Lauch\n100 g Nudeln\n1 l Wasser", "Poulet mit Gemüse kochen, Nudeln zugeben."], ["Gerstensuppe", "soup", "100 g Gerste\n2 Karotten\n1 Lauch\n1 Zwiebel\n1 l Gemüsebrühe\n100 g Speck", "Alles zusammen 45 Minuten köcheln."], ["Linsensuppe", "soup", "250 g Linsen\n2 Karotten\n1 Zwiebel\n1 l Gemüsebrühe\nEssig", "Linsen mit Gemüse kochen, mit Essig abschmecken."], ["Broccolisuppe", "soup", "500 g Brokkoli\n1 Zwiebel\n700 ml Gemüsebrühe\n100 ml Rahm", "Brokkoli kochen, pürieren und mit Rahm verfeinern."], ["Nudelsalat", "salad", "250 g Fusilli\n1 Peperoni\n1 Gurke\n200 g Cherrytomaten\n100 g Mais\nEssig\nOlivenöl", "Nudeln kochen, auskühlen und mit Gemüse und Dressing mischen."], ["Kartoffelsalat", "salad", "800 g Kartoffeln\n1 Zwiebel\n200 ml Gemüsebrühe\n3 EL Essig\n3 EL Öl\nSenf", "Kartoffeln kochen, in Scheiben schneiden und mit Dressing mischen."], ["Tomaten-Mozzarella", "salad", "4 Tomaten\n250 g Mozzarella\nBasilikum\nOlivenöl\nBalsamico", "Tomaten und Mozzarella schichten, mit Öl und Balsamico beträufeln."], ["Gemischter Salat", "salad", "1 Kopfsalat\n2 Tomaten\n1 Gurke\n2 Karotten\nEssig\nOlivenöl", "Salat zerzupfen, Gemüse schneiden und anmachen."], ["Thunfischsalat", "salad", "2 Dosen Thunfisch\n1 Dose Mais\n4 Tomaten\n1 Zwiebel\nOlivenöl\n1 Zitrone", "Alles mischen und mit Zitrone abschmecken."], ["Couscous-Salat", "salad", "200 g Couscous\n1 Gurke\n200 g Cherrytomaten\n1 Zitrone\nMinze\nOlivenöl", "Couscous quellen lassen, mit Gemüse und Zitrone mischen."]]], ["Vegetarisch", [["Gemüsepfanne mit Reis", "bowl", "200 g Reis\n1 Zucchini\n1 Peperoni\n2 Karotten\n3 EL Sojasauce\nÖl", "Gemüse anbraten, mit Sojasauce würzen und zum Reis servieren."], ["Spinat mit Spiegelei", "eggs", "600 g Spinat\n4 Eier\nButter\nMuskat\n600 g Kartoffeln", "Spinat dünsten, würzen, mit Kartoffeln und Spiegelei servieren."], ["Gemüselasagne", "pasta", "250 g Lasagneplatten\n2 Zucchini\n1 Aubergine\n500 g Tomatensauce\n250 g Mozzarella", "Gemüse anbraten, schichten und 35 Minuten backen."], ["Ratatouille", "bowl", "1 Aubergine\n2 Zucchini\n2 Peperoni\n4 Tomaten\n1 Zwiebel\nOlivenöl", "Gemüse würfeln und 30 Minuten schmoren."], ["Kichererbsen-Curry", "bowl", "2 Dosen Kichererbsen\n400 ml Kokosmilch\n1 Zwiebel\n2 EL Curry\n200 g Reis", "Zwiebel anbraten, Rest zugeben und 15 Minuten köcheln."], ["Falafel mit Hummus", "bowl", "1 Dose Kichererbsen\n1 Zwiebel\n2 Knoblauchzehen\n2 EL Mehl\n200 g Hummus\nFladenbrot", "Kichererbsen mit Zwiebel zerdrücken, formen und braten."], ["Gemüsegratin", "cheese", "800 g Kartoffeln\n2 Zucchini\n200 ml Rahm\n150 g Reibkäse", "Gemüse schichten, mit Rahm und Käse 40 Minuten backen."], ["Käsespätzli", "pasta", "400 g Spätzli\n200 g Reibkäse\n2 Zwiebeln\nButter", "Spätzli mit Käse schichten, mit Röstzwiebeln servieren."], ["Raclette", "cheese", "600 g Raclettekäse\n1 kg Kartoffeln\nEssiggurken\nSilberzwiebeln\nPfeffer", "Käse schmelzen lassen, über Kartoffeln geben."], ["Käsefondue", "cheese", "600 g Käse\n300 ml Weisswein\n1 EL Maisstärke\n1 Brot\nPfeffer", "Käse im Wein schmelzen, Brotwürfel eintauchen."], ["Pilzrisotto", "bowl", "200 g Risottoreis\n250 g Pilze\n1 Zwiebel\n600 ml Gemüsebrühe\n50 g Parmesan", "Reis mit Pilzen andünsten, Brühe nach und nach zugeben."], ["Gemüsesuppe mit Brot", "soup", "3 Karotten\n1 Lauch\n2 Kartoffeln\n1 l Gemüsebrühe\nBrot", "Gemüse in Brühe weich kochen und mit Brot servieren."], ["Tortilla de Patatas", "eggs", "600 g Kartoffeln\n6 Eier\n1 Zwiebel\nOlivenöl\nSalz", "Kartoffeln mit Zwiebel braten, Eier darüber geben und stocken lassen."]]], ["Schweizer Klassiker", [["Rösti mit Spiegelei", "eggs", "800 g Kartoffeln\nButter\n4 Eier\nSalz", "Kartoffeln raffeln, knusprig braten, Spiegelei dazu."], ["Capuns", "cheese", "250 g Mehl\n3 Eier\n200 ml Milch\n100 g Bündnerfleisch\n200 g Mangold\n200 ml Rahm", "Teig mit Fleisch in Mangoldblätter wickeln und im Rahm garen."], ["Pizokel", "pasta", "300 g Mehl\n3 Eier\n150 ml Milch\n100 g Reibkäse\nButter", "Teig ins Wasser schaben, mit Käse und Butter mischen."], ["Rheintaler Ribelmais", "bowl", "250 g Polenta\n800 ml Milch\nButter\nReibkäse", "Polenta in Milch garen und mit Käse und Butter abschmecken."], ["Härdöpfelstock mit Wurst", "steak", "1 kg Kartoffeln\n100 ml Milch\nButter\n4 Cervelat\nSenf", "Kartoffeln stampfen, Würste braten."], ["Tagliatelle mit Schinkenrahm", "pasta", "300 g Tagliatelle\n200 ml Rahm\n100 g Schinken\n1 Zwiebel", "Zwiebel und Schinken anbraten, mit Rahm und Nudeln mischen."], ["Ghackets mit Hörnli", "pasta", "300 g Hörnli\n400 g Hackfleisch\n1 Zwiebel\n300 ml Bratensauce\nApfelmus", "Hackfleisch mit Sauce köcheln, zu Hörnli und Apfelmus servieren."], ["Fotzelschnitten", "eggs", "4 Scheiben Brot\n2 Eier\n150 ml Milch\nButter\nZimt\nZucker", "Brot in Eiermilch tränken, braten und mit Zimt-Zucker bestreuen."], ["Flammkuchen", "pizza", "1 Pizzateig\n150 g Saurer Halbrahm\n100 g Speck\n2 Zwiebeln", "Teig mit Halbrahm bestreichen, belegen und 12 Minuten backen."], ["Ofenkartoffeln mit Quark", "cheese", "800 g Kartoffeln\n250 g Quark\nSchnittlauch\nSalz\nOlivenöl", "Kartoffeln backen und mit Kräuterquark servieren."], ["Berner Platte light", "steak", "4 Bratwürste\n400 g Sauerkraut\n600 g Kartoffeln\nSenf", "Sauerkraut erhitzen, Würste und Kartoffeln garen."]]], ["International", [["Burrito", "burger", "4 Wraps\n300 g Hackfleisch\n1 Dose Kidneybohnen\n1 Dose Mais\n100 g Reis\n100 g Reibkäse\nSalsa", "Füllung zubereiten und in Wraps einrollen."], ["Tacos", "burger", "8 Wraps\n400 g Hackfleisch\n1 Peperoni\n1 Tomate\n100 g Reibkäse\nSalsa", "Hackfleisch würzen, in Wraps füllen."], ["Quesadilla", "cheese", "4 Wraps\n200 g Reibkäse\n1 Dose Mais\n1 Peperoni\nSalsa", "Wraps füllen, zusammenklappen und knusprig braten."], ["Guacamole mit Nachos", "bowl", "3 Avocados\n1 Tomate\n1 Zitrone\n1 Zwiebel\nSalz\nNachos", "Avocado zerdrücken, würzen und mit Nachos servieren."], ["Pad Thai", "pasta", "200 g Reisnudeln\n2 Eier\n200 g Crevetten\n3 EL Sojasauce\nErdnüsse\n1 Limette", "Nudeln einweichen, mit Crevetten und Ei anbraten."], ["Sushi Bowl", "fish", "200 g Reis\n200 g Lachs\n1 Avocado\n1 Gurke\nSojasauce", "Reis mit Lachs, Avocado und Gurke belegen."], ["Gebratene Nudeln", "pasta", "250 g Nudeln\n2 Karotten\n1 Peperoni\n3 EL Sojasauce\n2 Eier\nÖl", "Nudeln kochen, mit Gemüse und Ei anbraten."], ["Chicken Teriyaki", "steak", "400 g Pouletbrust\n4 EL Sojasauce\n2 EL Honig\n200 g Reis\nSesam", "Poulet braten, mit Teriyaki-Sauce glasieren, mit Reis servieren."], ["Thai-Curry", "bowl", "400 g Pouletbrust\n400 ml Kokosmilch\n2 EL Currypaste\n1 Peperoni\n200 g Reis", "Poulet anbraten, Paste und Kokosmilch zugeben, köcheln."], ["Ramen", "soup", "200 g Nudeln\n800 ml Fleischbrühe\n2 Eier\n100 g Pilze\nSojasauce", "Brühe erhitzen, Nudeln und Toppings dazugeben."], ["Pizza Prosciutto", "pizza", "1 Pizzateig\n150 g Tomatensauce\n100 g Schinken\n200 g Mozzarella", "Belegen und 12 Minuten bei 220 Grad backen."], ["Pizza Funghi", "pizza", "1 Pizzateig\n150 g Tomatensauce\n150 g Pilze\n200 g Mozzarella", "Belegen und 12 Minuten bei 220 Grad backen."], ["Pizza Tonno", "pizza", "1 Pizzateig\n150 g Tomatensauce\n1 Dose Thunfisch\n1 Zwiebel\n200 g Mozzarella", "Belegen und 12 Minuten bei 220 Grad backen."], ["Hummus-Wrap", "burger", "4 Wraps\n200 g Hummus\n1 Gurke\n2 Tomaten\nSalat", "Wraps bestreichen, belegen und einrollen."], ["Shakshuka", "eggs", "6 Eier\n500 g Tomatensauce\n1 Peperoni\n1 Zwiebel\nKreuzkümmel", "Sauce mit Gemüse köcheln, Eier hineinschlagen und stocken lassen."], ["Köttbullar", "steak", "500 g Hackfleisch\n1 Ei\n50 g Paniermehl\n200 ml Rahm\n800 g Kartoffeln", "Bällchen formen, braten, mit Rahmsauce und Kartoffeln servieren."], ["Paella", "bowl", "250 g Reis\n200 g Crevetten\n1 Peperoni\n150 g Erbsen\n1 Zitrone\nPaprikapulver", "Reis mit Gemüse und Crevetten in einer Pfanne garen."], ["Gyros mit Tzatziki", "steak", "500 g Schweinefleisch\nPitabrot\n1 Gurke\n200 g Joghurt\n1 Knoblauchzehe\nTomaten", "Fleisch würzen und braten, mit Tzatziki in Pita servieren."]]], ["Ofen & Auflauf", [["Kartoffelgratin", "cheese", "1 kg Kartoffeln\n300 ml Rahm\n100 g Reibkäse\n1 Knoblauchzehe\nMuskat", "Kartoffeln schichten, mit Rahm übergiessen und 50 Minuten backen."], ["Pasta-Auflauf", "pasta", "300 g Penne\n400 g Tomatensauce\n200 g Mozzarella\n100 g Schinken", "Alles vermengen und 25 Minuten bei 200 Grad backen."], ["Gemüse aus dem Ofen", "bowl", "3 Karotten\n1 Zucchini\n1 Peperoni\n400 g Kartoffeln\nOlivenöl\nRosmarin", "Gemüse würzen und 35 Minuten bei 200 Grad backen."], ["Hackfleisch-Auflauf", "pasta", "300 g Hackfleisch\n500 g Kartoffeln\n1 Zwiebel\n200 ml Rahm\n100 g Reibkäse", "Schichten und 45 Minuten backen."], ["Pouletbrust gefüllt", "steak", "2 Pouletbrüste\n100 g Mozzarella\n2 Scheiben Schinken\nOlivenöl", "Poulet einschneiden, füllen und 25 Minuten backen."], ["Lachs im Ofen", "fish", "2 Lachsfilets\n1 Zitrone\nOlivenöl\nDill\n400 g Kartoffeln", "Lachs würzen und 15 Minuten bei 200 Grad backen."], ["Blumenkohl-Gratin", "cheese", "1 Blumenkohl\n200 ml Rahm\n100 g Reibkäse\nMuskat", "Blumenkohl vorkochen, mit Rahm und Käse überbacken."], ["Quiche Lorraine", "pizza", "1 Mürbeteig\n150 g Speck\n3 Eier\n200 ml Rahm\n100 g Reibkäse", "Teig belegen, Guss darüber und 35 Minuten backen."]]], ["Snacks & Apéro", [["Käseplatte", "cheese", "300 g Käse\n200 g Trauben\nNüsse\nBrot\nFeigensenf", "Käse mit Trauben, Nüssen und Brot anrichten."], ["Bruschetta", "cheese", "1 Baguette\n4 Tomaten\n2 Knoblauchzehen\nBasilikum\nOlivenöl", "Brot rösten, Tomatenwürfel darauf geben."], ["Gemüsesticks mit Dip", "salad", "3 Karotten\n1 Gurke\n1 Peperoni\n200 g Quark\nKräuter", "Gemüse schneiden und mit Kräuterquark servieren."], ["Popcorn", "bowl", "100 g Popcorn\n2 EL Öl\nSalz", "Mais im Topf mit Öl poppen lassen."], ["Toast Hawaii", "cheese", "4 Scheiben Toastbrot\n4 Scheiben Schinken\n4 Scheiben Ananas\n4 Scheiben Käse", "Belegen und überbacken."], ["Wraps mit Poulet", "burger", "4 Wraps\n300 g Pouletbrust\nSalat\n1 Tomate\nJoghurt-Sauce", "Poulet braten, in Wraps rollen."], ["Hot Dog", "burger", "4 Wienerli\n4 Brötchen\nSenf\nKetchup\nRöstzwiebeln", "Würste erhitzen und im Brötchen servieren."], ["Nachos überbacken", "cheese", "200 g Nachos\n200 g Reibkäse\n1 Dose Mais\nSalsa", "Nachos mit Käse bestreuen und 8 Minuten backen."]]], ["Desserts & Backen", [["Schokoladenkuchen", "cheese", "200 g Schokolade\n150 g Butter\n150 g Zucker\n4 Eier\n100 g Mehl", "Alles verrühren und 25 Minuten bei 180 Grad backen."], ["Apfelkuchen", "cheese", "250 g Mehl\n125 g Butter\n100 g Zucker\n1 Ei\n4 Äpfel\n1 TL Zimt", "Teig kneten, mit Äpfeln belegen und 40 Minuten backen."], ["Brownies", "cheese", "200 g Schokolade\n150 g Butter\n200 g Zucker\n3 Eier\n100 g Mehl", "Alles mischen und 25 Minuten backen."], ["Guetzliteig", "cheese", "250 g Mehl\n125 g Butter\n100 g Zucker\n1 Ei", "Teig kneten, ausrollen, ausstechen und backen."], ["Vanillecreme", "bowl", "500 ml Milch\n1 Puddingpulver\n3 EL Zucker\n1 Vanillezucker", "Pudding nach Anleitung kochen und kühlen."], ["Fruchtsalat", "bowl", "2 Äpfel\n2 Bananen\n2 Orangen\n100 g Trauben\n1 Zitrone", "Früchte schneiden und mit Zitronensaft mischen."], ["Panna Cotta", "bowl", "500 ml Rahm\n80 g Zucker\n3 Blatt Gelatine\n1 Vanillezucker", "Rahm erwärmen, Gelatine einrühren, kühlen."], ["Crêpes", "eggs", "200 g Mehl\n3 Eier\n400 ml Milch\nButter\nZucker", "Teig rühren und dünn ausbacken."], ["Milchreis", "bowl", "200 g Rundkornreis\n1 l Milch\n3 EL Zucker\nZimt", "Reis in Milch weich kochen und mit Zimt-Zucker servieren."], ["Erdbeertörtchen", "cheese", "250 g Erdbeeren\n1 Mürbeteig\n200 ml Rahm\n2 EL Zucker", "Teig backen, mit Rahm und Erdbeeren belegen."]]], ["Kinderlieblinge", [["Pommes mit Fischstäbchen", "fish", "600 g Pommes Frites\n10 Fischstäbchen\nKetchup", "Beides im Ofen backen."], ["Spaghetti mit Ketchup", "pasta", "250 g Spaghetti\nKetchup\nReibkäse", "Spaghetti kochen, mit Ketchup und Käse servieren."], ["Mini-Pizzas", "pizza", "4 Brötchen\n150 g Tomatensauce\n200 g Mozzarella\nSchinken", "Brötchen belegen und überbacken."], ["Pfannkuchen mit Apfelmus", "eggs", "200 g Mehl\n300 ml Milch\n2 Eier\nApfelmus", "Pfannkuchen backen und mit Apfelmus servieren."], ["Nuggets mit Gemüse", "steak", "10 Chicken Nuggets\n2 Karotten\nGurke\nKetchup", "Nuggets backen und mit Rohkost servieren."], ["Kartoffelstock mit Gehacktem", "steak", "800 g Kartoffeln\n100 ml Milch\nButter\n300 g Hackfleisch", "Kartoffeln stampfen, Hackfleisch braten."]]]]);
-var rcCur=0;
+(function(){var m={},o=[];RCAT.forEach(function(c){if(m[c[0]]){c[1].forEach(function(x){if(!m[c[0]][1].some(function(y){return y[0]===x[0]}))m[c[0]][1].push(x)})}else{m[c[0]]=c;o.push(c)}});RCAT.length=0;o.forEach(function(c){RCAT.push(c)})})();
+var RCG=[['🍳 Morgens',['Frühstück','Snacks & Apéro','Kinderlieblinge']],['🍝 Hauptgerichte',['Pasta & Reis','Fleisch & Fisch','Ofen & Auflauf']],['🥗 Leicht & Vegi',['Suppen & Salate','Vegetarisch']],['🌍 Welt & Süss',['Schweizer Klassiker','International','Desserts & Backen']]];
+var rcCur=0,rcQ='';
+function rcGrp(i){var n=RCAT[i]&&RCAT[i][0];for(var g=0;g<RCG.length;g++)if(RCG[g][1].indexOf(n)>=0)return g;return 0}
 function recipeCatSheet(){
  function has(nm){return RCP().some(function(r){return r.n.toLowerCase()===nm.toLowerCase()})}
- function body(){var c=RCAT[rcCur];
-  return '<div class="cchips">'+RCAT.map(function(x,i){return '<button class="'+(i===rcCur?'on':'')+'" data-cat="'+i+'">'+x[0]+'</button>'}).join('')+'</div><div class="cgrid">'+
-   c[1].map(function(x,i){var on=has(x[0]);return '<button class="cc'+(on?' in':'')+'" data-add="'+i+'" aria-label="'+esc(x[0])+(on?' (schon vorhanden)':'')+'">'+svg(x[1])+(on?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(x[0])+'</span></button>'}).join('')+'</div>'}
- sheet('<h3>Rezept hinzufügen</h3><div id="catBody">'+body()+'</div><button class="cown" data-own="1">Nichts dabei? Eigenes Rezept erstellen</button><button class="ok" id="catDone">Fertig</button>');
+ var shown=[];
+ function body(){var c=RCAT[rcCur],q=rcQ.trim().toLowerCase(),cg=rcGrp(rcCur);
+  if(q){shown=[];RCAT.forEach(function(g){g[1].forEach(function(x){if(x[0].toLowerCase().indexOf(q)>=0)shown.push(x)})})}else shown=c[1];
+  return (q?'':'<div class="cgrp">'+RCG.map(function(g,i){return '<button class="'+(i===cg?'on':'')+'" data-grp="'+i+'">'+grpLab(g[0])+'</button>'}).join('')+'</div><div class="cchips">'+RCG[cg][1].map(function(nm){var i=RCAT.findIndex(function(x){return x[0]===nm});return i<0?'':'<button class="'+(i===rcCur?'on':'')+'" data-cat="'+i+'">'+nm+'</button>'}).join('')+'</div>')+'<div class="cgrid">'+
+   (shown.length?'':'<div class="cempty">Nichts gefunden. Unten kannst du ein eigenes Rezept erstellen.</div>')+shown.map(function(x,i){var on=has(x[0]);return '<button class="cc'+(on?' in':'')+'" data-add="'+i+'" aria-label="'+esc(x[0])+(on?' (schon vorhanden)':'')+'">'+svg(x[1])+(on?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(x[0])+'</span></button>'}).join('')+'</div>'}
+ rcQ='';sheet('<h3>Rezept hinzufügen</h3><div class="csearch"><input id="catQ" type="search" placeholder="Rezept suchen…" autocomplete="off" aria-label="Rezept suchen"></div><div id="catBody">'+body()+'</div><button class="cown" data-own="1">Nichts dabei? Eigenes Rezept erstellen</button><button class="ok" id="catDone">Fertig</button>');
  $('sheet').classList.add('cat');
  var ft=$('sheet').querySelector('.sfoot'),ow=$('sheet').querySelector('.cown');if(ft&&ow)ft.insertBefore(ow,ft.firstChild);
+ var qi=$('catQ');if(qi)qi.addEventListener('input',function(){rcQ=qi.value;$('catBody').innerHTML=body();var g=$('catBody').querySelector('.cgrid');if(g)g.scrollTop=0});
  $('sheet').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.grp!=null){var gi=RCAT.findIndex(function(x){return x[0]===RCG[+b.dataset.grp][1][0]});if(gi>=0)rcCur=gi;rcQ='';var qq=$('catQ');if(qq)qq.value='';$('catBody').innerHTML=body();return}
   if(b.dataset.cat!=null){rcCur=+b.dataset.cat;$('catBody').innerHTML=body();return}
-  if(b.dataset.add!=null){var x=RCAT[rcCur][1][+b.dataset.add];if(has(x[0]))return;RCP().push({id:nid(),n:x[0],k:x[1],i:x[2].replace(/\\n/g,'\n'),z:x[3]});save();renderRecipes();$('catBody').innerHTML=body();return}
+  if(b.dataset.add!=null){var x=shown[+b.dataset.add];if(!x||has(x[0]))return;RCP().push({id:nid(),n:x[0],k:x[1],i:x[2].replace(/\\n/g,'\n'),z:x[3]});save();renderRecipes();$('catBody').innerHTML=body();return}
   if(b.dataset.own){closeSheet();recipeSheet(null);return}
   if(b.id==='catDone')closeSheet()};
 }
@@ -1463,108 +1470,108 @@ Grüne Äpfel|e:🍏|st|6|lgreen|granny smith apfel|1
 Birnen|e:🍐|st|4|lgreen|birne|1
 Bananen|e:🍌|st|5|yellow|banane|1
 Orangen|e:🍊|st|4|orange|orange|1
-Mandarinen|e:🍊|st|6|orange|clementinen|1
+Mandarinen|e:🍊+🍃|st|6|orange|clementinen|1
 Zitronen|e:🍋|st|3|yellow|zitrone|1
-Limetten|e:🍋|st|3|dgreen|limette|1
-Grapefruit|e:🍊|st|2|pink||1
+Limetten|e:🍋+🟢|st|3|dgreen|limette|1
+Grapefruit|e:🍊+🌸|st|2|pink||1
 Trauben|e:🍇|g|500|purple|weintrauben|100
-Weisse Trauben|e:🍇|g|500|lgreen|weintrauben|100
+Weisse Trauben|e:🍇+⚪|g|500|lgreen|weintrauben|100
 Erdbeeren|e:🍓|g|250|red|erdbeere|100
-Himbeeren|e:🍓|g|250|dred|himbeere|100
+Himbeeren|e:🍓+🌿|g|250|dred|himbeere|100
 Heidelbeeren|e:🫐|g|250|purple|blaubeeren|100
-Brombeeren|e:🫐|g|250|dbrown|brombeere|100
+Brombeeren|e:🫐+⚫|g|250|dbrown|brombeere|100
 Kirschen|e:🍒|g|500|dred|kirsche|100
 Pfirsiche|e:🍑|st|4|peach|pfirsich|1
-Nektarinen|e:🍑|st|4|peach|nektarine|1
-Aprikosen|e:🍑|st|6|orange|marillen|1
-Pflaumen|e:🍑|st|6|purple|zwetschgen|1
+Nektarinen|e:🍑+🔴|st|4|peach|nektarine|1
+Aprikosen|e:🍑+🟠|st|6|orange|marillen|1
+Pflaumen|e:🍑+🟣|st|6|purple|zwetschgen|1
 Kiwi|e:🥝|st|4|kiwi||1
 Mango|e:🥭|st|1|orange||1
 Ananas|e:🍍|st|1|gold||1
 Melone|e:🍉|st|1|lgreen|wassermelone honigmelone|1
 Avocado|e:🥑|st|2|avo||1
-Feigen|e:🍇|st|4|purple||1
-Granatapfel|e:🍎|st|1|dred||1
+Feigen|e:🍇+🟤|st|4|purple||1
+Granatapfel|e:🍎+💎|st|1|dred||1
 Datteln|e:🌰|g|200|dbrown||50
 Kokosnuss|e:🥥|st|1|brown||1
 Rosinen|bag+🍇|g|200|dbrown||50
 Trockenfrüchte|bag+🍑|g|200|orange|dörrobst|50
 #Gemüse
 Tomaten|e:🍅|g|500|red||100
-Cherrytomaten|e:🍅|g|250|red|cherry|50
+Cherrytomaten|e:🍅+🍒|g|250|red|cherry|50
 Gurken|e:🥒|st|2|dgreen|gurke|1
-Zucchini|e:🥒|st|2|dgreen||1
+Zucchini|e:🥒+🔪|st|2|dgreen||1
 Aubergine|e:🍆|st|1|purple||1
 Peperoni|e:🫑|st|3|red|paprika|1
-Gelbe Peperoni|e:🫑|st|2|yellow|paprika|1
+Gelbe Peperoni|e:🫑+🟡|st|2|yellow|paprika|1
 Karotten|e:🥕|g|500|orange|rüebli möhren|100
-Radiesli|e:🥕|pk|1|pink|radieschen|1
+Radiesli|e:🥕+🔴|pk|1|pink|radieschen|1
 Kartoffeln|e:🥔|kg|2|tan|erdäpfel|0.5
 Süsskartoffeln|e:🍠|kg|1|orange|süßkartoffel|0.25
 Zwiebeln|e:🧅|kg|1|tan|zwiebel|0.25
-Rote Zwiebeln|e:🧅|g|500|purple|zwiebel|100
+Rote Zwiebeln|e:🧅+🟣|g|500|purple|zwiebel|100
 Knoblauch|e:🧄|st|1|cream||1
-Lauch|e:🥬|st|2|lgreen|porree|1
-Frühlingszwiebeln|e:🧅|pk|1|lgreen||1
+Lauch|e:🥬+🧅|st|2|lgreen|porree|1
+Frühlingszwiebeln|e:🧅+🌱|pk|1|lgreen||1
 Ingwer|e:🫚|st|1|beige||1
 Brokkoli|e:🥦|st|1|dgreen|broccoli|1
-Blumenkohl|e:🥦|st|1|white||1
-Kohlrabi|e:🥬|st|2|lgreen||1
-Rotkohl|e:🥬|st|1|purple|rotkraut|1
-Weisskohl|e:🥬|st|1|lgreen||1
-Spinat|e:🥬|g|200|dgreen||100
-Salat|e:🥬|st|1|lgreen|kopfsalat|1
-Eisbergsalat|e:🥬|st|1|lgreen|salat|1
-Rucola|e:🌿|g|100|dgreen||50
-Nüsslisalat|e:🌿|g|100|dgreen|feldsalat|50
+Blumenkohl|e:🥦+⚪|st|1|white||1
+Kohlrabi|e:🥬+🟣|st|2|lgreen||1
+Rotkohl|e:🥬+🍎|st|1|purple|rotkraut|1
+Weisskohl|e:🥬+⚪|st|1|lgreen||1
+Spinat|e:🥬+🍳|g|200|dgreen||100
+Salat|e:🥬+🥗|st|1|lgreen|kopfsalat|1
+Eisbergsalat|e:🥬+🧊|st|1|lgreen|salat|1
+Rucola|e:🌿+🥗|g|100|dgreen||50
+Nüsslisalat|e:🌱+🥗|g|100|dgreen|feldsalat|50
 Mischsalat|e:🥗|g|200|lgreen|salat|100
 Pilze|e:🍄|g|250|beige|champignons|125
-Steinpilze|e:🍄|g|250|brown||125
-Fenchel|e:🌿|st|1|lgreen||1
-Sellerie|e:🥬|st|1|beige||1
+Steinpilze|e:🍄+🌰|g|250|brown||125
+Fenchel|e:🌿+🤍|st|1|lgreen||1
+Sellerie|e:🥬+🥤|st|1|beige||1
 Maiskolben|e:🌽|st|2|yellow|mais|1
 Zuckerschoten|e:🫛|g|200|dgreen||100
 Kürbis|e:🎃|st|1|orange||1
-Randen|e:🍠|st|3|dred|rote bete|1
+Randen|e:🍠+🟣|st|3|dred|rote bete|1
 Spargel|e:🌱|pk|1|lgreen||1
-Frische Kräuter|e:🌿|pk|1|dgreen|petersilie basilikum|1
-Basilikum|e:🌿|pk|1|dgreen||1
-Petersilie|e:🌿|pk|1|dgreen||1
-Schnittlauch|e:🌱|pk|1|dgreen||1
-Koriander|e:🌿|pk|1|dgreen||1
+Frische Kräuter|e:🌿+🌼|pk|1|dgreen|petersilie basilikum|1
+Basilikum|e:🌿+🍕|pk|1|dgreen||1
+Petersilie|e:☘️|pk|1|dgreen||1
+Schnittlauch|e:🌱+🥣|pk|1|dgreen||1
+Koriander|e:🌿+🌮|pk|1|dgreen||1
 Minze|e:🍃|pk|1|dgreen||1
 #Brot & Backwaren
 Brot|e:🍞|st|1|tan||1
-Ruchbrot|e:🍞|st|1|dbrown||1
-Zopf|e:🍞|st|1|gold||1
-Toastbrot|e:🍞|st|12|cream|toast|1
-Vollkornbrot|e:🍞|st|1|brown||1
+Ruchbrot|e:🍞+🌾|st|1|dbrown||1
+Zopf|e:🍞+🧈|st|1|gold||1
+Toastbrot|e:🍞+🥪|st|12|cream|toast|1
+Vollkornbrot|e:🍞+🌻|st|1|brown||1
 Baguette|e:🥖|st|1|tan||1
-Brötchen|e:🥖|pk|1|tan|semmel|1
+Brötchen|e:🥖+🥯|pk|1|tan|semmel|1
 Gipfeli|e:🥐|st|4|gold|croissant|1
 Laugenbrezel|e:🥨|st|2|brown|brezel|1
 Wraps|bag+🌯|st|6|cream|tortilla|1
 Pitabrot|bag+🫓|st|6|cream|pita|1
 Knäckebrot|box+🍘|g|250|beige||50
-Zwieback|box+🍘|g|250|beige||50
-Biskuits|e:🍪|g|200|tan|kekse|50
-Guetzli|e:🍪|g|200|brown|kekse plätzchen|50
+Zwieback|box+🥨|g|250|beige||50
+Biskuits|e:🍪+🍫|g|200|tan|kekse|50
+Guetzli|e:🍪+🎄|g|200|brown|kekse plätzchen|50
 Kuchen|e:🍰|st|1|pink||1
 Pizzateig|box+🍕|st|1|cream||1
 Blätterteig|box+🥧|st|1|cream||1
-Mürbeteig|box+🥧|st|1|cream||1
+Mürbeteig|box+🥧|st|1|tan||1
 Paniermehl|bag+🍞|g|250|cream|semmelbrösel|50
 #Milch & Eier
 Milch|milk+🥛|l|1|||0.25
-Vollmilch|milk+🥛|l|1|||0.25
-Magermilch|milk+🥛|l|1|||0.25
+Vollmilch|milk+🥛|l|1|blue||0.25
+Magermilch|milk+🥛|l|1|lgreen||0.25
 Haferdrink|milk+🌾|l|1|cream|hafermilch|0.25
 Sojadrink|milk+🫘|l|1|cream|sojamilch|0.25
 Mandeldrink|milk+🌰|l|1|cream|mandelmilch|0.25
-Rahm|milk+🥛|ml|250|white|sahne|50
-Halbrahm|milk+🥛|ml|250|white||50
+Rahm|milk+🍦|ml|250|white|sahne|50
+Halbrahm|milk+🥄|ml|250|white||50
 Kaffeerahm|milk+☕|ml|200|white||20
-Saurer Halbrahm|yogurt+🥣|ml|250|white|sauerrahm|50
+Saurer Halbrahm|yogurt+🥄|ml|250|white|sauerrahm|50
 Butter|butter+🧈|g|250|||50
 Margarine|butter+🧈|g|250|yellow||50
 Eier|eggs+🥚|st|6|||1
@@ -1572,49 +1579,49 @@ Bio-Eier|eggs+🥚|st|6|cream|eier|1
 Joghurt|yogurt+🥣|st|4|||1
 Griechischer Joghurt|yogurt+🥣|g|500|white||125
 Fruchtjoghurt|yogurt+🍓|st|4|pink||1
-Quark|yogurt+🥣|g|500|white||125
-Skyr|yogurt+🥣|g|500|white||125
-Hüttenkäse|yogurt+🥣|g|200|white|cottage cheese|50
-Frischkäse|e:🧀|g|200|white|philadelphia|50
+Quark|yogurt+🧊|g|500|white||125
+Skyr|yogurt+❄️|g|500|white||125
+Hüttenkäse|yogurt+🧀|g|200|white|cottage cheese|50
+Frischkäse|e:🧀+🥯|g|200|white|philadelphia|50
 Käse|e:🧀|g|300|||50
-Emmentaler|e:🧀|g|300|gold||50
-Gruyère|e:🧀|g|300|gold|gruyere|50
-Appenzeller|e:🧀|g|300|gold||50
-Raclettekäse|e:🧀|g|300|gold|raclette|50
-Mozzarella|e:🧀|st|1|white||1
-Parmesan|e:🧀|g|150|gold||20
-Feta|e:🧀|g|200|white||50
-Halloumi|e:🧀|g|200|white||50
-Mascarpone|yogurt+🥣|g|250|white||60
-Ricotta|yogurt+🥣|g|250|white||60
+Emmentaler|e:🧀+🕳️|g|300|gold||50
+Gruyère|e:🧀+🏔️|g|300|gold|gruyere|50
+Appenzeller|e:🧀+🐄|g|300|gold||50
+Raclettekäse|e:🧀+🥔|g|300|gold|raclette|50
+Mozzarella|e:🧀+🍕|st|1|white||1
+Parmesan|e:🧀+🍝|g|150|gold||20
+Feta|e:🧀+🥗|g|200|white||50
+Halloumi|e:🧀+🔥|g|200|white||50
+Mascarpone|yogurt+🍰|g|250|white||60
+Ricotta|yogurt+🥗|g|250|white||60
 Reibkäse|bag+🧀|g|150|gold||30
 Pudding|yogurt+🍮|pk|4|brown|dessert|1
 Dessert|yogurt+🍮|pk|4|pink|pudding|1
 #Fleisch & Fisch
 Pouletbrust|e:🍗|g|500|pink|huhn hähnchen|125
-Pouletschenkel|e:🍗|g|500|brown|huhn|125
+Pouletschenkel|e:🍗+🦵|g|500|brown|huhn|125
 Hackfleisch|e:🥩|g|500|dred|gehacktes|125
-Rindfleisch|e:🥩|g|500|dred||125
-Rindsfilet|e:🥩|g|400|dred||100
-Schweinefleisch|e:🥩|g|500|pink||125
-Schweinssteak|e:🥩|st|2|pink|steak|1
-Fleisch|e:🥩|g|500|||125
+Rindfleisch|e:🥩+🐄|g|500|dred||125
+Rindsfilet|e:🥩+⭐|g|400|dred||100
+Schweinefleisch|e:🥩+🐷|g|500|pink||125
+Schweinssteak|e:🥩+🔥|st|2|pink|steak|1
+Fleisch|e:🥩+🍽️|g|500|||125
 Schnitzel|e:🍖|g|400|pink||100
-Geschnetzeltes|e:🍖|g|500|pink||125
+Geschnetzeltes|e:🍖+🥘|g|500|pink||125
 Bratwurst|e:🌭|st|4|brown|wurst|1
-Cervelat|e:🌭|st|4|dred|wurst|1
-Wienerli|e:🌭|st|6|pink|würstchen|1
+Cervelat|e:🌭+🔪|st|4|dred|wurst|1
+Wienerli|e:🌭+🍞|st|6|pink|würstchen|1
 Speck|e:🥓|g|150|pink|bacon|30
-Schinken|e:🍖|g|150|pink||30
-Salami|e:🥓|g|150|dred||30
-Aufschnitt|e:🍖|g|150|pink||30
+Schinken|e:🍖+🐷|g|150|pink||30
+Salami|e:🥓+🍕|g|150|dred||30
+Aufschnitt|e:🍖+🥪|g|150|pink||30
 Lachs|e:🐟|g|250|orange||125
 Lachsfilet|e:🍣|g|250|orange||125
-Räucherlachs|e:🍣|g|250|orange||125
-Forelle|e:🐟|g|250|blue||125
-Fisch|e:🐟|g|250|||125
+Räucherlachs|e:🍣+💨|g|250|orange||125
+Forelle|e:🐟+🏞️|g|250|blue||125
+Fisch|e:🐟+🍽️|g|250|||125
 Thunfisch|can+🐟|st|3|blue|dose|1
-Sardinen|can+🐟|st|2|blue||1
+Sardinen|can+🐠|st|2|blue||1
 Fischstäbchen|box+🐟|st|10|blue||1
 Crevetten|e:🦐|g|250|pink|garnelen shrimps|125
 Tofu|box+🫘|g|200|cream||100
@@ -1623,24 +1630,24 @@ Vegi Burger|e:🍔|g|200|brown|veggie|100
 #Pasta, Reis & Vorrat
 Nudeln|pasta+🍝|g|500|gold||125
 Spaghetti|pasta+🍝|g|500|||125
-Penne|pasta+🍝|g|500|||125
-Fusilli|pasta+🍝|g|500|||125
-Hörnli|pasta+🍝|g|500|gold|makkaroni|125
+Penne|pasta+🍅|g|500|||125
+Fusilli|pasta+🌀|g|500|||125
+Hörnli|pasta+🧀|g|500|gold|makkaroni|125
 Lasagneplatten|box+🍝|g|250|gold|lasagne|125
 Gnocchi|pasta+🍝|g|500|cream||125
 Reis|jar+🍚|g|500|||100
 Basmatireis|jar+🍚|g|500|cream|reis|100
-Risottoreis|jar+🍚|g|500|cream|reis|100
+Risottoreis|jar+🍙|g|500|cream|reis|100
 Vollkornreis|jar+🍚|g|500|brown|reis|100
 Couscous|jar+🥣|g|500|beige||100
-Bulgur|jar+🥣|g|500|beige||100
+Bulgur|jar+🌾|g|500|beige||100
 Quinoa|jar+🌾|g|500|tan||100
 Linsen|jar+🫘|g|500|brown||100
 Polenta|jar+🌽|g|500|gold||125
 Haferflocken|cereal+🌾|g|500|beige||50
 Mehl|flour+🌾|kg|1|||0.25
 Weissmehl|flour+🌾|kg|1|white|mehl|0.25
-Zopfmehl|flour+🌾|kg|1|white|mehl|0.25
+Zopfmehl|flour+🥖|kg|1|white|mehl|0.25
 Vollkornmehl|flour+🌾|kg|1|brown|mehl|0.25
 Maisstärke|flour+🌽|g|250|white||25
 Zucker|jar+🍬|kg|1|||0.25
@@ -1651,7 +1658,7 @@ Hefe|box+🍞|st|2|cream||1
 Vanillezucker|bag+🧁|st|5|cream||1
 Nüsse|bag+🥜|g|200|brown|nussmischung|50
 Mandeln|bag+🌰|g|200|beige||50
-Baumnüsse|bag+🌰|g|200|brown|walnüsse|50
+Baumnüsse|bag+🍂|g|200|brown|walnüsse|50
 Haselnüsse|bag+🌰|g|200|brown||50
 Erdnüsse|bag+🥜|g|200|tan||50
 Cashewnüsse|bag+🥜|g|200|beige|cashew|50
@@ -1664,9 +1671,9 @@ Sesam|bag+🌱|g|200|cream||20
 #Konserven & Saucen
 Konserven|can+🥫|st|3|||1
 Gehackte Tomaten|can+🍅|st|3|red|dosentomaten pelati|1
-Tomatensauce|can+🍅|ml|500|red||250
+Tomatensauce|can+🍝|ml|500|red||250
 Tomatenmark|tube+🍅|st|1|red||1
-Passata|can+🍅|ml|500|red||250
+Passata|can+🥫|ml|500|red||250
 Mais (Dose)|can+🌽|st|2|yellow|mais|1
 Erbsen & Karotten|can+🥕|st|2|orange||1
 Kichererbsen|can+🫘|st|2|tan||1
@@ -1687,9 +1694,9 @@ Pesto|jar+🌿|g|190|dgreen||50
 Bratensauce|ketchup+🫕|ml|250|brown||50
 Barbecuesauce|ketchup+🔥|ml|250|dbrown|bbq|50
 Sriracha|ketchup+🌶️|ml|200|red||10
-Sambal Oelek|jar+🌶️|g|200|red||20
+Sambal Oelek|jar+🔥|g|200|red||20
 Currysauce|ketchup+🍛|ml|250|gold||50
-Salsa|jar+🌶️|g|200|red||50
+Salsa|jar+🍅|g|200|red||50
 Hummus|jar+🫘|g|200|beige||50
 Olivenöl|oil+🫒|ml|500|green||50
 Rapsöl|oil+🌼|ml|500|gold||50
@@ -1700,7 +1707,7 @@ Balsamico|oil+🍇|ml|500|dbrown|essig|50
 Apfelessig|oil+🍎|ml|500|gold|essig|50
 Essiggurken|jar+🥒|g|350|lgreen|gurken|100
 Oliven|jar+🫒|g|200|dgreen||50
-Kapern|jar+🌿|st|1|dgreen||1
+Kapern|jar+🟢|st|1|dgreen||1
 Peperoncini|jar+🌶️|st|1|red||1
 Sauerkraut|jar+🥬|g|500|cream||150
 Rotkraut (Glas)|jar+🥬|g|500|purple|rotkohl|150
@@ -1721,19 +1728,19 @@ Ahornsirup|honey+🍁|ml|250|brown||25
 Schokolade|choc+🍫|st|3|||1
 Milchschokolade|choc+🍫|st|3|brown||1
 Dunkle Schokolade|choc+🍫|st|3|dbrown||1
-Backschokolade|choc+🍫|st|2|dbrown||1
-Schokoriegel|choc+🍫|st|6|brown|riegel|1
+Backschokolade|choc+🎂|st|2|dbrown||1
+Schokoriegel|choc+🍬|st|6|brown|riegel|1
 Müesliriegel|choc+🌾|st|6|tan|riegel|1
 Chips|chips+🥔|g|200|||50
 Paprika Chips|chips+🌶️|g|200|red||50
 Salzstangen|bag+🥨|g|200|tan||50
 Cracker|box+🍘|g|200|tan||50
 Popcorn|bag+🍿|g|100|yellow||50
-Nussmischung|bag+🥜|g|200|brown|nüsse|50
+Nussmischung|bag+🥨|g|200|brown|nüsse|50
 Gummibärchen|bag+🐻|g|200|red|süssigkeiten|50
 Bonbons|bag+🍬|g|200|pink|süssigkeiten|20
 Kaugummi|box+🫧|st|2|lgreen||1
-Kekse|e:🍪|g|200|tan|guetzli|50
+Kekse|e:🍪+🥛|g|200|tan|guetzli|50
 Waffeln|e:🧇|pk|1|beige||1
 Lebkuchen|e:🎄|pk|1|dbrown||1
 #Gewürze & Backen
@@ -1745,24 +1752,24 @@ Zimt|spice+🍂|pk|1|cinn||1
 Curry|spice+🍛|pk|1|gold||1
 Oregano|spice+🌿|pk|1|dgreen||1
 Muskat|spice+🌰|pk|1|brown||1
-Basilikum (getrocknet)|spice+🌿|pk|1|dgreen|basilikum|1
-Thymian|spice+🌿|pk|1|dgreen||1
-Rosmarin|spice+🌿|pk|1|dgreen||1
-Majoran|spice+🌿|pk|1|dgreen||1
+Basilikum (getrocknet)|spice+🍕|pk|1|dgreen|basilikum|1
+Thymian|spice+🌱|pk|1|dgreen||1
+Rosmarin|spice+🌲|pk|1|dgreen||1
+Majoran|spice+☘️|pk|1|dgreen||1
 Kreuzkümmel|spice+🌱|pk|1|brown|kumin|1
 Kurkuma|spice+🟡|pk|1|gold||1
 Ingwerpulver|spice+🫚|pk|1|beige|ingwer|1
 Chili|spice+🌶️|pk|1|red||1
-Chiliflocken|spice+🌶️|pk|1|red|chili|1
+Chiliflocken|spice+🔥|pk|1|red|chili|1
 Knoblauchpulver|spice+🧄|pk|1|cream|knoblauch|1
 Zwiebelpulver|spice+🧅|pk|1|beige|zwiebel|1
 Lorbeerblätter|spice+🍃|pk|1|dgreen|lorbeer|1
 Nelken|spice+🌸|pk|1|dbrown||1
-Kümmel|spice+🌱|pk|1|brown||1
+Kümmel|spice+🍞|pk|1|brown||1
 Vanille|spice+🌼|pk|1|dbrown||1
 Safran|spice+🌸|pk|1|orange||1
 Kräutersalz|spice+🧂|pk|1|dgreen||1
-Italienische Kräuter|spice+🌿|pk|1|dgreen||1
+Italienische Kräuter|spice+🍝|pk|1|dgreen||1
 Gewürzmischung|spice+🥘|pk|1|tan||1
 Grillgewürz|spice+🔥|pk|1|dred||1
 Natron|bag+🧪|pk|1|white||1
@@ -1802,7 +1809,7 @@ Champagner|wine+🍾|ml|750|gold||150
 Whisky|wine+🥃|ml|700|brown||40
 Wodka|wine+🍸|ml|700|white||40
 Gin|wine+🍸|ml|700|teal||40
-Rum|wine+🥃|ml|700|brown||40
+Rum|wine+🌴|ml|700|brown||40
 Likör|wine+🍹|ml|700|dred||40
 Kaffee|coffee+☕|g|500|||20
 Kaffeebohnen|coffee+☕|g|500|dbrown|kaffee|20
@@ -1816,7 +1823,7 @@ Kräutertee|tin+🌿|st|20|lgreen|tee|1
 Früchtetee|tin+🍓|st|20|red|tee|1
 Pfefferminztee|tin+🍃|st|20|dgreen|minze tee|1
 Kamillentee|tin+🌼|st|20|yellow|tee|1
-Kakao|choc+🍫|g|500|||20
+Kakao|choc+☕|g|500|||20
 Trinkschokolade|jar+🍫|g|400|brown|kakao|30
 #Tiefkühl
 Tiefkühlgemüse|frozen+🥦|g|600|||150
@@ -1827,7 +1834,7 @@ Pommes Frites|frozen+🍟|g|750|gold|pommes|250
 Rösti|frozen+🥔|g|500|gold||125
 Kroketten|frozen+🥔|g|500|tan||125
 Pizza|pizza+🍕|st|2|||1
-Tiefkühlfisch|e:🐟|g|400|blue|fisch|100
+Tiefkühlfisch|e:🐟+❄️|g|400|blue|fisch|100
 Chicken Nuggets|frozen+🍗|g|400|tan|poulet|100
 Fertiggericht|frozen+🍱|st|1|red|tk gericht|1
 Eiscreme|icecream+🍨|ml|500|||100
@@ -1876,8 +1883,8 @@ Mundspülung|bottle+🦷|ml|500|teal||20
 Deo|deo+💨|st|1|||1
 Seife|dispenser+🧼|st|3|||1
 Handseife|dispenser+🧼|ml|300|pink|seife|10
-Duschseife|box+🧼|st|3|white|seifenstück|1
-Shampoo|bottle+🧴|ml|250|||10
+Duschseife|box+🛁|st|3|white|seifenstück|1
+Shampoo|bottle+💆|ml|250|||10
 Duschgel|bottle+🚿|ml|250|||15
 Conditioner|bottle+💆|ml|250|pink|spülung|10
 Haarspray|spray+💇|ml|250|gray||5
@@ -1898,8 +1905,8 @@ Wattestäbchen|box+👂|pk|1|white||1
 Abschminktücher|tissue+💄|pk|1|pink||1
 Feuchttücher|tissue+💧|pk|1|blue||1
 Tampons|box+🌸|pk|1|pink||1
-Damenbinden|box+🌸|pk|1|pink||1
-Slipeinlagen|box+🌸|pk|1|pink||1
+Damenbinden|box+🌙|pk|1|pink||1
+Slipeinlagen|box+🌼|pk|1|pink||1
 Pflaster|box+🩹|pk|1|cream||1
 Nagellackentferner|bottle+💅|st|1|gray||1
 Toilettenpapier|toilet+🧻|st|8|||1
@@ -1954,6 +1961,7 @@ var CAT=[],CATBY={};
 if(S.v<6){S.rooms.forEach(function(r){r.p.forEach(function(p){var key=String(p.n).trim().toLowerCase(),x=PRESET[key],c=CATBY[key];if(c&&ICONS[p.k])p.k=c[1];if(x){var ou=p.u||'pk';if(ou!==x[0]){p.q=null;p.u=x[0];p.m=x[1]}else if(p.m==null)p.m=x[1];if(x[2]!=null)p.e=x[2];if(p.s!=null&&p.q==null)p.q=p.m}})});S.v=6;save()}
 if(S.v<7){S.rooms.forEach(function(r){(r.lb||[]).forEach(function(l){if(l.d&&l.s==null&&!l.tpl)l.tpl=1})});S.v=7;save()}
 if(S.v<8){S.rooms.forEach(function(r){r.k=roomIcon(r.n)});S.v=8;save()}
+function grpLab(t){var i=t.indexOf(' ');return '<i>'+t.slice(0,i)+'</i><span>'+t.slice(i+1)+'</span>'}
 var catQ='';
 var CATG=[['🥬 Frisch',['Gemüse','Brot & Backwaren','Milch & Eier','Fleisch & Fisch']],['🥫 Vorrat',['Pasta, Reis & Vorrat','Konserven & Saucen','Frühstück & Süsses','Gewürze & Backen']],['🥤 Getränke',['Getränke','Tiefkühl']],['🧴 Haushalt',['Putzen & Waschen','Bad & Pflege','Haushalt & Co.']]];
 function catGrp(i){var n=CAT[i]&&CAT[i][0];for(var g=0;g<CATG.length;g++)if(CATG[g][1].indexOf(n)>=0)return g;return 0}
@@ -1965,7 +1973,7 @@ function catSheet(){
   out.sort(function(a,b){return a[1]-b[1]||a[0][0].length-b[0][0].length});return out.map(function(o){return o[0]})}
  function body(){var c=CAT[catCur],q=catQ.trim();shown=q?find(q):c[1];
   var cg=catGrp(catCur);
-  return (q?'':'<div class="cgrp">'+CATG.map(function(g,i){return '<button class="'+(i===cg?'on':'')+'" data-grp="'+i+'">'+g[0]+'</button>'}).join('')+'</div><div class="cchips">'+CATG[cg][1].map(function(nm){var i=CAT.findIndex(function(x){return x[0]===nm});return '<button class="'+(i===catCur?'on':'')+'" data-cat="'+i+'">'+nm+'</button>'}).join('')+'</div>')+'<div class="cgrid">'+
+  return (q?'':'<div class="cgrp">'+CATG.map(function(g,i){return '<button class="'+(i===cg?'on':'')+'" data-grp="'+i+'">'+grpLab(g[0])+'</button>'}).join('')+'</div><div class="cchips">'+CATG[cg][1].map(function(nm){var i=CAT.findIndex(function(x){return x[0]===nm});return '<button class="'+(i===catCur?'on':'')+'" data-cat="'+i+'">'+nm+'</button>'}).join('')+'</div>')+'<div class="cgrid">'+
    (shown.length?shown.map(function(x,i){var on=inRoom(x[0]);return '<button class="cc'+(on?' in':'')+'" data-add="'+i+'" aria-label="'+esc(x[0])+(on?' (schon vorhanden)':'')+'">'+svg(x[1],x[3],x[4])+(on?'<span class="chk">'+I.chk+'</span>':'')+'<span>'+esc(x[0])+'</span></button>'}).join(''):'<div class="cempty">Nichts gefunden. Unten kannst du ein eigenes Produkt erstellen.</div>')+'</div>'}
  catQ='';
  sheet('<h3>Produkt hinzufügen</h3><div class="csearch"><input id="catQ" type="search" placeholder="Produkt suchen…" autocomplete="off" aria-label="Produkt suchen"></div><div id="catBody">'+body()+'</div><button class="cown" data-own="1">Nichts dabei? Eigenes Produkt erstellen</button><button class="ok" id="catDone">Fertig</button>');
