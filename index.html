@@ -51,6 +51,16 @@ header{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;flex:none}
 .view.on{display:flex}
 #v-home{overflow:hidden;overscroll-behavior:none}
 
+/* Scanner */
+.scanfab{position:absolute;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 5px 16px rgba(30,60,40,.38)}
+.scanfab[hidden]{display:none}.scanfab:active{transform:scale(.93)}.scanfab svg{width:26px;height:26px}
+#overBody{padding-bottom:84px}
+.scv{position:relative;border-radius:16px;overflow:hidden;background:#1d1a14;aspect-ratio:4/3;margin:4px 0 8px}.scv video{width:100%;height:100%;object-fit:cover;display:block}
+.scv .scl{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#ff5a4a;box-shadow:0 0 10px #ff5a4a;animation:scl 1.6s ease-in-out infinite alternate}
+@keyframes scl{from{top:30%}to{top:70%}}
+.scv.off{display:none}
+.scbtn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;border:2px solid var(--green);color:var(--green-d,#234a32);font-weight:800;font-size:16px;margin:6px 0 10px;background:var(--card)}
+.scsel{height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:700;padding:0 10px}
 /* Raumwahl */
 .rstrip{display:none;position:relative;align-items:center;background:var(--card);border-radius:20px;box-shadow:0 2px 10px rgba(70,50,20,.14);padding:4px;height:46px}.rstrip.on{display:flex}
 .rstrip button{position:relative;z-index:1;flex:none;width:38px;height:38px;border:0;background:none;border-radius:16px;display:grid;place-items:center;padding:0}.rstrip button svg{width:26px;height:26px;opacity:.5;transition:opacity .2s,transform .3s}.rstrip button.on svg{opacity:1;transform:scale(1.12)}
@@ -659,6 +669,7 @@ nav button.on{color:var(--green)}
   <section class="view" id="v-todo"><div class="scroll" id="todoBody"></div></section>
   <section class="view" id="v-rec"><div class="scroll" id="recBody"></div><div class="tray" id="rtray"></div><div class="dz" id="rdz" aria-hidden="true"><div class="dzb za" id="rdzb"><span class="dzi"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14h30M19 14V9h10v5M13 14l2 27h18l2-27" stroke="#fff" stroke-width="3.4"/><path d="M20 22v13M28 22v13" stroke="#fff" stroke-width="3"/></svg></span><b>Entfernen</b><small>aus dem Wochenplan</small></div></div></section>
 
+  <button class="scanfab" id="scanFab" data-scan="1" aria-label="Strichcode scannen" hidden><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 9V5a2 2 0 012-2h4M19 3h4a2 2 0 012 2v4M25 19v4a2 2 0 01-2 2h-4M9 25H5a2 2 0 01-2-2v-4"/><path d="M8 9v10M12 9v10M16 9v10M20 9v10" stroke-width="2"/></svg></button>
   <nav id="tabs" aria-label="Hauptnavigation"></nav>
 </div>
 
@@ -1465,7 +1476,7 @@ function renderPanel(){
  el.innerHTML=h;el.classList.add('on');try{el.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
 }
 function renderTabs(){
- var rb=$('roomBtn');if(rb){var hide=ui.tab==='list'||ui.tab==='rec'||ui.tab==='todo';rb.style.display=hide?'none':'';if(hide&&ui.menu){ui.menu=false;renderMenu()}}
+ var sf=$('scanFab');if(sf)sf.hidden=ui.tab!=='over';var rb=$('roomBtn');if(rb){var hide=ui.tab==='list'||ui.tab==='rec'||ui.tab==='todo';rb.style.display=hide?'none':'';if(hide&&ui.menu){ui.menu=false;renderMenu()}}
  var gb=$('btnSettings');if(gb)gb.style.visibility=(ui.tab==='cats'||ui.tab==='todo')?'hidden':'';
  var br=document.querySelector('header .brand');if(br){var tt=ui.tab==='over'?esc(room().n):ui.tab==='list'?'Einkaufsliste':ui.tab==='rec'?'Wochenplan':ui.tab==='todo'?'Aufgaben':'';br.innerHTML=tt?'<b>'+tt+'</b>':''}
  var t=[['over','Übersicht','bars'],['list','Einkauf','cart'],['rec','Wochenplan','book'],['todo','Aufgaben','todo']];
@@ -2243,6 +2254,61 @@ document.addEventListener('input',function(e){
 });
 
 /* ---------- Klicks ---------- */
+/* ---------- Strichcode-Scanner ---------- */
+var SCAN={st:null,tm:null,run:false,dec:null};
+function scanStop(){SCAN.run=false;if(SCAN.tm){clearTimeout(SCAN.tm);SCAN.tm=null}if(SCAN.st){SCAN.st.getTracks().forEach(function(t){t.stop()});SCAN.st=null}}
+function scanMsg(t,bad){var m=$('scMsg');if(m){m.textContent=t;m.style.color=bad?'#a8281f':''}}
+var BCFMT=['ean_13','ean_8','upc_a','upc_e','code_128','code_39'];
+function scanDecoder(){if(SCAN.dec)return SCAN.dec;
+ if(window.BarcodeDetector){var det=new BarcodeDetector({formats:BCFMT});SCAN.dec=Promise.resolve(function(src){return det.detect(src).then(function(r){return r&&r[0]?r[0].rawValue:null}).catch(function(){return null})});return SCAN.dec}
+ SCAN.dec=new Promise(function(res,rej){function ready(){var Z=window.ZXing,h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E,Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.CODE_39]);h.set(Z.DecodeHintType.TRY_HARDER,true);var rd=new Z.MultiFormatReader();rd.setHints(h);
+   res(function(src){var w=src.videoWidth||src.naturalWidth||src.width,hh=src.videoHeight||src.naturalHeight||src.height;if(!w||!hh)return Promise.resolve(null);var sc=Math.min(1,1400/Math.max(w,hh)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(hh*sc);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+    try{var bm=new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)));return Promise.resolve(rd.decode(bm).getText())}catch(e){return Promise.resolve(null)}})}
+  if(window.ZXing){ready();return}
+  var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=ready;sc.onerror=function(){SCAN.dec=null;rej(new Error('zx'))};document.head.appendChild(sc)});
+ return SCAN.dec}
+function scanSheet(){
+ sheet('<h3>Strichcode scannen</h3><div class="scv" id="scBox"><video id="scVid" playsinline muted autoplay></video><div class="scl"></div></div><p class="note" id="scMsg" style="margin:0 0 6px">Kamera wird gestartet …</p>'+
+  '<button class="scbtn" data-scpick="1" style="width:100%">Foto aufnehmen oder wählen</button><input id="scFile" type="file" accept="image/*" hidden>'+
+  '<div class="plabel">Oder Nummer eintippen:</div><div class="qrow xrow"><input id="scMan" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="z. B. 7610200012345" aria-label="Strichcode-Nummer"><button class="xadd" data-scgo="1" aria-label="Suchen">'+I.search+'</button></div>');
+ scanStart()}
+function scanStart(){var v=$('scVid');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){scanNoCam();return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false}).then(function(st){
+  if(!$('scVid')){st.getTracks().forEach(function(t){t.stop()});return}
+  SCAN.st=st;v.srcObject=st;var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});SCAN.run=true;scanMsg('Halte den Strichcode ins Feld.');
+  scanDecoder().then(function(dec){var busy=false;(function loop(){if(!SCAN.run)return;SCAN.tm=setTimeout(function(){if(!SCAN.run)return;if(busy||v.readyState<2){loop();return}busy=true;dec(v).then(function(c){busy=false;if(c&&SCAN.run){SCAN.run=false;scanHandle(c)}else loop()})},230)})()}).catch(function(){scanMsg('Scanner konnte nicht geladen werden. Nimm ein Foto oder tippe die Nummer ein.',true)})
+ }).catch(function(){scanNoCam()})}
+function scanNoCam(){var b=$('scBox');if(b)b.classList.add('off');scanMsg('Live-Kamera nicht verfügbar. Nimm ein Foto vom Strichcode oder tippe die Nummer ein.',true)}
+function scanPhoto(f){if(!f)return;scanStop();scanMsg('Foto wird gelesen …');var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){scanDecoder().then(function(dec){return dec(img)}).then(function(c){URL.revokeObjectURL(url);if(c)scanHandle(c);else scanMsg('Kein Strichcode erkannt. Foto näher, gerade und scharf machen oder die Nummer eintippen.',true)}).catch(function(){URL.revokeObjectURL(url);scanMsg('Scanner konnte nicht geladen werden. Tippe die Nummer ein.',true)})};
+ img.onerror=function(){URL.revokeObjectURL(url);scanMsg('Foto konnte nicht gelesen werden.',true)};img.src=url}
+function bcUnit(q,u){u=String(u||'').toLowerCase();q=+q;if(!(q>0))return null;if(u==='cl'){q*=10;u='ml'}else if(u==='dl'){q*=100;u='ml'}else if(u==='mg'){q/=1000;u='g'}if(u==='g'&&q>=1000&&q%1000===0){q/=1000;u='kg'}if(u==='ml'&&q>=1000&&q%1000===0){q/=1000;u='l'}return ['g','kg','ml','l'].indexOf(u)>=0?{q:Math.round(q*100)/100,u:u}:null}
+function bcParse(pr){var n=String(pr.product_name_de||pr.product_name||pr.generic_name_de||'').replace(/\s+/g,' ').trim();if(!n)return null;if(n.length>48){var cut=n.slice(0,48),sp=cut.lastIndexOf(' ');n=(sp>20?cut.slice(0,sp):cut).trim()}
+ var qu=bcUnit(pr.product_quantity,pr.product_quantity_unit);if(!qu){var m=String(pr.quantity||'').match(/([\d.,]+)\s*(kg|g|ml|cl|dl|l)\b/i);if(m)qu=bcUnit(parseFloat(m[1].replace(',','.')),m[2])}
+ return {n:n,q:qu?qu.q:1,u:qu?qu.u:'pk',br:String(pr.brands||'').split(',')[0].trim()}}
+var BCHOSTS=['world.openfoodfacts.org','world.openbeautyfacts.org','world.openproductsfacts.org'];
+function bcFetch(host,code){var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ac)ac.abort()},7000);
+ return fetch('https://'+host+'/api/v2/product/'+code+'.json?fields=product_name,product_name_de,generic_name_de,brands,quantity,product_quantity,product_quantity_unit',ac?{signal:ac.signal}:{}).then(function(r){clearTimeout(t);return r.ok?r.json():null}).then(function(j){return j&&j.status===1&&j.product?bcParse(j.product):null}).catch(function(){clearTimeout(t);return 'err'})}
+function bcLookup(code){var i=0,err=0;return (function next(){if(i>=BCHOSTS.length)return Promise.resolve(err===BCHOSTS.length?'err':null);return bcFetch(BCHOSTS[i++],code).then(function(r){if(r==='err'){err++;return next()}if(r)return r;return next()})})()}
+function scanHandle(raw){var code=String(raw).replace(/\D/g,'');if(code.length<6){scanMsg('Das ist kein gültiger Strichcode.',true);return}
+ scanStop();scanMsg('Suche '+code+' …');var b=$('scBox');if(b)b.classList.add('off');
+ var k=(S.bc||{})[code];if(k){scanAdd(code,k);return}
+ bcLookup(code).then(function(r){if(r&&r!=='err'){(S.bc||(S.bc={}))[code]={n:r.n,q:r.q,u:r.u};save();scanAdd(code,r)}else scanUnknown(code,r==='err')})}
+function scanAdd(code,info){var r=room(),nm=String(info.n),ex=r.p.filter(function(p){return p.bc===code})[0]||r.p.filter(function(p){return p.n.toLowerCase()===nm.toLowerCase()})[0],q=info.q||1,u=info.u||'pk';closeSheet();
+ if(ex&&(ex.u||'pk')===u){var oq=ex.q;ex.q=Math.round(((ex.q==null||isNaN(ex.q)?0:ex.q)+q)*100)/100;ex.bc=ex.bc||code;touch(ex);save();renderAll();toast(ex.n+': +'+qtyText({q:q,u:u})+', jetzt '+qtyText(ex)+'.','Rückgängig',function(){ex.q=oq;save();renderAll()});return}
+ var ic=iconFor(nm),np=P(nm,ic.k,null,{a:ic.a,b:ic.b});if(np.m!=null&&np.u!==u){delete np.m;delete np.e}np.u=u;np.q=q;np.bc=code;touch(np);r.p.push(np);ui.oq='';save();renderAll();
+ toast(np.n+' hinzugefügt ('+qtyText(np)+').','Rückgängig',function(){var i=r.p.indexOf(np);if(i>=0)r.p.splice(i,1);save();renderAll()})}
+function scanUnknown(code,offline){
+ sheet('<h3>Neuer Strichcode</h3><p class="note" style="margin:0 0 8px">'+(offline?'Keine Verbindung zur Datenbank.':'Dieser Code ist in der Datenbank nicht zu finden.')+' Gib dem Produkt einen Namen, ich merke mir den Code für das nächste Mal.</p><div class="plabel">Code: '+esc(code)+'</div>'+
+  '<div class="qrow"><input id="scName" type="text" autocomplete="off" placeholder="Produktname" maxlength="48" aria-label="Produktname"></div>'+
+  '<div class="qrow" style="margin-top:8px;gap:8px"><input id="scQ" type="text" inputmode="decimal" autocomplete="off" placeholder="Menge" value="1" aria-label="Menge" style="flex:1;min-width:0"><select id="scU" class="scsel" aria-label="Einheit">'+UNITS.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')+'</select></div>'+
+  '<button class="ok" data-scsave="'+esc(code)+'" style="margin-top:12px">Speichern und hinzufügen</button>');
+ var n=$('scName');if(n)setTimeout(function(){n.focus()},120)}
+function scanSave(code){var n=$('scName'),nm=n?n.value.replace(/\s+/g,' ').trim():'';if(!nm){if(n){n.focus();n.style.borderColor='#c63a2a'}return}
+ var q=parseFloat(String($('scQ').value).replace(',','.'));if(!(q>0))q=1;var u=$('scU').value||'pk',info={n:nm,q:q,u:u};(S.bc||(S.bc={}))[code]=info;save();scanAdd(code,info)}
+document.addEventListener('change',function(e){if(e.target.id==='scFile'){scanPhoto(e.target.files&&e.target.files[0]);e.target.value=''}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='scMan'){e.preventDefault();scanHandle(e.target.value)}if(e.key==='Enter'&&e.target.id==='scName'){e.preventDefault();var b=document.querySelector('[data-scsave]');if(b)b.click()}});
 function sheet(html){
  var s=$('sheet'),old=s.querySelector('.sbody'),top=old?old.scrollTop:0;
  s.innerHTML='<div class="grab"></div><div class="gz"></div><div class="sbody">'+html+'</div>';
@@ -2252,7 +2318,7 @@ function sheet(html){
  $('scrim').classList.add('on');
  var nb=s.querySelector('.sbody');if(nb&&top)nb.scrollTop=top;
 }
-function closeSheet(){var s=$('sheet');s.classList.remove('cat');$('scrim').classList.remove('on');s.innerHTML='';s.onclick=null;s.style.transform='';s.style.transition='';$('scrim').style.background=''}
+function closeSheet(){scanStop();var s=$('sheet');s.classList.remove('cat');$('scrim').classList.remove('on');s.innerHTML='';s.onclick=null;s.style.transform='';s.style.transition='';$('scrim').style.background=''}
 /* Sheet nach unten wischen (oben am Rand anfassen) schliesst ihn */
 (function(){var sh=$('sheet'),sc=$('scrim'),d=null;
  sh.addEventListener('pointerdown',function(e){if(!e.target.classList||!e.target.classList.contains('gz'))return;d={id:e.pointerId,y:e.clientY,t:Date.now(),dy:0};sh.style.transition='none';sh.style.animation='none';try{e.target.setPointerCapture(e.pointerId)}catch(x){}});
@@ -2932,6 +2998,10 @@ document.addEventListener('click',function(e){
  if((b=t.closest('[data-xdel]'))){var pd=ui.panel&&prod(ui.panel.pid);if(pd){xDel(pd,b.dataset.xdel);touch(pd);save();$('xchips').innerHTML=xChips(pd);renderOver();renderHome()}return}
  if((b=t.closest('[data-act="xadd"]'))){var pa=ui.panel&&prod(ui.panel.pid),ea=$('expIn');if(pa&&ea&&ea.value)xCommit(pa,ea.value);var e3=$('expIn');if(e3)e3.focus();return}
  if((b=t.closest('[data-osq]'))){var sp=b.dataset.osq.split('|'),su=(ui.osug||[])[+sp[0]];if(su){ui.oqty=ui.oqty||{};ui.oqty[su.key]=Math.max(0,Math.round((su.q+(+sp[1])*su.step)*100)/100);renderOver()}return}
+ if((b=t.closest('[data-scan]'))){scanSheet();return}
+ if((b=t.closest('[data-scpick]'))){var sf2=$('scFile');if(sf2)sf2.click();return}
+ if((b=t.closest('[data-scgo]'))){var mi=$('scMan');if(mi)scanHandle(mi.value);return}
+ if((b=t.closest('[data-scsave]'))){scanSave(b.dataset.scsave);return}
  if((b=t.closest('[data-osug]'))){var us=(ui.osug||[])[+b.dataset.osug];if(us){var np;if(us.cn){var ic=iconFor(us.cn);np=P(us.cn,ic.k,null,{a:ic.a,b:ic.b});np.u='pk'}else{var cx=us.x;np=P(cx[0],cx[1],null,{a:cx[3],b:cx[4]});if(np.m==null)np.u=cx[2]}np.q=us.q;if(!np.u)np.u='pk';touch(np);delete ui.oqty[us.key];room().p.push(np);ui.oq='';if(us.cn){ui.oopen=np.id;ui.panelAt=Date.now();ui.panel={pid:np.id,sel:0,view:true,tray:false,inline:true}}save();renderAll();if(us.cn){var ro2=document.querySelector('.orow.open');if(ro2&&ro2.scrollIntoView)try{ro2.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}toast(np.n+' angelegt. Menge und Einheit wählen.')}else{var oi2=$('ovIn');if(oi2)oi2.focus();toast(np.n+' hinzugefügt.')}}return}
  if((b=t.closest('[data-oadd]'))){catSheet();return}
  if((b=t.closest('[data-oe]'))){ui.oe=!ui.oe;renderOver();return}
