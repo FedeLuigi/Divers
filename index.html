@@ -657,6 +657,17 @@ nav button.on{color:var(--green)}
 .pmx .pm-a svg{width:17px;height:17px}
 .pmx .pm-del{background:#f6dcd4;color:#a8281f}
 .pmx .pm-ok{background:var(--green);color:#fff}
+/* kompakt */
+.opn.pmx{margin:2px 6px 8px;border-radius:16px}
+.pmx .pm-l{display:none}
+.pmx .pm-s{padding:10px 12px}.pmx .pm-s+.pm-s{border-top:0;padding-top:0}
+.pmx .pm-q{gap:8px}.pmx .qstep{gap:6px}
+.opn.pmx .qb{width:38px;height:38px;font-size:20px;border-radius:12px}
+.opn.pmx .qrow input,.opn.pmx .ubtn{height:38px;font-size:15px}.opn.pmx .qrow input{padding:0 6px}
+.pmx .pm-u{flex:0 0 78px}.opn.pmx .ubtn{padding:0 8px}.opn.pmx .ulist{top:42px;width:180px}
+.pmx .xchips{margin:0 0 8px;gap:6px}
+.opn.pmx .pm-xr input{height:38px;font-size:15px}.opn.pmx .xadd{width:38px;height:38px}
+.pmx .pm-a{padding:0 12px 12px;gap:8px;border-top:0}.pmx .pm-a button{height:38px;border-radius:12px;font-size:14px}
 .tdf .tdc{background:var(--card);border-radius:16px;padding:14px 14px 16px;margin:0 0 12px;box-shadow:0 1px 0 var(--line)}
 .tdf .tdl{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .tdf .tdnm{display:flex;gap:10px;align-items:center}
@@ -1584,7 +1595,7 @@ function xPills(p){var l=xList(p);if(!l.length)return '';return '<span class="xd
 function xSoon(){return S.rooms.some(function(r){return r.p.some(function(p){var d=xDays(p);return d!=null&&d<=3})})}
 function xCommit(p,raw,keep){var x=xParse(raw);if(!x)return false;xAdd(p,x);touch(p);save();var c=$('xchips');if(c)c.innerHTML=xChips(p);var ei=$('expIn');if(ei)ei.value='';renderOver();renderHome();if(ui.oopen){var e2=$('expIn');if(e2)e2.focus()}return true}
 function isLow(p){return p.m!=null&&p.q!=null&&!isNaN(p.q)&&p.q<p.m}
-function opnHtml(p){return '<div class="opn pmx"><div class="pm-s"><span class="pm-l">Menge</span><div class="pm-q"><div class="qrow qstep"><button class="qb" data-qd="-1" aria-label="Weniger">−</button><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Menge" value="'+(p.q!=null?String(p.q).replace('.',','):'')+'" aria-label="Menge"><button class="qb" data-qd="1" aria-label="Mehr">+</button></div><div class="qrow pm-u">'+uSel('qtyU',p.u)+'</div></div></div><div class="pm-s"><span class="pm-l">Ablaufdatum</span><div id="xchips" class="xchips">'+xChips(p)+'</div><div class="qrow xrow pm-xr"><input id="expIn" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="TT.MM.JJJJ" aria-label="Ablaufdatum hinzufügen"><button class="xadd" data-act="xadd" aria-label="Datum hinzufügen">'+I.plus+'</button></div></div><div class="pm-a"><button class="pm-del" data-act="del">'+I.trash+'Löschen</button><button class="pm-ok" data-act="close">Fertig</button></div></div>'}
+function opnHtml(p){return '<div class="opn pmx"><div class="pm-s"><span class="pm-l">Menge</span><div class="pm-q"><div class="qrow qstep"><button class="qb" data-qd="-1" aria-label="Weniger">−</button><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Menge" value="'+(p.q!=null?String(p.q).replace('.',','):'')+'" aria-label="Menge"><button class="qb" data-qd="1" aria-label="Mehr">+</button></div><div class="qrow pm-u">'+uSel('qtyU',p.u)+'</div></div></div><div class="pm-s"><span class="pm-l">Ablaufdatum</span><div id="xchips" class="xchips">'+xChips(p)+'</div><div class="qrow xrow pm-xr"><input id="expIn" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Ablaufdatum TT.MM.JJJJ" aria-label="Ablaufdatum hinzufügen"><button class="xadd" data-act="xadd" aria-label="Datum hinzufügen">'+I.plus+'</button></div></div><div class="pm-a"><button class="pm-del" data-act="del">'+I.trash+'Löschen</button><button class="pm-ok" data-act="close">Fertig</button></div></div>'}
 function opnHtmlOld(p){return '<div class="opn"><div class="orw1"><div class="qrow qstep" style="margin:0"><button class="qb" data-qd="-1" aria-label="Weniger">−</button><input id="qtyIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Menge" value="'+(p.q!=null?String(p.q).replace('.',','):'')+'" aria-label="Menge"><button class="qb" data-qd="1" aria-label="Mehr">+</button></div><div class="qrow" style="margin:0">'+uSel('qtyU',p.u)+'</div></div><div class="orw2"><span class="plabel">Ablauf</span><div id="xchips" class="xchips">'+xChips(p)+'</div><div class="qrow xrow"><input id="expIn" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="TT.MM.JJJJ" aria-label="Ablaufdatum hinzufügen"><button class="xadd" data-act="xadd" aria-label="Datum hinzufügen">'+I.plus+'</button></div></div><div class="prow"><button data-act="del">Löschen</button><button data-act="close">Fertig</button></div></div>'}
 function renderOver(){
  var r=room(),o=OPT(),n=placedCount(r),t=r.p.length;
