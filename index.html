@@ -2343,11 +2343,17 @@ function voiceToggle(){if(VOICE.on){var r=VOICE.rec;if(r)try{r.stop()}catch(e){}
  rec.onerror=function(e){VOICE.err=true;var c=e&&e.error;vMsg(c==='not-allowed'||c==='service-not-allowed'?'Das Mikrofon ist hier gesperrt. Erlaube es in den Einstellungen oder tippe ins Feld.':c==='no-speech'?'Ich habe nichts gehört. Versuch es nochmal.':c==='network'?'Keine Verbindung zur Spracherkennung.':'Das hat nicht geklappt ('+c+').',true)};
  rec.onend=function(){VOICE.on=false;var m=$('vMic');if(m)m.classList.remove('on');var el=$('vTx'),t=el?el.value.trim():'';if(t&&!VOICE.err)voiceRun(t);else if(!VOICE.err)vMsg('Ich habe nichts gehört. Tippe nochmal aufs Mikrofon.',true)};
  try{rec.start()}catch(x){vMsg('Mikrofon konnte nicht gestartet werden.',true)}}
+function catMatch(s){var cl=function(t){return String(t).toLowerCase().replace(/\s*\(.*\)/,'').replace(/[^a-zäöüéèàâêîôûç0-9]+/g,' ').trim()},q=' '+cl(s)+' ',tk=q.trim().split(' ');if(q.trim().length<3)return null;var best=null,bs=0;
+ CAT.forEach(function(g){g[1].forEach(function(x){var n=cl(x[0]),sc=0;
+  if(q===' '+n+' ')sc=1000;else if(n.length>=3&&q.indexOf(' '+n)>=0)sc=500+n.length;
+  if(sc<500)String(x[5]||'').toLowerCase().split(' ').forEach(function(t){if(t.length>=4&&q.indexOf(' '+t)>=0)sc=Math.max(sc,100+t.length)});
+  if(!sc)tk.forEach(function(t){if(t.length>=5&&n.indexOf(t)===0)sc=Math.max(sc,50+t.length)});
+  if(sc>bs){bs=sc;best=x}})});return best}
 function voiceRun(text){var items=vParse(text),el=$('vTx');if(!items.length){vMsg('Ich habe kein Produkt verstanden. Sag zum Beispiel „Zwei Liter Milch“.',true);return}
  var r=room(),rows=[];
- items.forEach(function(it){var ex=r.p.filter(function(p){return p.n.toLowerCase()===it.n.toLowerCase()&&(p.u||'pk')===it.u})[0],line;
+ items.forEach(function(it){var cm=catMatch(it.n);if(cm)it.n=cm[0];var ex=r.p.filter(function(p){return p.n.toLowerCase()===it.n.toLowerCase()&&(p.u||'pk')===it.u})[0],line;
   if(ex){var oq=ex.q,ox=(ex.xl||[]).slice();ex.q=Math.round(((ex.q==null||isNaN(ex.q)?0:ex.q)+it.q)*100)/100;if(it.x)xAdd(ex,it.x);touch(ex);VOICE.undo.push(function(){ex.q=oq;if(ox.length)ex.xl=ox;else delete ex.xl});line=[ex.n,'+'+qtyText({q:it.q,u:it.u}),it.x]}
-  else{var ic=iconFor(it.n),np=P(it.n,ic.k,null,{a:ic.a,b:ic.b});if(np.m!=null&&np.u!==it.u){delete np.m;delete np.e}np.u=it.u;np.q=it.q;if(it.x)xAdd(np,it.x);touch(np);r.p.push(np);VOICE.undo.push(function(){var i=r.p.indexOf(np);if(i>=0)r.p.splice(i,1)});line=[np.n,qtyText(np),it.x]}
+  else{var ic=cm?{k:cm[1],a:cm[3],b:cm[4]}:iconFor(it.n),np=P(it.n,ic.k,null,{a:ic.a,b:ic.b});if(np.m!=null&&np.u!==it.u){delete np.m;delete np.e}np.u=it.u;np.q=it.q;if(it.x)xAdd(np,it.x);touch(np);r.p.push(np);VOICE.undo.push(function(){var i=r.p.indexOf(np);if(i>=0)r.p.splice(i,1)});line=[np.n,qtyText(np),it.x]}
   rows.push('<li><i>✓</i>'+esc(line[0])+'<small>'+esc(line[1])+(line[2]?'<br>bis '+vDe(line[2]):'')+'</small></li>')});
  save();renderOver();renderHome();if(el)el.value='';vMsg(items.length===1?'1 Produkt hinzugefügt.':items.length+' Produkte hinzugefügt.');
  var rs=$('vRes');if(rs)rs.innerHTML='<ul class="vres">'+rows.join('')+'</ul><button class="scbtn" data-vundo="1" style="width:100%;margin-top:12px">Rückgängig</button>'}
@@ -2393,9 +2399,9 @@ function scanHandle(raw){var code=String(raw).replace(/\D/g,'');if(code.length<6
  scanStop();scanMsg('Suche '+code+' …');var b=$('scBox');if(b)b.classList.add('off');
  var k=(S.bc||{})[code];if(k){scanAdd(code,k);return}
  bcLookup(code).then(function(r){if(r&&r!=='err'){(S.bc||(S.bc={}))[code]={n:r.n,q:r.q,u:r.u};save();scanAdd(code,r)}else scanUnknown(code,r==='err')})}
-function scanAdd(code,info){var r=room(),nm=String(info.n),ex=r.p.filter(function(p){return p.bc===code})[0]||r.p.filter(function(p){return p.n.toLowerCase()===nm.toLowerCase()})[0],q=info.q||1,u=info.u||'pk';closeSheet();
+function scanAdd(code,info){var r=room(),cm=catMatch(String(info.n)),nm=cm?cm[0]:String(info.n),ex=r.p.filter(function(p){return p.bc===code})[0]||r.p.filter(function(p){return p.n.toLowerCase()===nm.toLowerCase()})[0],q=info.q||1,u=info.u||'pk';closeSheet();
  if(ex&&(ex.u||'pk')===u){var oq=ex.q;ex.q=Math.round(((ex.q==null||isNaN(ex.q)?0:ex.q)+q)*100)/100;ex.bc=ex.bc||code;touch(ex);save();renderAll();toast(ex.n+': +'+qtyText({q:q,u:u})+', jetzt '+qtyText(ex)+'.','Rückgängig',function(){ex.q=oq;save();renderAll()});return}
- var ic=iconFor(nm),np=P(nm,ic.k,null,{a:ic.a,b:ic.b});if(np.m!=null&&np.u!==u){delete np.m;delete np.e}np.u=u;np.q=q;np.bc=code;touch(np);r.p.push(np);ui.oq='';save();renderAll();
+ var ic=cm?{k:cm[1],a:cm[3],b:cm[4]}:iconFor(nm),np=P(nm,ic.k,null,{a:ic.a,b:ic.b});if(np.m!=null&&np.u!==u){delete np.m;delete np.e}np.u=u;np.q=q;np.bc=code;touch(np);r.p.push(np);ui.oq='';save();renderAll();
  toast(np.n+' hinzugefügt ('+qtyText(np)+').','Rückgängig',function(){var i=r.p.indexOf(np);if(i>=0)r.p.splice(i,1);save();renderAll()})}
 function scanUnknown(code,offline){
  sheet('<h3>Neuer Strichcode</h3><p class="note" style="margin:0 0 8px">'+(offline?'Keine Verbindung zur Datenbank.':'Dieser Code ist in der Datenbank nicht zu finden.')+' Gib dem Produkt einen Namen, ich merke mir den Code für das nächste Mal.</p><div class="plabel">Code: '+esc(code)+'</div>'+
