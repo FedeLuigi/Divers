@@ -1,0 +1,22 @@
+/* Grundlayout, Farben (:root-Variablen), Seitenaufbau
+   Reihenfolge ist wichtig (Kaskade): Dateien werden in index.html nach Nummer geladen. */
+/* Layout: eine Bildschirmseite. Kopf, Raumwahl, Schrank (flexibel), Produktleiste, Tab-Leiste. */
+:root{
+  --bg:#f1e9dc; --ink:#2b2a26; --muted:#7b7468; --card:#fbf7ef; --chip:#ece2d1; --line:#e0d4bf;
+  --green:#2f5d40; --green-d:#234a32; --green-l:#dfe9dc;
+  --cab:#4a4540; --cab-d:#37332f; --wood:#b07d4d; --wood-d:#8c6038;
+  --font:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --tray-h:152px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{position:fixed;inset:0;background:var(--bg);color:var(--ink);font-family:var(--font);overflow:hidden;
+  overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  padding-top:env(safe-area-inset-top);background:radial-gradient(120% 60% at 50% 0%,#f8f1e6 0%,var(--bg) 70%)}
+

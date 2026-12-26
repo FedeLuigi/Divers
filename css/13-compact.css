@@ -1,0 +1,32 @@
+/* Kompakt-Anpassungen (Produkt-Menue, Aufgaben-Formular)
+   Reihenfolge ist wichtig (Kaskade): Dateien werden in index.html nach Nummer geladen. */
+/* kompakt */
+.opn.pmx{margin:2px 6px 8px;border-radius:16px}
+.pmx .pm-l{display:none}
+.pmx .pm-s{padding:10px 12px}.pmx .pm-s+.pm-s{border-top:0;padding-top:0}
+.pmx .pm-q{gap:8px}.pmx .qstep{gap:6px}
+.opn.pmx .qb{width:38px;height:38px;font-size:20px;border-radius:12px}
+.opn.pmx .qrow input,.opn.pmx .ubtn{height:38px;font-size:15px}.opn.pmx .qrow input{padding:0 6px}
+.pmx .pm-u{flex:0 0 78px}.opn.pmx .ubtn{padding:0 8px}.opn.pmx .ulist{top:42px;width:180px}
+.pmx .xchips{margin:0 0 8px;gap:6px}
+.opn.pmx .pm-xr input{height:38px;font-size:15px}.opn.pmx .xadd{width:38px;height:38px}
+.pmx .pm-a{padding:0 12px 12px;gap:8px;border-top:0}.pmx .pm-a button{height:38px;border-radius:12px;font-size:14px}
+.tdf .tdc{background:var(--card);border-radius:16px;padding:14px 14px 16px;margin:0 0 12px;box-shadow:0 1px 0 var(--line)}
+.tdf .tdl{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.tdf .tdnm{display:flex;gap:10px;align-items:center}
+.tdf .tdnm input{flex:1;min-width:0;height:52px;margin:0;font-size:17px}
+.tdf .tdem{flex:none;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:transparent;font-size:28px;display:grid;place-items:center;padding:0}
+.tdf .tdem.on{border-color:var(--green)}
+.tdf .rcem{margin-top:12px;max-height:150px;overflow-y:auto}
+.tdf .tdsug{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;scrollbar-width:none}
+.tdf .tdsug::-webkit-scrollbar{display:none}
+.tdf .tdsug button{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:700;white-space:nowrap}
+.tdf .tdsug button i{font-style:normal;font-size:17px}
+.tdf .seg{margin:0 0 12px}
+.tdf .tdiv,.tdf .tdq,.tdf .tdwd{margin-top:10px}
+.tdf .tdq{display:flex;flex-wrap:wrap;gap:8px}
+.tdf .tdc .qrow{margin:0;display:flex;gap:8px}
+.tdf .tdc .qrow input{flex:1;min-width:0;height:44px;margin:0}
+.tdf .tdsm{height:44px;flex:none;padding:0 14px}
+.tdf .tdsum2{font-size:13px;color:var(--muted);margin:10px 2px 0}
+.tdf .lbacts{margin:0 0 10px}

@@ -1,0 +1,5 @@
+/* Wischen Einkaufsliste
+   Reihenfolge ist wichtig (Kaskade): Dateien werden in index.html nach Nummer geladen. */
+/* Wischen Einkaufsliste */
+#listBody .lrow{touch-action:pan-y}#listBody .lrow.lswing{position:relative;z-index:1}
+.lswa{position:absolute;top:0;bottom:0;left:100%;width:100%;display:flex;align-items:center;gap:6px;padding-left:16px;background:#f3d9d4;color:#8a2c20;font-weight:800;font-size:14px}.lswa svg{width:20px;height:20px}.lswa.rdy{background:#c63a2a;color:#fff}
